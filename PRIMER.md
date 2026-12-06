@@ -1,6 +1,6 @@
 # PRIMER — LinkedPipes: maschinenlesbare Tool-Pipelines auf Basis der chublets
 
-Stand: 2026-12-06 · Autor: Florian Thiery · Repo: `Research-Squirrel-Engineers/LinkedPipes` (Version 0.5.0, Tag `v0.5.0`)
+Stand: 2026-12-06 · Autor: Florian Thiery · Repo: `Research-Squirrel-Engineers/LinkedPipes` (Version 0.5.1, Tag `v0.5.1`)
 
 Dieses Dokument ist ein interner Arbeitsplan. Es wird zu Beginn jedes Chats hochgeladen und am Ende zurückgeschrieben. Alles andere im Repo (Code, README, Ontologie) ist Englisch.
 
