@@ -1,6 +1,6 @@
 # PRIMER — LinkedPipes: maschinenlesbare Tool-Pipelines auf Basis der chublets
 
-Stand: 2026-12-06 · Autor: Florian Thiery · Repo: `Research-Squirrel-Engineers/LinkedPipes` (Version 0.5.2, Tag `v0.5.2`)
+Stand: 2026-12-06 · Autor: Florian Thiery · Repo: `Research-Squirrel-Engineers/LinkedPipes` (Version 0.6.0, Tag `v0.6.0`)
 
 Dieses Dokument ist ein interner Arbeitsplan. Es wird zu Beginn jedes Chats hochgeladen und am Ende zurückgeschrieben. Alles andere im Repo (Code, README, Ontologie) ist Englisch.
 
@@ -119,7 +119,7 @@ Offen: eigener Pfad für die Formatliste ist nicht nötig, solange Formate auf W
 | S5 | Pipe `alligator` annotieren: `dct:format` an den vier Datenspeichern | LinkedPipes | S3 | erledigt 2026-12-06 |
 | S6 | Prüfung auf der Pipe-Seite: SPARQL für Kanten und „Wer kann lesen, was X schreibt?“ | LinkedPipes | S4, S5 | erledigt 2026-12-06 (läuft beim Bauen, nicht im Browser) |
 | S7 | Papers: CAA-Ausblick, deRSE26-Abschnitt | CAA, deRSE | S6 | CAA-Ausblick als Doc-Vorschlag 2026-12-06; deRSE26-Abschnitt offen |
-| S8 | Läufe als PROV-O-Aktivitäten festhalten (optional) | LinkedPipes | S6 | offen |
+| S8 | Läufe als PROV-O-Aktivitäten festhalten (optional) | LinkedPipes | S6 | erledigt 2026-12-06 |
 | S9 | Formate der vielen Tools beschaffen: Wikidata-Lookup, Begleitdatei, Vorschlagsskript | LinkedPipes | S4 | erledigt 2026-12-06 |
 | S10 | Playground, Viewer im Pipe-Layout, Menü, PNG/SVG-Download | LinkedPipes | S6, S9 | erledigt 2026-12-06 |
 | S11 | Von–nach-Suche: Tool-Ketten zwischen zwei Formaten | LinkedPipes | S9 | erledigt 2026-12-06 |
@@ -232,6 +232,11 @@ Die Texte entstehen zuerst im Google Doc des jeweiligen Papers (Master) und werd
 
 Erst nach S6 entscheiden, ob das für die Papers gebraucht wird.
 
+### Erledigt 2026-12-06
+
+- Ontologie 0.7.0: `lp:Run` (Unterklasse von `prov:Activity` und `crmdig:D10`). `py/lp_pipes.py`: `load_runs()` liest `docs/pipes_txt/<id>.runs.csv` (`step`, `started`, `ended`, `software`), `add_runs()` schreibt `crm:P33`, `prov:used`/`prov:generated`, `crmdig:L10`/`L11`/`L23`, die Zeiten. SHACL: `RunShape`. Drei Tests.
+- Beschluss: Es gibt **keine** Laufdatei für die veröffentlichten Pipes, solange kein Lauf mit Zeit und Software wirklich aufgezeichnet wurde; das gestrichelte D10-Kästchen im Paperbild bleibt damit wahr. Sobald ein echter Lauf von alligator-py vorliegt (Zeit, Version), eine Zeile in `docs/pipes_txt/alligator.runs.csv`.
+
 ## S9 — Formate beschaffen
 
 **Ziel:** Mehr Tools wissen, welche Dateiformate sie lesen und schreiben, ohne dass jedes chublet von Hand ergänzt werden muss.
@@ -311,7 +316,7 @@ Festlegung: keine Imports (zu groß), sondern Unterklassen-Axiome und `skos:rela
 - Wikidata-Items für weitere Formate (GeoPackage, GeoJSON, Shapefile …): mit `py/lookup_format_iris.py` suchen und von Hand auswählen; bisher gibt es CSV, Turtle, HTML, JSON-LD, TEI/XML.
 - Vorschläge aus `py/suggest_formats.py` sind schwach (53 für 24 von 417 Tools, vor allem QGIS-Hinweise). Reicht das als Anschub, oder braucht es eine bessere Quelle (README der Repositories, GitHub-Themen)?
 - (erledigt 2026-12-06) Neue Pipes aus dem Playground: jede Datei in `docs/pipes_txt/` wird gebaut; Titel und Beschreibung stehen in den Kommentarzeilen `# title:` und `# description:` (sonst gilt der Dateiname).
-- CRMdig: Für die Läufe (`crmdig:D10`) gibt es noch keine Instanzdaten; das wäre der Schritt „PROV-O-Läufe aufzeichnen“ (S8, optional).
+- CRMdig: Das Modell für Läufe steht (S8), aber es gibt noch keine echte Laufaufzeichnung; eine Zeile in `alligator.runs.csv` sobald ein Lauf von alligator-py mit Zeit und Version vorliegt.
 - PNG-Download und Playground sind nur im Browser getestet (jsdom, nicht echter Chrome); die Schrift Fira Sans fehlt im PNG, weil ein SVG als Bild keine Webschriften lädt.
 - Tools ohne chublet (CRAN-Pakete, Web-Dienste): Reicht ein Registry-Eintrag mit Formaten ohne chublet, oder muss zuerst ein chublet angelegt werden?
 - Versionen: Formate können sich je Version eines Tools ändern. Wie bilden wir das ab, ohne das Modell zu überladen?

@@ -4,6 +4,13 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 (tags `v0.1.0` to `v0.3.0` point to the last commit of each phase); the format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.6.0] - 2026-12-06
+
+### Added
+- Recorded runs: ontology 0.7.0 has `lp:Run` (a `prov:Activity` and a `crmdig:D10 Software Execution`); `docs/pipes_txt/<id>.runs.csv` turns into run nodes with `crm:P33`, `prov:used`/`prov:generated`, `crmdig:L10`/`L11`/`L23` and the times; the SHACL shape `RunShape`; three tests. No pipe has a run file, because no run is invented.
+- The start page shows the two figures of the CAA 2026 paper (pipe and chublet, pipe in CIDOC CRM) with a short text; the README describes the run files and how to cite.
+- `.gitattributes`: LF everywhere, binary files marked; ends the CRLF warnings on Windows and keeps generated files identical in CI.
+
 ## [0.5.2] - 2026-12-06
 
 ### Fixed

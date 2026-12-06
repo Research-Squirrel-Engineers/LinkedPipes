@@ -116,6 +116,34 @@ class TopAnchors(unittest.TestCase):
         self.assertIn((L.PIPE["t"], None, None) and (None, L.DCAT.dataset, pipe), c)
 
 
+class Runs(unittest.TestCase):
+    TXT = "a=>subroutine: Data (CSV)|data\nb=>inputoutput: Step|script\nc=>subroutine: Result|data\na->b->c\n"
+
+    def test_recorded_run_is_a_prov_activity_and_a_crmdig_execution(self):
+        from rdflib import RDF, Literal, XSD
+        p = L.parse("t", self.TXT)
+        sw = "http://www.wikidata.org/entity/Q74004218"
+        g = L.to_graph(p, L.load_registry(), runs=[{"step": "b", "started": "2026-12-06T10:00:00", "ended": "2026-12-06T10:01:00", "software": sw}])
+        run, step = L.PIPE["t/run/1"], L.PIPE["t/b"]
+        for t in (L.LP.Run, L.PROV.Activity, L.CRMDIG.D10_Software_Execution):
+            self.assertIn((run, RDF.type, t), g)
+        self.assertIn((run, L.CRM.P33_used_specific_technique, step), g)
+        self.assertIn((run, L.CRMDIG.L10_had_input, L.PIPE["t/a"]), g)
+        self.assertIn((run, L.CRMDIG.L11_had_output, L.PIPE["t/c"]), g)
+        self.assertIn((run, L.PROV.startedAtTime, Literal("2026-12-06T10:00:00", datatype=XSD.dateTime)), g)
+        self.assertIn((run, L.CRMDIG.L23_used_software_or_firmware, L.URIRef(sw)), g)
+
+    def test_no_file_no_run_and_a_store_is_no_step(self):
+        p = L.parse("t", self.TXT)
+        self.assertFalse(list(L.to_graph(p, L.load_registry(), runs=[]).subjects(L.RDF.type, L.LP.Run)))
+        L.to_graph(p, L.load_registry(), runs=[{"step": "a"}])
+        self.assertTrue(any("not a step" in w for w in p.warnings))
+
+    def test_published_pipes_record_no_invented_runs(self):
+        for f in (L.ROOT / "docs" / "pipes_txt").glob("*.runs.csv"):
+            self.assertTrue(f.read_text(encoding="utf8").strip().startswith("step"), f.name)
+
+
 class Vocabulary(unittest.TestCase):
     def test_old_registry_codes_become_suggestions(self):
         rows = S.suggestions(L.load_registry())

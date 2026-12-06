@@ -55,4 +55,7 @@ lps:CatalogueShape a sh:NodeShape ; sh:targetClass lp:PipeCatalogue ;
     sh:property [ sh:path dct:description ; sh:minCount 1 ; sh:message "A catalogue needs a description (dct:description, DCAT-AP)." ] ;
     sh:property [ sh:path dcat:dataset ; sh:minCount 1 ; sh:message "A catalogue lists its pipes (dcat:dataset)." ] .
 
+lps:RunShape a sh:NodeShape ; sh:targetClass lp:Run ;
+    sh:property [ sh:path crm:P33_used_specific_technique ; sh:minCount 1 ; sh:maxCount 1 ; sh:class lp:Script ; sh:message "A run follows exactly one step of a pipe." ] ;
+    sh:property [ sh:path prov:startedAtTime ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "A run should say when it started." ] .
 lps:FormatAnchorShape a sh:NodeShape ; sh:targetClass lp:FileFormat ; sh:class crm:E55_Type .

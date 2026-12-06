@@ -22,6 +22,10 @@ Tools know the formats they can read (`lp:canRead`) and write (`lp:canWrite`), d
 
 Then `python py/build_pipes.py` builds the site, `python py/lp_formats.py` reports the check on the command line, `python py/lp_route.py CSV Turtle` searches tool chains, `python py/lp_validate.py` checks the data against `ontology/shapes.ttl`, and `python -m unittest discover -s tests` runs the tests. The GitHub Actions workflow does all of this on every push.
 
+## Recorded runs
+
+A pipe is a plan. When a step really ran, the run can be recorded in `docs/pipes_txt/<id>.runs.csv` with the columns `step` (id of the step), `started`, `ended` (xsd:dateTime, both optional) and `software` (IRI of the software, optional). Every row becomes an `lp:Run`, a `prov:Activity` and a `crmdig:D10 Software Execution` that followed the step (`crm:P33`), used what goes into the step (`prov:used`, `crmdig:L10`), made what comes out (`prov:generated`, `crmdig:L11`) and used the software (`crmdig:L23`). The published pipes have no such file: nothing is recorded that did not happen.
+
 ## One URI and one page per pipe
 
 Every pipe in `docs/pipes_txt/` gets the URI `https://w3id.org/linkedpipes/pipe/<id>` (its steps and data stores are `<pipe URI>/<node id>`), RDF in Turtle and JSON-LD (`docs/rdf/`), two graphics (`docs/svg/`) and a page (`docs/pipe/<id>.html`) that shows which tools a step uses, what goes in (`dfd:fromEntity`) and what comes out (`dfd:toEntity`), and the Turtle itself. Rebuild everything with `pip install rdflib` and `python py/build_pipes.py`. Pipe pages: `docs/pipe/index.html`.
@@ -34,7 +38,7 @@ Counts and dates go through the correspondence analysis (`alligator-ca`, R), the
 
 ## Cite
 
-See `CITATION.cff`. The tool and pipe records are also described in the CAA 2026 paper on chublets.software.
+See `CITATION.cff` (every release has its own Zenodo DOI). The tool and pipe records are also described in the CAA 2026 paper on chublets.software: Thiery F, Schubert L, Schmidt SC, Mees A, *chublets.software: From hidden Little Minions to an Archaeological Research Software Marketplace*, CAA 2026 proceedings (Peer Community Journal), with Linked Pipes in the Introduction.
 
 ## Licence
 

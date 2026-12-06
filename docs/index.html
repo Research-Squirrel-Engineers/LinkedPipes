@@ -33,6 +33,13 @@
 <p>A pipe is a chain of steps and data stores. Every step names the tool it uses, and every tool has an entry in the registry. A pipe has a URI and a page that show which tools it uses and what goes in and out, so a workflow can be cited, queried and reused.</p>
 </div>
 
+<h2>Pipes, chublets and CIDOC CRM</h2>
+<div class="card">
+<p>A pipe is Linked Data in three vocabularies at once: a <code>dcat:Dataset</code> and a PROV-O plan, and a design (<code>crm:E29</code>) in CIDOC CRM and its extension CRMdig for digital provenance. The pipe meets the <a href="https://n4o-rse.github.io/chublets-wikibase-demo/">chublets</a> at its tools: a chublet records the file formats of its tool, and from them the registry checks whether what one step writes is something the next step can read. Both figures are from the CAA 2026 paper on chublets.software.</p>
+<p><img src="img/fig-pipe-chublet.png" alt="How a pipe step meets a chublet: a step used a tool, the chublet is about the tool and names its file formats, which become the formats of the step's input and output" style="max-width:100%"></p>
+<p><img src="img/fig-pipe-crm.png" alt="The Alligator pipe in CIDOC CRM and CRMdig, with the DCAT and PROV-O classes it also carries" style="max-width:100%"></p>
+</div>
+
 <h2>Pipes to start with</h2>
 <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))">
   <div class="card pipecard"><h3><a href="pipe/alligator.html">Alligator pipe</a></h3>
