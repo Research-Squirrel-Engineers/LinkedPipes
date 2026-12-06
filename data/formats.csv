@@ -6,26 +6,26 @@ JSON-LD,JSON-LD,http://www.wikidata.org/entity/Q6108942,looked up 2026-12-06
 TEI/XML,\bTEI\b,http://www.wikidata.org/entity/Q124622467,P1072 of Recogito (Wikidata)
 Cypher Query Language,(?i:cypher),http://www.wikidata.org/entity/Q16834355,"twin is the query language, not a file format"
 Alligator file,\.agt\b|(?i:alligator file),https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940,no Wikidata item
-RDF/XML,RDF[/-]XML,,
-JSON,\bJSON\b(?!-),,
-XML,(?<!TEI/)(?<!RDF/)(?<!RDF-)\bXML\b,,
-GeoJSON,(?i:geojson),,
-Shapefile,(?i:shapefile)|\bSHP\b,,
-GeoPackage,(?i:geopackage)|\bGPKG\b,,
-KML,\bKML\b,,
-GPX,\bGPX\b,,
-GML,\bGML\b,,
-PDF,\bPDF\b,,
-SVG,\bSVG\b,,
-PNG,\bPNG\b,,
-JPEG,\bJPE?G\b,,
-TIFF,\bTIFF?\b,,
-GeoTIFF,(?i:geotiff),,
-plain text,(?i:plain[- ]text)|\.txt\b,,
-SQL,(?i:\bSQL file\b|\.sql\b),,
+RDF/XML,RDF[/-]XML,http://www.wikidata.org/entity/Q48940,looked up 2026-12-06
+JSON,\bJSON\b(?!-),http://www.wikidata.org/entity/Q2063,looked up 2026-12-06
+XML,(?<!TEI/)(?<!RDF/)(?<!RDF-)\bXML\b,http://www.wikidata.org/entity/Q2115,looked up 2026-12-06
+GeoJSON,(?i:geojson),http://www.wikidata.org/entity/Q5533904,looked up 2026-12-06
+Shapefile,(?i:shapefile)|\bSHP\b,http://www.wikidata.org/entity/Q278934,looked up 2026-12-06
+GeoPackage,(?i:geopackage)|\bGPKG\b,http://www.wikidata.org/entity/Q22908624,looked up 2026-12-06
+KML,\bKML\b,http://www.wikidata.org/entity/Q79587,looked up 2026-12-06
+GPX,\bGPX\b,http://www.wikidata.org/entity/Q576465,looked up 2026-12-06
+GML,\bGML\b,http://www.wikidata.org/entity/Q926165,looked up 2026-12-06
+PDF,\bPDF\b,http://www.wikidata.org/entity/Q42332,looked up 2026-12-06
+SVG,\bSVG\b,http://www.wikidata.org/entity/Q2078,looked up 2026-12-06
+PNG,\bPNG\b,http://www.wikidata.org/entity/Q178051,looked up 2026-12-06
+JPEG,\bJPE?G\b,http://www.wikidata.org/entity/Q2195,"looked up 2026-12-06; Q2195 is a conflation item, JFIF would be Q26329975"
+TIFF,\bTIFF?\b,http://www.wikidata.org/entity/Q215106,looked up 2026-12-06
+GeoTIFF,(?i:geotiff),http://www.wikidata.org/entity/Q1502796,looked up 2026-12-06
+plain text,(?i:plain[- ]text)|\.txt\b,http://www.wikidata.org/entity/Q1145976,looked up 2026-12-06
+SQL,(?i:\bSQL file\b|\.sql\b),http://www.wikidata.org/entity/Q47607,looked up 2026-12-06; the language item (media type application/sql)
 DOT (Graphviz),(?i:graphviz)|\.dot\b,,
-Excel workbook,(?i:\bexcel\b)|\.xlsx?\b,,
+Excel workbook,(?i:\bexcel\b)|\.xlsx?\b,http://www.wikidata.org/entity/Q63082925,looked up 2026-12-06; Office Open XML spreadsheet
 LAS point cloud,\bLAZ?\b|(?i:point cloud),,
 OBJ,\bOBJ\b,,
-glTF,\bglTF\b|\bGLB\b,,
+glTF,\bglTF\b|\bGLB\b,http://www.wikidata.org/entity/Q28135989,looked up 2026-12-06
 QR code image,(?i:qr[- ]code),,

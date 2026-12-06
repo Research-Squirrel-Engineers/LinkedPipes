@@ -2,10 +2,29 @@
 var LP_PLAYGROUND = {
 "formats":{
 "http://www.wikidata.org/entity/Q114409":"Turtle",
+"http://www.wikidata.org/entity/Q1145976":"plain text",
 "http://www.wikidata.org/entity/Q124622467":"TEI/XML",
+"http://www.wikidata.org/entity/Q1502796":"GeoTIFF",
 "http://www.wikidata.org/entity/Q16834355":"Cypher Query Language",
+"http://www.wikidata.org/entity/Q178051":"PNG",
+"http://www.wikidata.org/entity/Q2063":"JSON",
+"http://www.wikidata.org/entity/Q2078":"SVG",
+"http://www.wikidata.org/entity/Q2115":"XML",
+"http://www.wikidata.org/entity/Q215106":"TIFF",
+"http://www.wikidata.org/entity/Q2195":"JPEG",
+"http://www.wikidata.org/entity/Q22908624":"GeoPackage",
+"http://www.wikidata.org/entity/Q278934":"Shapefile",
+"http://www.wikidata.org/entity/Q28135989":"glTF",
+"http://www.wikidata.org/entity/Q42332":"PDF",
+"http://www.wikidata.org/entity/Q47607":"SQL",
+"http://www.wikidata.org/entity/Q48940":"RDF/XML",
+"http://www.wikidata.org/entity/Q5533904":"GeoJSON",
+"http://www.wikidata.org/entity/Q576465":"GPX",
 "http://www.wikidata.org/entity/Q6108942":"JSON-LD",
+"http://www.wikidata.org/entity/Q63082925":"Excel workbook",
+"http://www.wikidata.org/entity/Q79587":"KML",
 "http://www.wikidata.org/entity/Q8811":"HTML",
+"http://www.wikidata.org/entity/Q926165":"GML",
 "http://www.wikidata.org/entity/Q935809":"comma-separated values",
 "https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940":"Alligator file"
 },
@@ -279,7 +298,9 @@ var LP_PLAYGROUND = {
 "label":"Neo4J Database"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q178051"
+],
 "id":"images",
 "label":"Screenshot of Graph (PNG)"
 }
@@ -366,7 +387,9 @@ var LP_PLAYGROUND = {
 ],
 "stores":[
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q1145976"
+],
 "id":"csv",
 "label":"Jules_Vernes_Five_Weeks_in_a_balloon.txt"
 },
@@ -381,7 +404,9 @@ var LP_PLAYGROUND = {
 "label":"Annotated Recogito Dataset"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q5533904"
+],
 "id":"geojson",
 "label":"GeoJSON"
 },
@@ -396,7 +421,9 @@ var LP_PLAYGROUND = {
 "label":"Enriched QGIS Vector Layer"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q42332"
+],
 "id":"qgismap",
 "label":"Map PDF"
 }
@@ -513,7 +540,9 @@ var LP_PLAYGROUND = {
 "label":"Enriched QGIS Vector Layer"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q42332"
+],
 "id":"qgismap",
 "label":"Map PDF"
 },
@@ -528,7 +557,9 @@ var LP_PLAYGROUND = {
 "label":"CIIC Scan"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q178051"
+],
 "id":"img8283",
 "label":"ciic_82_83.PNG"
 },
@@ -562,7 +593,9 @@ var LP_PLAYGROUND = {
 "label":"QGIS Vector Layerv"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q178051"
+],
 "id":"images",
 "label":"Map Image (PNG)"
 }
@@ -659,7 +692,9 @@ var LP_PLAYGROUND = {
 "label":"PostGIS CSV"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q178051"
+],
 "id":"images",
 "label":"Density Map Images (PNG)"
 }
@@ -767,7 +802,9 @@ var LP_PLAYGROUND = {
 "label":"CISP MS Access Database"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q47607"
+],
 "id":"sqlfile",
 "label":"SQL File"
 },
@@ -806,7 +843,9 @@ var LP_PLAYGROUND = {
 "label":"QGIS Vector Layer"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q178051"
+],
 "id":"images",
 "label":"Map Image (PNG)"
 }
@@ -1581,6 +1620,7 @@ var LP_PLAYGROUND = {
 "name":"Recogito",
 "qid":"Q74692524",
 "reads":[
+"http://www.wikidata.org/entity/Q1145976",
 "http://www.wikidata.org/entity/Q124622467"
 ],
 "writes":[]

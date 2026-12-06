@@ -170,7 +170,7 @@ def to_graph(p: Pipe, reg: Graph | None = None) -> Graph:
     uri = PIPE[p.id]
     label, desc = PIPES.get(p.id, (p.id, ""))
     g.add((uri, RDF.type, LP.LinkedPipe)); g.add((uri, RDFS.label, Literal(label, lang="en")))
-    for top in (PROV.Plan, DCAT.Resource, CRM.E29_Design_or_Procedure):       # the top anchors, stated so that consumers need no reasoner
+    for top in (PROV.Plan, DCAT.Dataset, CRMDIG.D1_Digital_Object, CRM.E29_Design_or_Procedure):       # the top anchors, stated so that consumers need no reasoner
         g.add((uri, RDF.type, top))
     g.add((uri, DCTERMS.title, Literal(label, lang="en"))); g.add((uri, DCTERMS.identifier, Literal(p.id)))
     g.add((uri, DCTERMS.description, Literal(desc or f"Linked Pipe {label}.", lang="en")))
@@ -248,7 +248,7 @@ def catalogue(ids: list[str]) -> Graph:
     g.add((c, FOAF.homepage, URIRef(SITE)))
     g.add((c, DCTERMS.license, URIRef("https://creativecommons.org/publicdomain/zero/1.0/")))
     for i in ids:
-        g.add((c, DCAT.resource, PIPE[i])); g.add((c, PROV.hadMember, PIPE[i]))
+        g.add((c, DCAT.dataset, PIPE[i])); g.add((c, DCAT.resource, PIPE[i])); g.add((c, PROV.hadMember, PIPE[i]))
     return g
 
 

@@ -41,7 +41,7 @@ lps:FormatShape a sh:NodeShape ; sh:targetClass lp:FileFormat ; sh:nodeKind sh:I
 
 # Top anchors (DCAT / DCAT-AP, PROV-O, CIDOC CRM / CRMdig): what the application profile and the three models ask for, stated on the data itself.
 lps:PipeAnchorShape a sh:NodeShape ; sh:targetClass lp:LinkedPipe ;
-    sh:class prov:Plan , dcat:Resource , crm:E29_Design_or_Procedure ;
+    sh:class prov:Plan , dcat:Dataset , crmdig:D1_Digital_Object , crm:E29_Design_or_Procedure ;
     sh:property [ sh:path dct:title ; sh:minCount 1 ; sh:message "A pipe needs a title (dct:title, DCAT-AP)." ] ;
     sh:property [ sh:path dct:description ; sh:minCount 1 ; sh:message "A pipe needs a description (dct:description, DCAT-AP)." ] .
 
@@ -53,6 +53,6 @@ lps:CatalogueShape a sh:NodeShape ; sh:targetClass lp:PipeCatalogue ;
     sh:class dcat:Catalog ;
     sh:property [ sh:path dct:title ; sh:minCount 1 ; sh:message "A catalogue needs a title (dct:title, DCAT-AP)." ] ;
     sh:property [ sh:path dct:description ; sh:minCount 1 ; sh:message "A catalogue needs a description (dct:description, DCAT-AP)." ] ;
-    sh:property [ sh:path dcat:resource ; sh:minCount 1 ; sh:message "A catalogue lists its pipes (dcat:resource)." ] .
+    sh:property [ sh:path dcat:dataset ; sh:minCount 1 ; sh:message "A catalogue lists its pipes (dcat:dataset)." ] .
 
 lps:FormatAnchorShape a sh:NodeShape ; sh:targetClass lp:FileFormat ; sh:class crm:E55_Type .

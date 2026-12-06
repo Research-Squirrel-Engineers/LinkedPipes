@@ -28,7 +28,7 @@
 #################################################################
 
 :LinkedPipe rdf:type owl:Class ;
-    rdfs:subClassOf prov:Plan , dcat:Resource , crm:E29_Design_or_Procedure ;
+    rdfs:subClassOf prov:Plan , dcat:Dataset , crmdig:D1_Digital_Object , crm:E29_Design_or_Procedure ;
     rdfs:label "Linked Pipe"@en ;
     rdfs:comment "A research workflow made of steps (lp:Script) that are connected by data stores. Has a URI of the form https://w3id.org/linkedpipes/pipe/<id>."@en .
 
@@ -61,7 +61,7 @@
 # SPARQL query with RDFS entailment finds the Linked Pipes data under each of them:
 #
 #   concept                 DCAT / DCAT-AP            PROV-O                  CIDOC CRM / CRMdig
-#   lp:LinkedPipe (plan)    dcat:Resource             prov:Plan               crm:E29 Design or Procedure
+#   lp:LinkedPipe (plan)    dcat:Dataset              prov:Plan               crmdig:D1 Digital Object, crm:E29 Design or Procedure
 #   lp:Script (step)        -                         prov:Agent              crm:E29 Design or Procedure (run: crmdig:D10 Software Execution)
 #   dfd:DataStore           dcat:Dataset              prov:Entity             crmdig:D1 Digital Object
 #   lp:FileFormat           dct:MediaTypeOrExtent     -                       crm:E55 Type
@@ -71,6 +71,8 @@
 # DCAT-AP: the catalogue, the pipes (dct:title, dct:description, dct:identifier) and the stores (dct:format) carry the properties the application
 # profile asks for; the stores are dcat:Dataset. A store's dct:format corresponds to dcat:mediaType / dct:format of a dcat:Distribution.
 # Provenance: the flow is stated in PROV-O terms (prov:wasDerivedFrom, prov:wasAttributedTo) as well as in DFD terms (dfd:fromEntity, dfd:toEntity).
+# A pipe is a dcat:Dataset (a digital description of a workflow, published and citable) and so a crmdig:D1 Digital Object; at the same time it is the plan
+# (prov:Plan) and the procedure (crm:E29) that a run follows.
 # CIDOC CRM: a pipe is a procedure (E29) that is carried out by a software execution (CRMdig D10) on digital objects (D1); the file format is a type (E55).
 dfd:DataStore rdfs:subClassOf dcat:Dataset , crmdig:D1_Digital_Object .
 rset:Tool rdfs:subClassOf prov:SoftwareAgent , crmdig:D14_Software .

@@ -5,7 +5,83 @@
 @prefix tool: <https://w3id.org/linkedpipes/tool/> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 
-tool:7FGCEY65 lp:canRead wd:Q124622467 .
+wd:Q114409 a lp:FileFormat ;
+    rdfs:label "Turtle"@en .
+
+wd:Q1502796 a lp:FileFormat ;
+    rdfs:label "GeoTIFF"@en .
+
+wd:Q16834355 a lp:FileFormat ;
+    rdfs:label "Cypher Query Language"@en .
+
+wd:Q178051 a lp:FileFormat ;
+    rdfs:label "PNG"@en .
+
+wd:Q2063 a lp:FileFormat ;
+    rdfs:label "JSON"@en .
+
+wd:Q2078 a lp:FileFormat ;
+    rdfs:label "SVG"@en .
+
+wd:Q2115 a lp:FileFormat ;
+    rdfs:label "XML"@en .
+
+wd:Q215106 a lp:FileFormat ;
+    rdfs:label "TIFF"@en .
+
+wd:Q2195 a lp:FileFormat ;
+    rdfs:label "JPEG"@en .
+
+wd:Q22908624 a lp:FileFormat ;
+    rdfs:label "GeoPackage"@en .
+
+wd:Q278934 a lp:FileFormat ;
+    rdfs:label "Shapefile"@en .
+
+wd:Q28135989 a lp:FileFormat ;
+    rdfs:label "glTF"@en .
+
+wd:Q42332 a lp:FileFormat ;
+    rdfs:label "PDF"@en .
+
+wd:Q47607 a lp:FileFormat ;
+    rdfs:label "SQL"@en .
+
+wd:Q48940 a lp:FileFormat ;
+    rdfs:label "RDF/XML"@en .
+
+wd:Q5533904 a lp:FileFormat ;
+    rdfs:label "GeoJSON"@en .
+
+wd:Q576465 a lp:FileFormat ;
+    rdfs:label "GPX"@en .
+
+wd:Q6108942 a lp:FileFormat ;
+    rdfs:label "JSON-LD"@en .
+
+wd:Q63082925 a lp:FileFormat ;
+    rdfs:label "Excel workbook"@en .
+
+wd:Q79587 a lp:FileFormat ;
+    rdfs:label "KML"@en .
+
+wd:Q8811 a lp:FileFormat ;
+    rdfs:label "HTML"@en .
+
+wd:Q926165 a lp:FileFormat ;
+    rdfs:label "GML"@en .
+
+wd:Q935809 a lp:FileFormat ;
+    rdfs:label "comma-separated values"@en .
+
+<https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat ;
+    rdfs:label "Alligator file"@en .
+
+tool:7FGCEY65 lp:canRead wd:Q1145976,
+        wd:Q124622467 .
+
+wd:Q1145976 a lp:FileFormat ;
+    rdfs:label "plain text"@en .
 
 wd:Q124622467 a lp:FileFormat ;
     rdfs:label "TEI/XML"@en .

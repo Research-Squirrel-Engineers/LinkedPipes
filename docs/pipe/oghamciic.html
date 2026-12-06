@@ -22,7 +22,7 @@
 <tr><td>0</td><td>Manual digitization process<br><code>pipe:oghamciic/booktocsv</code></td><td>&ndash;</td><td>CIIC Book by Macalister</td><td>CIIC Google Spreadsheet</td></tr><tr><td>1</td><td>Google Spreadsheet to CSV Export<br><code>pipe:oghamciic/gcsvtocsv</code></td><td>&ndash;</td><td>CIIC Google Spreadsheet</td><td>CIIC CSV</td></tr><tr><td>2</td><td>CSV to POSTGIS Import (for Enrichment and Data Cleaning)<br><code>pipe:oghamciic/csvtopostgis</code></td><td>&ndash;</td><td>CIIC CSV</td><td>PostGIS Ogham Database</td></tr><tr><td>3</td><td>POSTGIS to CSV Export<br><code>pipe:oghamciic/postgistocsv</code></td><td>&ndash;</td><td>PostGIS Ogham Database</td><td>PostGIS CSV</td></tr><tr><td>4</td><td>R Script<br><code>pipe:oghamciic/rscript</code></td><td>&ndash;</td><td>PostGIS CSV</td><td>Density Map Images (PNG)</td></tr></table>
 <h2>Data stores</h2>
 <table><tr><th>Data store</th><th>Role in the pipe</th><th>File formats (dct:format)</th><th>Written by</th><th>Read by</th></tr>
-<tr class="input"><td>CIIC Book by Macalister<br><code>pipe:oghamciic/book</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>Manual digitization process</td></tr><tr class="intermediate"><td>CIIC Google Spreadsheet<br><code>pipe:oghamciic/gcsv</code></td><td>intermediate</td><td>&ndash;</td><td>Manual digitization process</td><td>Google Spreadsheet to CSV Export</td></tr><tr class="intermediate"><td>CIIC CSV<br><code>pipe:oghamciic/csv</code></td><td>intermediate</td><td>comma-separated values</td><td>Google Spreadsheet to CSV Export</td><td>CSV to POSTGIS Import (for Enrichment and Data Cleaning)</td></tr><tr class="intermediate"><td>PostGIS Ogham Database<br><code>pipe:oghamciic/postgisogham</code></td><td>intermediate</td><td>&ndash;</td><td>CSV to POSTGIS Import (for Enrichment and Data Cleaning)</td><td>POSTGIS to CSV Export</td></tr><tr class="intermediate"><td>PostGIS CSV<br><code>pipe:oghamciic/csv2</code></td><td>intermediate</td><td>comma-separated values</td><td>POSTGIS to CSV Export</td><td>R Script</td></tr><tr class="output"><td>Density Map Images (PNG)<br><code>pipe:oghamciic/images</code></td><td>output</td><td>&ndash;</td><td>R Script</td><td>&ndash;</td></tr></table>
+<tr class="input"><td>CIIC Book by Macalister<br><code>pipe:oghamciic/book</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>Manual digitization process</td></tr><tr class="intermediate"><td>CIIC Google Spreadsheet<br><code>pipe:oghamciic/gcsv</code></td><td>intermediate</td><td>&ndash;</td><td>Manual digitization process</td><td>Google Spreadsheet to CSV Export</td></tr><tr class="intermediate"><td>CIIC CSV<br><code>pipe:oghamciic/csv</code></td><td>intermediate</td><td>comma-separated values</td><td>Google Spreadsheet to CSV Export</td><td>CSV to POSTGIS Import (for Enrichment and Data Cleaning)</td></tr><tr class="intermediate"><td>PostGIS Ogham Database<br><code>pipe:oghamciic/postgisogham</code></td><td>intermediate</td><td>&ndash;</td><td>CSV to POSTGIS Import (for Enrichment and Data Cleaning)</td><td>POSTGIS to CSV Export</td></tr><tr class="intermediate"><td>PostGIS CSV<br><code>pipe:oghamciic/csv2</code></td><td>intermediate</td><td>comma-separated values</td><td>POSTGIS to CSV Export</td><td>R Script</td></tr><tr class="output"><td>Density Map Images (PNG)<br><code>pipe:oghamciic/images</code></td><td>output</td><td>PNG</td><td>R Script</td><td>&ndash;</td></tr></table>
 <h2>Do the file formats fit?</h2>
 <p>A step fits a data store when its tools can read (<code>lp:canRead</code>) respectively write (<code>lp:canWrite</code>) at least one of the formats of the store (<code>dct:format</code>). &ldquo;unknown&rdquo; means that the store or the tools have no file format yet; steps without a registry tool are not checked. The formats of the tools come from the chublets (<code>py/import_chublets.py</code>). The result below was computed when the page was built with the query underneath; it can be run on <a href="../rdf/all.ttl">all.ttl</a>, <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and <a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a> in any SPARQL engine.</p>
 <table><tr><th>Step</th><th>Direction</th><th>Data store</th><th>Tools</th><th>Verdict</th><th>Shared formats</th></tr></table>
@@ -92,6 +92,9 @@ ORDER BY ?format ?name</pre></details>
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
+wd:Q178051 a lp:FileFormat,
+        crm:E55_Type .
+
 wd:Q935809 a lp:FileFormat,
         crm:E55_Type .
 
@@ -127,6 +130,7 @@ wd:Q935809 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label &quot;Density Map Images (PNG)&quot;@en ;
+    dct:format wd:Q178051 ;
     dct:title &quot;Density Map Images (PNG)&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/oghamciic/rscript&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/oghamciic/csv2&gt; .
@@ -199,7 +203,8 @@ wd:Q935809 a lp:FileFormat,
 
 pipe:oghamciic a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label &quot;Ogham CIIC&quot;@en ;
     lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/oghamciic/book&gt; ;

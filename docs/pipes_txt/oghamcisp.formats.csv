@@ -1,3 +1,5 @@
 store,format
+sqlfile,http://www.wikidata.org/entity/Q47607
 csv,http://www.wikidata.org/entity/Q935809
 ttl,http://www.wikidata.org/entity/Q114409
+images,http://www.wikidata.org/entity/Q178051

@@ -8,9 +8,9 @@
 <header><h1>Linked Pipes Ontology</h1>
 <p class="sub">namespace <code>http://linkedpipes.xyz/ontology/</code></p></header>
 <div class="card"><h3 style="margin-top:0">Top anchors</h3><p>The ontology is anchored in three models, by subclass axioms and without importing them:
-<b>DCAT / DCAT-AP</b> (the catalogue of pipes, the pipes as <code>dcat:Resource</code>, the stores as <code>dcat:Dataset</code>, formats as <code>dct:MediaTypeOrExtent</code>),
+<b>DCAT / DCAT-AP</b> (the catalogue of pipes, the pipes and the stores as <code>dcat:Dataset</code>, the catalogue lists the pipes with <code>dcat:dataset</code>; the stores as <code>dcat:Dataset</code>, formats as <code>dct:MediaTypeOrExtent</code>),
 <b>PROV-O</b> (a pipe is a <code>prov:Plan</code>, a step a <code>prov:Agent</code>, a store a <code>prov:Entity</code>, a tool a <code>prov:SoftwareAgent</code>) and
-<b>CIDOC CRM / CRMdig</b> (a pipe and its steps are <code>crm:E29 Design or Procedure</code>, a store a <code>crmdig:D1 Digital Object</code>, a tool <code>crmdig:D14 Software</code>, a file format <code>crm:E55 Type</code>; a run of a step corresponds to <code>crmdig:D10 Software Execution</code>).
+<b>CIDOC CRM / CRMdig</b> (a pipe is a <code>crmdig:D1 Digital Object</code> and, like its steps, a <code>crm:E29 Design or Procedure</code>, a store a <code>crmdig:D1 Digital Object</code>, a tool <code>crmdig:D14 Software</code>, a file format <code>crm:E55 Type</code>; a run of a step corresponds to <code>crmdig:D10 Software Execution</code>).
 The table is in the header of the ontology file.</p></div>
 <div class="card"><p>The Linked Pipes Ontology extends the Data Flow Diagram ontology (<a href="https://w3id.org/dfd/1.0.0">DFD</a>) and builds on PROV-O.
 A <span class="cls">lp:LinkedPipe</span> is a workflow whose steps (<span class="cls">lp:Script</span>, a <span class="prov">prov:Agent</span>) read from and write to data stores
@@ -19,7 +19,7 @@ Ontology files: <a href="ontology/dfd_lp_ext.ttl">dfd_lp_ext.ttl</a> (header), t
 <h2>Classes</h2><table><tr><th>Class</th><th>Subclass of</th></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/CSVDataStore">lp:CSVDataStore</a></td><td><a href="https://w3id.org/dfd/1.0.0/DataStore">dfd:DataStore</a></td></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/FileFormat">lp:FileFormat</a></td><td><a href="http://purl.org/dc/terms/MediaTypeOrExtent">http://purl.org/dc/terms/MediaTypeOrExtent</a>, <a href="http://www.cidoc-crm.org/cidoc-crm/E55_Type">http://www.cidoc-crm.org/cidoc-crm/E55_Type</a></td></tr>
-<tr><td><a href="http://linkedpipes.xyz/ontology/LinkedPipe">lp:LinkedPipe</a></td><td><a href="http://www.w3.org/ns/prov#Plan">prov:Plan</a>, <a href="http://www.w3.org/ns/dcat#Resource">http://www.w3.org/ns/dcat#Resource</a>, <a href="http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure">http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure</a></td></tr>
+<tr><td><a href="http://linkedpipes.xyz/ontology/LinkedPipe">lp:LinkedPipe</a></td><td><a href="http://www.w3.org/ns/prov#Plan">prov:Plan</a>, <a href="http://www.w3.org/ns/dcat#Dataset">http://www.w3.org/ns/dcat#Dataset</a>, <a href="http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object">http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object</a>, <a href="http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure">http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure</a></td></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/PipeCatalogue">lp:PipeCatalogue</a></td><td><a href="http://www.w3.org/ns/dcat#Catalog">http://www.w3.org/ns/dcat#Catalog</a>, <a href="http://www.w3.org/ns/prov#Collection">prov:Collection</a></td></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/Script">lp:Script</a></td><td><a href="http://www.w3.org/ns/prov#Agent">prov:Agent</a>, <a href="http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure">http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure</a></td></tr></table>
 <h2>Object properties</h2><table><tr><th>Property</th><th>Domain</th><th>Range</th></tr>
@@ -118,7 +118,8 @@ wd:Q935809 a lp:FileFormat,
 
 pipe:alligator a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label &quot;Alligator pipe&quot;@en ;
     lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; ;

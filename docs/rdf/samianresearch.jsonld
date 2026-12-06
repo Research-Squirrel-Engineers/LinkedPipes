@@ -11,7 +11,8 @@
     "@type": [
       "http://linkedpipes.xyz/ontology/LinkedPipe",
       "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
-      "http://www.w3.org/ns/dcat#Resource",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
       "http://www.w3.org/ns/prov#Plan"
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [

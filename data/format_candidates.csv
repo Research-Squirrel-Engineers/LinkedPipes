@@ -1,0 +1,116 @@
+label,qid,wikidata_label,description,media_type,instance_of
+RDF/XML,Q48940,RDF/XML,syntax defined by the W3C to express an RDF graph as an XML document,application/rdf+xml,"Q317623, Q20155966, Q235557, Q2661442, Q45941145"
+JSON,Q2063,JSON,text-based open standard designed for human-readable data interchange,application/json,"Q235557, Q24451526, Q681263, Q1048236, Q137273092"
+JSON,Q6108942,JSON-LD,method of encoding Linked Data using JSON,application/ld+json,"Q681263, Q2661442, Q57780448, Q24451526, Q235557"
+JSON,Q1057802,ABC,node js,,"Q9143, Q28922885, Q50843083"
+JSON,Q19281804,Json,musician,,Q5
+JSON,Q1164443,JSON-RPC,JSON-based wire protocol for remote procedure calls,,Q15836568
+JSON,Q61745167,JSON Meta Application Protocol,generic application messaging protocol intended to replace IMAP and SMTP,,Q132364
+JSON,Q111841144,JSON Lines,file format where each line is a valid JSON value,application/jsonl,Q235557
+JSON,Q132559222,JSON Formatter,Online tool,,"Q35127, Q104901669"
+XML,Q2115,XML,markup language by the W3C for encoding of data,"application/xml, text/xml","Q37045, Q235557, Q24451526, Q110994345, Q3839507"
+XML,Q193424,web service,"service offered by an electronic device to another electronic device, communicating with each other via the World Wide Web",,
+XML,Q33420,Malaysian Sign Language,sign language,,"Q34228, Q1288568"
+XML,Q780920,Text Encoding Initiative,an academic community concerned with practices for semantic markup of texts,,"Q936635, Q43229, Q37045"
+XML,Q2295992,XML namespace,method of providing unique elements and attributes in an XML document,,
+XML,Q108279291,XML Journal,periodical,,Q737498
+XML,Q95955197,xml,"fast and simple xml generator; supports attributes, CDATA, etc.; includes tests and examples",,Q783866
+XML,Q141739218,xml-file of a botanical field trip diary from 1766,zenodo dataset,,Q1172284
+XML,Q128755417,XML file positing in CrossRef,scholarly article,,Q13442814
+GeoJSON,Q5533904,GeoJSON,JSON subset for geospatial data,"application/vnd.geo+json, application/json, application/geo+json","Q1056408, Q235557"
+GeoJSON,Q107383690,geojson,Python library,,Q29642950
+GeoJSON,Q122212301,geojson.io,tool for editing map data,,Q985394
+GeoJSON,Q47471090,RFC 8142: GeoJSON Text Sequences,request for comments publication,,Q212971
+GeoJSON,Q116964017,geojson-vt,JavaScript library,,Q783866
+Shapefile,Q278934,shapefile,package of file formats which together define geographic features,"application/vnd.shp, application/vnd.shx, application/vnd.dbf","Q5227330, Q235557"
+Shapefile,Q27486847,ESRI Shapefile Technical Description,technical specification,,Q20819677
+Shapefile,Q27486884,Shapefile main file,file format,application/octet-stream,Q235557
+Shapefile,Q27487109,Shapefile index file,file format,,Q235557
+Shapefile,Q27487348,Shapefile spatial index part 2,file format,,Q235557
+Shapefile,Q27487343,Shapefile spatial index part 1,file format,,Q235557
+Shapefile,Q27487424,Shapefile projections definitions file,file format,,Q235557
+GeoPackage,Q22908624,GeoPackage,open file format for geographic data,"application/octet-stream, application/geopackage+sqlite3","Q681263, Q235557"
+KML,Q26267864,Wikimedia KML file,KML file stored as wikitext on a Wikimedia project,,
+KML,Q79587,Keyhole Markup Language,notation for expressing geographic annotation and visualization within Internet-based maps,"application/vnd.google-earth.kml+xml, application/vnd.google-earth.kmz","Q20155966, Q1056408, Q235557"
+KML,Q43370241,Karol M Langner,researcher,,Q5
+KML,Q729735,chronic myeloid leukemia,myeloid leukemia that is characterized by over production of white blood cells,,Q112193867
+KML,Q2625213,Kemsley railway station,"railway station in Kemsley, Swale, Kent, England, UK",,Q55488
+KML,Q119816375,Kunstmuseum Winterthur,"art museum in Winterthur, Switzerland",,Q3196771
+KML,Q12690287,Labuan Matriculation College,"pre-university college in Labuan, Malaysia",,Q41176
+GPX,Q576465,GPS Exchange Format,XML based open file format to share GNSS data,application/gpx+xml,Q26085352
+GPX,Q18250941,Gpx1,protein-coding gene in the species Mus musculus,,Q7187
+GPX,Q18250944,Gpx3,protein-coding gene in the species Mus musculus,,Q7187
+GPX,Q56827160,"GPS eXchange Format, version 1.0",file format,,"Q576465, Q55155149"
+GPX,Q18247735,Prdx6,protein-coding gene in the species Mus musculus,,Q7187
+GPX,Q56827161,"GPS eXchange Format, version 1.1",file format,,"Q576465, Q55155149"
+GPX,Q29714691,PHGPx,protein-coding gene in the species Drosophila melanogaster,,Q7187
+GML,Q505674,Middle Low German,developmental stage of Low German that has evolved from the Old Saxon language in the High Middle Ages,,"Q2315359, Q33742"
+GML,Q926165,Geography Markup Language,used to describe geographical features,application/gml+xml,"Q235557, Q37045, Q20155966, Q317623, Q141914023"
+GML,Q1055941,Hostomel Airport,"airport serving Kyiv, Ukraine",,Q1248784
+GML,Q1543319,Graph Modelling Language,markup language,,"Q37045, Q235557"
+GML,Q164388,IBM Generalized Markup Language,markup language,,"Q37045, Q235557"
+GML,Q18026205,GML,protein-coding gene in the species Homo sapiens,,Q7187
+GML,Q29519034,Glycosylphosphatidylinositol anchored molecule like,mammalian protein found in Rattus norvegicus,,Q8054
+PDF,Q42332,PDF,family of file formats used to present documents,"application/pdf, application/x-pdf, application/x-bzpdf, application/x-gzpdf, application/acrobat","Q26085352, Q235557, Q81986407, Q694975"
+PDF,Q26085317,"Portable Document Format, version 1.7",version of the Portable Document Format file format,application/pdf,"Q235557, Q55155149"
+PDF,Q207522,probability density function,function whose integral over a region describes the probability of an event occurring in that region,,
+PDF,Q26085326,"Portable Document Format, version 1.4",deprecated version of the Portable Document Format file format,application/pdf,"Q235557, Q55155149"
+PDF,Q26085319,"Portable Document Format, version 1.6",deprecated version of the Portable Document Format file format,application/pdf,"Q235557, Q55155149"
+PDF,Q26085322,"Portable Document Format, version 1.5",deprecated version of the Portable Document Format file format,application/pdf,"Q235557, Q55155149"
+PDF,Q18045585,PDF,protein-coding gene in the species Homo sapiens,,Q7187
+PDF,Q47471253,RFC 7995: PDF Format for RFCs,request for comments publication,,Q212971
+PDF,Q113990056,PDF files from Kurs:Analysis,,,Q600134
+PDF,Q121068845,PDF file encryption on mobile phone using super-encryption of Variably Modified Permutation Composition (VMPC) and two square cipher algorithm,scientific article published in 2018,,Q13442814
+PDF,Q55951803,PDF file from Editorial Manager,,,Q13442814
+PDF,Q118385576,PDF file vulnerability detection,,,Q13442814
+SVG,Q2078,SVG,open standard for two-dimensional vector graphics,"image/svg+xml, image/SVG","Q105599400, Q20155966, Q26085352"
+SVG,Q108732410,SVG,video game news website,,"Q72398691, Q43229"
+SVG,Q19970,Stevenage railway station,"railway station serving Stevenage, Hertfordshire, England, UK",,Q55488
+SVG,Q1355258,Stavanger Airport,"international airport serving Stavanger, Norway",,"Q644371, Q502074, Q1248784, Q94993988"
+SVG,Q27662432,Saurabh Gadgil,Indian businessman,,Q5
+SVG,Q54971008,SVG,cell line,,"Q21014462, Q27555384"
+SVG,Q757,Saint Vincent and the Grenadines,island sovereign state in the Caribbean Sea,,"Q202686, Q112099, Q3624078, Q6256, Q11815167"
+JPEG,Q2195,JPEG,"conflation of multiple topics including compression algorithms, various file formats, standards/technical specifications and a non-profit organisation",image/jpeg,"Q21484471, Q235557, Q163740, Q2755432, Q186157, Q14946528"
+JPEG,Q62619848,JPEG,lossy compression algorithms used for image compression,,
+JPEG,Q27996264,JPEG,"family of related image file formats consisting of JFIF, EXIF, SPIFF and others",,"Q26085352, Q138645418"
+JPEG,Q26329975,JPEG File Interchange Format,compressed image file format,image/jpeg,Q26085352
+JPEG,Q1676669,"JPEG File Interchange Format, version 1.02",image file format,image/jpeg,"Q105599390, Q55155149"
+JPEG,Q1702547,Joint Photographic Experts Group,nonprofit organization,,"Q163740, Q865588"
+JPEG,Q50415953,JPEGMafia,American rapper and record producer (born 1989),,Q5
+JPEG,Q110854230,jpg file,a file that uses the jpg file format,,
+JPEG,Q26329648,"JPEG File Interchange Format (JFIF), version 1.0",compressed image file format,image/jpeg,"Q105599390, Q55155149"
+JPEG,Q26329547,"JPEG File Interchange Format, version 1.01",image file format,,Q26329975
+JPEG,Q26329663,"JPEG File Interchange Format, version 1.0",technical specification for the JPEG File Interchange Format,,Q317623
+JPEG,Q26329502,"JPEG File Interchange Format, version 1.01",technical specification for the JPEG File Interchange Format,,"Q105599390, Q55155149"
+TIFF,Q215106,TIFF,series of image file formats,image/tiff,Q26085352
+TIFF,Q37475155,Tiff,family name,,Q101352
+TIFF,Q390018,Toronto International Film Festival,"annual film festival held in Toronto, Canada",,"Q220505, Q43229, Q123980018"
+TIFF,Q16913772,Tiffany,female given name,,Q11879590
+TIFF,Q43380,CBS,American broadcast television and radio network,,"Q1254874, Q1061197"
+TIFF,Q1043431,Tokyo International Film Festival,"international film festival held annually in Tokyo, Japan",,"Q220505, Q43229"
+TIFF,Q1066858,Tiffany & Co.,American multinational luxury jewelry and specialty retailer,,"Q891723, Q106611381, Q4830453"
+GeoTIFF,Q1502796,GeoTIFF,file format,image/tiff,Q235557
+GeoTIFF,Q116963665,geotiff,JavaScript library,,Q783866
+GeoTIFF,Q99302754,Analysis of GeoTag Fields in GeoTiff,article published in 2002,,Q13442814
+plain text,Q1145976,plain text,computer data consisting only of unformatted characters of readable material,text/plain,"Q190087, Q235557, Q59155265"
+plain text,Q110930671,Plain Text,Austrian business audio podcast and television show,,"Q15416, Q24634210"
+plain text,Q86920,text file,kind of computer file containing plain text,text/plain,Q235557
+plain text,Q193097,ASCII art,visual art genre using plain-text characters (any character set) to draw pictures,,"Q1792379, Q129102445"
+plain text,Q16935517,text-based protocol,communications protocol whose content representation is in human-readable format,,
+plain text,Q110755486,plain text accounting,accounting with plain text files and scriptable software,,
+plain text,Q1162538,plaintext,"unencrypted information, as opposed to information encrypted for storage or transmission; usually means unencrypted information pending input into cryptographic algorithms",,Q137552198
+SQL,Q47607,SQL,"relational database language that allows to extract from data tables a series of records with selection, sorting and computation criteria, or to update, delete or add records","application/x-sql, application/sql","Q1144882, Q845739, Q9143, Q691358"
+SQL,Q319417,SQLite,serverless relational database management system (RDBMS),application/vnd.sqlite3,"Q1037852, Q35687379"
+SQL,Q1092514,SQLAlchemy,free software SQL toolkit and object-relational mapper,,"Q1172367, Q845739, Q188860, Q341, Q29642950"
+SQL,Q3373000,San Carlos Airport,"airport in California, United States",,"Q1248784, Q62447"
+SQL,Q47526254,sqlitebrowser,SQLite database manager with graphical interface,,"Q341, Q1130645, Q93533999"
+SQL,Q2575010,SQL*Plus,Interactive and batch query tool installed with Oracle Database installations,,"Q7397, Q9143"
+SQL,Q1231051,SQL Server Integration Services,a component of Microsoft SQL Server,,Q7397
+Excel workbook,Q63082925,Office Open XML Spreadsheet Document,file format,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,Q235557
+OBJ,Q1233197,oblique case,grammatical case,,
+OBJ,Q6592,trans-Neptunian object,any object in the Solar System that orbits the Sun at a greater average distance than Neptune,,Q17444909
+OBJ,Q6999,astronomical object,"physical body of astronomically-significant size, mass, or role, naturally occurring in a universe",,Q96251598
+OBJ,Q18593264,item of collection or exhibition,"defines an item, such as an object or document, that is a member of a collection or part of a repository",,
+OBJ,Q61058403,object classified as a historical monument,French object classified as a Historical Monument by the French State,,
+OBJ,Q61058419,object listed as historical monument,French object listed as a Historical Monument by the French State,,
+OBJ,Q188531,Objective-C,"general-purpose, high-level, object-oriented programming language",,"Q9143, Q28922858, Q28922893, Q899523, Q12772052"

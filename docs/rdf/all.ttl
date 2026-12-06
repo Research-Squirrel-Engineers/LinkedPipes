@@ -19,6 +19,14 @@
     dct:description "Research workflows as Linked Data: pipes of tools and data stores, with the file formats that connect them."@en ;
     dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
     dct:title "Linked Pipes"@en ;
+    dcat:dataset pipe:AAA,
+        pipe:alligator,
+        pipe:alligator_legacy,
+        pipe:julesverne,
+        pipe:ogham_recogito_qgis,
+        pipe:oghamciic,
+        pipe:oghamcisp,
+        pipe:samianresearch ;
     dcat:resource pipe:AAA,
         pipe:alligator,
         pipe:alligator_legacy,
@@ -36,6 +44,15 @@
         pipe:oghamcisp,
         pipe:samianresearch ;
     foaf:homepage <https://linkedpipes.xyz/> .
+
+wd:Q1145976 a lp:FileFormat,
+        crm:E55_Type .
+
+wd:Q47607 a lp:FileFormat,
+        crm:E55_Type .
+
+wd:Q5533904 a lp:FileFormat,
+        crm:E55_Type .
 
 wd:Q8811 a lp:FileFormat,
         crm:E55_Type .
@@ -66,6 +83,9 @@ wd:Q8811 a lp:FileFormat,
     lp:pipeindex "5"^^xsd:int ;
     rdfs:comment "Decision point of the pipe."@en ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/samianresearch/lod> .
+
+wd:Q42332 a lp:FileFormat,
+        crm:E55_Type .
 
 <https://w3id.org/linkedpipes/pipe/AAA/alligator> a lp:Script,
         crm:E29_Design_or_Procedure,
@@ -195,6 +215,7 @@ wd:Q8811 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Screenshot of Graph (PNG)"@en ;
+    dct:format wd:Q178051 ;
     dct:title "Screenshot of Graph (PNG)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> .
@@ -222,6 +243,7 @@ wd:Q8811 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Map PDF"@en ;
+    dct:format wd:Q42332 ;
     dct:title "Map PDF"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched> .
@@ -319,6 +341,7 @@ wd:Q8811 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Map Image (PNG)"@en ;
+    dct:format wd:Q178051 ;
     dct:title "Map Image (PNG)"@en .
 
 <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283> a crmdig:D1_Digital_Object,
@@ -326,6 +349,7 @@ wd:Q8811 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "ciic_82_83.PNG"@en ;
+    dct:format wd:Q178051 ;
     dct:title "ciic_82_83.PNG"@en .
 
 <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf> a crmdig:D1_Digital_Object,
@@ -340,6 +364,7 @@ wd:Q8811 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Map PDF"@en ;
+    dct:format wd:Q42332 ;
     dct:title "Map PDF"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched> .
@@ -460,6 +485,7 @@ wd:Q8811 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Density Map Images (PNG)"@en ;
+    dct:format wd:Q178051 ;
     dct:title "Density Map Images (PNG)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/rscript> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/csv2> .
@@ -505,6 +531,7 @@ wd:Q8811 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Map Image (PNG)"@en ;
+    dct:format wd:Q178051 ;
     dct:title "Map Image (PNG)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer> .
@@ -757,6 +784,7 @@ wd:Q16834355 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Jules_Vernes_Five_Weeks_in_a_balloon.txt"@en ;
+    dct:format wd:Q1145976 ;
     dct:title "Jules_Vernes_Five_Weeks_in_a_balloon.txt"@en ;
     rdfs:seeAlso <https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001> .
 
@@ -765,6 +793,7 @@ wd:Q16834355 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "GeoJSON"@en ;
+    dct:format wd:Q5533904 ;
     dct:title "GeoJSON"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods> .
@@ -956,6 +985,7 @@ wd:Q16834355 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "SQL File"@en ;
+    dct:format wd:Q47607 ;
     dct:title "SQL File"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess> .
@@ -1036,9 +1066,13 @@ wd:Q16834355 a lp:FileFormat,
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/samianresearch/python> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/samianresearch/csvs> .
 
+wd:Q178051 a lp:FileFormat,
+        crm:E55_Type .
+
 pipe:alligator a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "Alligator pipe"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
@@ -1054,7 +1088,8 @@ pipe:alligator a lp:LinkedPipe,
 
 pipe:AAA a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "AAA pipe"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/AAA/statisticaldata> ;
@@ -1071,7 +1106,8 @@ pipe:AAA a lp:LinkedPipe,
 
 pipe:oghamciic a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "Ogham CIIC"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/oghamciic/book> ;
@@ -1089,7 +1125,8 @@ pipe:oghamciic a lp:LinkedPipe,
 
 pipe:alligator_legacy a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "Alligator pipe (legacy)"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata> ;
@@ -1108,7 +1145,8 @@ pipe:alligator_legacy a lp:LinkedPipe,
 
 pipe:julesverne a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "Jules Verne example"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/julesverne/csv> ;
@@ -1127,7 +1165,8 @@ pipe:julesverne a lp:LinkedPipe,
 
 pipe:ogham_recogito_qgis a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "Ogham Recogito to QGIS"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book>,
@@ -1162,9 +1201,13 @@ pipe:ogham_recogito_qgis a lp:LinkedPipe,
     rdfs:comment "The Jules Verne workflow applied to the Ogham inscriptions of the CIIC."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/ogham_recogito_qgis.html> .
 
+wd:Q935809 a lp:FileFormat,
+        crm:E55_Type .
+
 pipe:samianresearch a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "Samian Research"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch> ;
@@ -1183,12 +1226,10 @@ pipe:samianresearch a lp:LinkedPipe,
     rdfs:comment "From the Samian Research database through views and Python to Linked Open Data."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/samianresearch.html> .
 
-wd:Q935809 a lp:FileFormat,
-        crm:E55_Type .
-
 pipe:oghamcisp a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "Ogham CISP"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess> ;

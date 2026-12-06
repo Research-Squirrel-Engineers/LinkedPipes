@@ -15,6 +15,12 @@
 wd:Q114409 a lp:FileFormat,
         crm:E55_Type .
 
+wd:Q178051 a lp:FileFormat,
+        crm:E55_Type .
+
+wd:Q47607 a lp:FileFormat,
+        crm:E55_Type .
+
 wd:Q935809 a lp:FileFormat,
         crm:E55_Type .
 
@@ -41,6 +47,7 @@ wd:Q935809 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Map Image (PNG)"@en ;
+    dct:format wd:Q178051 ;
     dct:title "Map Image (PNG)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer> .
@@ -159,6 +166,7 @@ wd:Q935809 a lp:FileFormat,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "SQL File"@en ;
+    dct:format wd:Q47607 ;
     dct:title "SQL File"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess> .
@@ -175,7 +183,8 @@ wd:Q935809 a lp:FileFormat,
 
 pipe:oghamcisp a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "Ogham CISP"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess> ;

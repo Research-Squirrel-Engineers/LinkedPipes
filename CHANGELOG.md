@@ -7,7 +7,7 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 ## [0.5.0] - unreleased
 
 ### Added
-- Top anchors: the ontology (0.6.0) is aligned to DCAT / DCAT-AP (`dcat:Resource`, `dcat:Dataset`, `dcat:Catalog`), PROV-O (`prov:Plan`, `prov:Entity`, `prov:SoftwareAgent`) and CIDOC CRM / CRMdig (`crm:E29`, `crm:E55`, `crmdig:D1`, `crmdig:D14`, `crmdig:D10`) by subclass axioms; new class `lp:PipeCatalogue`; the pipe data carries the types, `dct:title`, `dct:description` and `dct:identifier`; `docs/rdf/all.ttl` holds a `dcat:Catalog` of all pipes; SHACL shapes for the anchors.
+- Top anchors: the ontology (0.6.0) is aligned to DCAT / DCAT-AP (`dcat:Dataset` for pipes and stores, `dcat:Catalog`), PROV-O (`prov:Plan`, `prov:Entity`, `prov:SoftwareAgent`) and CIDOC CRM / CRMdig (`crm:E29`, `crm:E55`, `crmdig:D1` (pipes and stores), `crmdig:D14`, `crmdig:D10`) by subclass axioms; new class `lp:PipeCatalogue`; the pipe data carries the types, `dct:title`, `dct:description` and `dct:identifier`; `docs/rdf/all.ttl` holds a `dcat:Catalog` of all pipes; SHACL shapes for the anchors.
 - Graphics fit the canvas (viewer, pipe pages, playground) and have a Fullscreen button; the playground draws a preview of the pipe with PNG and SVG download.
 - Every text file in `docs/pipes_txt/` is built; title and description from `# title:` and `# description:` comment lines.
 - File formats: vocabulary `data/formats.csv`, suggestions from the old registry codes, `py/annotate_pipes.py` reads store labels, `py/lookup_format_iris.py` proposes Wikidata items; six more pipes annotated.

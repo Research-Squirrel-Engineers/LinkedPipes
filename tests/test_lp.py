@@ -99,7 +99,7 @@ class TopAnchors(unittest.TestCase):
         from rdflib import Graph, RDFS
         o = Graph().parse(ROOT / "ontology" / "dfd_lp_ext.ttl", format="turtle")
         sup = lambda c: set(o.objects(c, RDFS.subClassOf))
-        self.assertTrue({L.PROV.Plan, L.DCAT.Resource, L.CRM.E29_Design_or_Procedure} <= sup(L.LP.LinkedPipe))
+        self.assertTrue({L.PROV.Plan, L.DCAT.Dataset, L.CRMDIG.D1_Digital_Object, L.CRM.E29_Design_or_Procedure} <= sup(L.LP.LinkedPipe))
         self.assertTrue({L.DCAT.Dataset, L.CRMDIG.D1_Digital_Object} <= sup(L.DFD.DataStore))
         self.assertIn(L.CRMDIG.D14_Software, sup(L.RSET.Tool))
         self.assertIn(L.DCAT.Catalog, sup(L.LP.PipeCatalogue))
@@ -109,11 +109,11 @@ class TopAnchors(unittest.TestCase):
         p = L.parse("t", "a=>subroutine: Data (CSV)|data\nb=>subroutine: Step|script\na->b\n")
         g = L.to_graph(p, L.load_registry())
         pipe = L.PIPE["t"]
-        for t in (L.PROV.Plan, L.DCAT.Resource, L.CRM.E29_Design_or_Procedure):
+        for t in (L.PROV.Plan, L.DCAT.Dataset, L.CRMDIG.D1_Digital_Object, L.CRM.E29_Design_or_Procedure):
             self.assertIn((pipe, RDF.type, t), g)
         self.assertIn((L.PIPE["t/a"], RDF.type, L.DCAT.Dataset), g)
         c = L.catalogue(["t"])
-        self.assertIn((L.PIPE["t"], None, None) and (None, L.DCAT.resource, pipe), c)
+        self.assertIn((L.PIPE["t"], None, None) and (None, L.DCAT.dataset, pipe), c)
 
 
 class Vocabulary(unittest.TestCase):
@@ -126,11 +126,11 @@ class Vocabulary(unittest.TestCase):
 
     def test_store_labels_name_formats(self):
         vocab = S.vocabulary()
-        p = L.parse("t", "a=>subroutine: Allen relations (TTL, Cypher, CSV)|data\nb=>subroutine: Alligator file (.agt)|data\nc=>subroutine: Map Image (PNG)|data\n")
+        p = L.parse("t", "a=>subroutine: Allen relations (TTL, Cypher, CSV)|data\nb=>subroutine: Alligator file (.agt)|data\nc=>subroutine: Scan (OBJ)|data\n")
         found, missing = AP.store_formats(p, vocab)
         self.assertEqual(sorted(f for s, f in found if s == "a"), sorted([str(L.WD["Q114409"]), str(L.WD["Q16834355"]), str(L.WD["Q935809"])]))
         self.assertEqual([s for s, _ in found if s == "b"], ["b"])
-        self.assertIn("PNG", missing)                                  # named, but the vocabulary has no IRI yet
+        self.assertIn("OBJ", missing)                                  # named, but the vocabulary has no IRI yet
 
     def test_a_pipe_file_with_a_title_joins_the_site(self):
         f = ROOT / "docs" / "pipes_txt" / "_testpipe.txt"

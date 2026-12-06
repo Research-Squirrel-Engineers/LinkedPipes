@@ -1,10 +1,32 @@
 [
   {
+    "@id": "http://www.wikidata.org/entity/Q1145976",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
+    "@id": "http://www.wikidata.org/entity/Q42332",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
+    "@id": "http://www.wikidata.org/entity/Q5533904",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne",
     "@type": [
       "http://linkedpipes.xyz/ontology/LinkedPipe",
       "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
-      "http://www.w3.org/ns/dcat#Resource",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
       "http://www.w3.org/ns/prov#Plan"
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [
@@ -111,6 +133,11 @@
       "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q1145976"
+      }
+    ],
     "http://purl.org/dc/terms/title": [
       {
         "@language": "en",
@@ -136,6 +163,11 @@
       "http://www.w3.org/ns/dcat#Dataset",
       "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q5533904"
+      }
     ],
     "http://purl.org/dc/terms/title": [
       {
@@ -229,6 +261,11 @@
       "http://www.w3.org/ns/dcat#Dataset",
       "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q42332"
+      }
     ],
     "http://purl.org/dc/terms/title": [
       {

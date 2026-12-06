@@ -13,11 +13,21 @@
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+wd:Q1145976 a lp:FileFormat,
+        crm:E55_Type .
+
+wd:Q42332 a lp:FileFormat,
+        crm:E55_Type .
+
+wd:Q5533904 a lp:FileFormat,
+        crm:E55_Type .
+
 <https://w3id.org/linkedpipes/pipe/julesverne/qgismap> a crmdig:D1_Digital_Object,
         dcat:Dataset,
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Map PDF"@en ;
+    dct:format wd:Q42332 ;
     dct:title "Map PDF"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched> .
@@ -98,6 +108,7 @@
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "Jules_Vernes_Five_Weeks_in_a_balloon.txt"@en ;
+    dct:format wd:Q1145976 ;
     dct:title "Jules_Vernes_Five_Weeks_in_a_balloon.txt"@en ;
     rdfs:seeAlso <https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001> .
 
@@ -106,6 +117,7 @@
         prov:Entity,
         dfd:DataStore ;
     rdfs:label "GeoJSON"@en ;
+    dct:format wd:Q5533904 ;
     dct:title "GeoJSON"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods> .
@@ -139,7 +151,8 @@
 
 pipe:julesverne a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
-        dcat:Resource,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
         prov:Plan ;
     rdfs:label "Jules Verne example"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/julesverne/csv> ;

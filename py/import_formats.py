@@ -62,6 +62,16 @@ def build(rows: list[dict], reg: Graph) -> tuple[Graph, list[str]]:
         g.add((fmt, RDF.type, L.LP.FileFormat))
         if r["label"]:
             g.add((fmt, RDFS.label, Literal(r["label"], lang="en")))
+    # the vocabulary (data/formats.csv): every format with an IRI gets its label, also when no tool names it yet (pipes can use it for their stores)
+    voc = ROOT / "data" / "formats.csv"
+    if voc.exists():
+        with voc.open(encoding="utf8", newline="") as fh:
+            for r in csv.DictReader(fh):
+                if (r.get("iri") or "").startswith("http") and r.get("label"):
+                    fmt = URIRef(r["iri"].strip())
+                    g.add((fmt, RDF.type, L.LP.FileFormat))
+                    if not any(g.objects(fmt, RDFS.label)):
+                        g.add((fmt, RDFS.label, Literal(r["label"].strip(), lang="en")))
     return g, problems
 
 
