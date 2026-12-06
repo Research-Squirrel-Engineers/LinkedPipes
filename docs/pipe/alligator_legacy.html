@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
-<header><h1>Alligator pipe (legacy)</h1>
-<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
+<nav class="menu" aria-label="Main menu"><a href="../index.html">Start</a><a href="../pipe/index.html" class="on" aria-current="page">Pipes</a><a href="../viewer.html">Viewer</a><a href="../playground.html">Playground</a><a href="../tools/index.html">Tool registry</a><a href="../ontology.html">Ontology</a><a class="ext" href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></nav>
+<header><h1>Alligator pipe (legacy)</h1></header>
 <div class="card"><p>The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot.</p>
 <table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/alligator_legacy</code></td></tr>
 <tr><th>Goes in</th><td>Statistical data (CSV)</td></tr><tr><th>Comes out</th><td>Screenshot of Graph (PNG)</td></tr>
@@ -16,6 +16,7 @@
 <tr><th>Download</th><td><a href="../rdf/alligator_legacy.ttl">Turtle</a> &middot; <a href="../rdf/alligator_legacy.jsonld">JSON-LD</a> &middot; <a href="../svg/alligator_legacy.svg">graphic (SVG)</a> &middot; <a href="../svg/alligator_legacy-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/alligator_legacy.txt">source text</a></td></tr></table></div>
 
 <h2>The pipe</h2><div class="card scroll"><img src="../svg/alligator_legacy.svg" alt="Graphic of the pipe Alligator pipe (legacy)"></div>
+<p class="sub">Download: <a href="../svg/alligator_legacy.svg" download="alligator_legacy.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator_legacy.svg" data-name="alligator_legacy.png" title="PNG of alligator_legacy">PNG</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>Alligator-CA Coorespondance Analysis<br><code>pipe:alligator_legacy/alligatorca</code></td><td><a href="../tools/index.html#K3M9QX7A">alligator-ca</a></td><td>Statistical data (CSV)</td><td>Alligator File</td></tr><tr><td>1</td><td>Alligator<br><code>pipe:alligator_legacy/alligator</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)</td><td>Alligator File</td><td>Alligator RDF</td></tr><tr><td>2</td><td>Academic Meta Tool<br><code>pipe:alligator_legacy/amt</code></td><td><a href="../tools/index.html#H9ASQQT5">Academic Meta Tool</a> (<a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a>)</td><td>Alligator RDF</td><td>Cypher Dataset</td></tr><tr><td>3</td><td>Neo4J Importer<br><code>pipe:alligator_legacy/neo4jimporter</code></td><td>&ndash;</td><td>Cypher Dataset</td><td>Neo4J Database</td></tr><tr><td>4</td><td>Neo4J GUI Frontend Screenshot Tool<br><code>pipe:alligator_legacy/neo4jguifrontend</code></td><td>&ndash;</td><td>Neo4J Database</td><td>Screenshot of Graph (PNG)</td></tr><tr><td>5</td><td>Alligator To Amt<br><code>pipe:alligator_legacy/alligatortoamt</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)</td><td>&ndash;</td><td>&ndash;</td></tr></table>
@@ -26,6 +27,7 @@
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card scroll"><img src="../svg/alligator_legacy-rdf.svg" alt="RDF model of the pipe Alligator pipe (legacy)"></div>
+<p class="sub">Download: <a href="../svg/alligator_legacy-rdf.svg" download="alligator_legacy-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator_legacy-rdf.svg" data-name="alligator_legacy-rdf.png" title="PNG of alligator_legacy (RDF model)">PNG</button></p>
 <pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
@@ -130,4 +132,5 @@ pipe:alligator_legacy a lp:LinkedPipe ;
 
 </pre>
 <p class="sub">Other pipes: <a href="alligator.html">Alligator pipe</a> &middot; <a href="AAA.html">AAA pipe</a> &middot; <a href="julesverne.html">Jules Verne example</a> &middot; <a href="ogham_recogito_qgis.html">Ogham Recogito to QGIS</a> &middot; <a href="oghamciic.html">Ogham CIIC</a> &middot; <a href="oghamcisp.html">Ogham CISP</a> &middot; <a href="samianresearch.html">Samian Research</a></p>
+<script src="../svgdownload.js"></script>
 </body></html>

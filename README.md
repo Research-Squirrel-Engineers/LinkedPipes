@@ -3,10 +3,24 @@
 Linked Pipes describes research workflows as Linked Data: data stores and tools, the steps between them, and links from every tool to Wikidata and, where it exists, to its record in [chublets.software](https://n4o-rse.github.io/chublets-wikibase-demo/). The idea came from the LinkedPasts working group (Linked Pasts IV, Mainz 2018) and is described by Thiery and Homburg (Linked Pasts 7 summary, [10.5281/zenodo.5795629](https://doi.org/10.5281/zenodo.5795629)).
 
 - **Site** (`docs/` is the GitHub Pages root, [linkedpipes.xyz](https://linkedpipes.xyz)): start page (`index.html`), the pipe pages (`pipe/`), a static tool registry with search field (`tools/index.html`, generated from `linkedpipes.ttl` and `linkedpipes-chublets.ttl`), the ontology page and the viewer.
-- **Viewer** (`docs/viewer.html`): draws a pipe from text in flowchart.js format (`docs/pipes_txt/*.txt`) and turns it into RDF (Turtle) in the browser.
+- **Viewer** (`docs/viewer.html`): draws a pipe from text in flowchart.js notation (`docs/pipes_txt/*.txt`) in the layout of the pipe pages, offers SVG and PNG, and turns it into RDF (Turtle) in the browser.
+- **Playground** (`docs/playground.html`): build a pipe from the tools of the registry, check whether the file formats of the steps fit the data stores, find tool chains from one file format to another, and take the pipe text and the formats away (or propose them on GitHub). Everything runs in the browser.
 - **Ontology** (`ontology/`, page `docs/ontology.html`): the Linked Pipes Ontology extends the DFD ontology and PROV-O. Rebuild the page with `python py/build_ontology_page.py` (needs `rdflib`).
 - **Chublets as tools** (`linkedpipes-chublets.ttl`, generated, do not edit): all chublets of [chublets.software](https://n4o-rse.github.io/chublets-wikibase-demo/) as registry entries. Regenerate with `python py/import_chublets.py <export>.ttl` (the Turtle export in `dist/` of the static copy), then `python py/build_pipes.py`. A chublet whose Wikidata item is already in `linkedpipes.ttl` is not added twice; generated entries are matched in pipes by their Wikidata id only, never by name.
 - **Tool registry** (`linkedpipes.ttl`, hand-kept): tools with description, formats, links and `owl:sameAs` to Wikidata. The old viewer in `tools/` still queries an external SPARQL endpoint and is not part of the site.
+
+## File formats and the check
+
+Tools know the formats they can read (`lp:canRead`) and write (`lp:canWrite`), data stores the formats they are held in (`dct:format`). A step fits a store when its tools can read, respectively write, at least one of the store's formats. Where the formats come from:
+
+| Source | File | Command |
+|---|---|---|
+| chublets (properties P145 readable, P154 writable) | `linkedpipes-chublets.ttl` (generated) | `python py/import_chublets.py PATH_TO_EXPORT.ttl` |
+| confirmed by hand | `data/tool_formats.csv` -> `linkedpipes-formats.ttl` (generated) | `python py/import_formats.py` |
+| guessed from name and description, to be confirmed | `data/format_suggestions.csv` (set `status` to `yes`) | `python py/suggest_formats.py`, `python py/lookup_format_iris.py` |
+| formats of the stores of a pipe | `docs/pipes_txt/<id>.formats.csv` | |
+
+Then `python py/build_pipes.py` builds the site, `python py/lp_formats.py` reports the check on the command line, `python py/lp_route.py CSV Turtle` searches tool chains, `python py/lp_validate.py` checks the data against `ontology/shapes.ttl`, and `python -m unittest discover -s tests` runs the tests. The GitHub Actions workflow does all of this on every push.
 
 ## One URI and one page per pipe
 

@@ -29,3 +29,14 @@ input { font-family:inherit; border:1px solid #d9d1c0; border-radius:6px; paddin
 .grid a.tile:hover { border-top-color:var(--purple); box-shadow:0 2px 8px rgba(59,31,74,.15); } .grid a.tile strong { color:var(--purple); display:block; font-size:1.1rem; } 
 .pipecard img { width:100%; height:auto; } .pipecard h3 { margin-top:0; }
 footer { margin-top:2.5rem; padding-top:1rem; border-top:2px solid var(--gold); color:var(--muted); font-size:.9rem; }
+
+/* main menu (py/lp_menu.py) */
+nav.menu { display:flex; flex-wrap:wrap; gap:.15rem; align-items:center; background:var(--purple); border-radius:10px; padding:.3rem .5rem; margin:0 0 1.2rem; position:sticky; top:.4rem; z-index:5; }
+nav.menu a { color:#f6ebcf; text-decoration:none; padding:.3rem .8rem; border-radius:7px; font-weight:500; }
+nav.menu a:hover { background:rgba(255,255,255,.14); }
+nav.menu a.on { background:var(--gold); color:#fff; font-weight:600; }
+nav.menu a.ext { margin-left:auto; opacity:.85; }
+@media (max-width:600px) { nav.menu a { padding:.3rem .55rem; } nav.menu a.ext { margin-left:0; } }
+p.sub.small, .dl { font-size:.92rem; }
+button.light { background:#f1e8d3; color:var(--purple); } button.light:hover { background:var(--gold); color:#fff; }
+.small { font-size:.88rem; color:var(--muted); }

@@ -4,8 +4,9 @@
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
+<nav class="menu" aria-label="Main menu"><a href="index.html">Start</a><a href="pipe/index.html">Pipes</a><a href="viewer.html">Viewer</a><a href="playground.html">Playground</a><a href="tools/index.html">Tool registry</a><a href="ontology.html" class="on" aria-current="page">Ontology</a><a class="ext" href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></nav>
 <header><h1>Linked Pipes Ontology</h1>
-<p class="sub"><a href="index.html">Start</a> &middot; <a href="viewer.html">Viewer</a> &middot; <a href="pipe/index.html">All pipes</a> &middot; <a href="tools/index.html">Tool registry</a> &middot; namespace <code>http://linkedpipes.xyz/ontology/</code></p></header>
+<p class="sub">namespace <code>http://linkedpipes.xyz/ontology/</code></p></header>
 <div class="card"><p>The Linked Pipes Ontology extends the Data Flow Diagram ontology (<a href="https://w3id.org/dfd/1.0.0">DFD</a>) and builds on PROV-O.
 A <span class="cls">lp:LinkedPipe</span> is a workflow whose steps (<span class="cls">lp:Script</span>, a <span class="prov">prov:Agent</span>) read from and write to data stores
 (<span class="cls">dfd:DataStore</span>, a <span class="prov">prov:Entity</span>). Tools are linked to the registry and, where possible, to Wikidata.
@@ -43,6 +44,16 @@ Ontology files: <a href="ontology/dfd_lp_ext.ttl">dfd_lp_ext.ttl</a> (header), t
 @prefix tool: &lt;https://w3id.org/linkedpipes/tool/&gt; .
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+wd:Q8811 a lp:FileFormat .
+
+&lt;https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940&gt; a lp:FileFormat .
+
+wd:Q114409 a lp:FileFormat .
+
+wd:Q16834355 a lp:FileFormat .
+
+wd:Q935809 a lp:FileFormat .
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; a lp:Script ;
     rdfs:label &quot;Alligator, alligator-py (Q74004218)&quot;@en ;

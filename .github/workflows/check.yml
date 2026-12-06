@@ -1,0 +1,30 @@
+name: check
+
+on: [push, pull_request]
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: pip install -r requirements.txt
+      - name: Rebuild everything from the sources
+        run: python py/import_formats.py && python py/build_pipes.py
+      - name: The generated files are up to date
+        run: |
+          git status --porcelain
+          test -z "$(git status --porcelain)"
+      - name: File formats of the pipes fit
+        run: python py/lp_formats.py && python py/lp_formats.py --self-test
+      - name: SHACL
+        run: python py/lp_validate.py && python py/lp_validate.py --self-test
+      - name: Tests
+        run: python -m unittest discover -s tests
+      - name: Playground in a headless DOM
+        run: npm install --no-save jsdom && node tests/playground_dom.js

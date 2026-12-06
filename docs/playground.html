@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked Pipes: playground</title>
+<link rel="stylesheet" href="style.css"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+ .chip { display:inline-block; border:1px solid #d9d1c0; border-radius:12px; padding:0 .55rem; margin:.1rem .15rem .1rem 0; background:#fff; cursor:pointer; font-size:.88rem; user-select:none; }
+ .chip.on { background:#f6ebcf; border-color:var(--gold); font-weight:600; }
+ .tool { background:#d6efe9; border-color:var(--teal); cursor:default; }
+ .v-fits { background:#d6efe9; color:#0f5f58; } .v-no { background:#f9d9d3; color:#8a2a1a; font-weight:600; } .v-unknown { background:#f1e8d3; color:#6b6478; }
+ .v { border-radius:6px; padding:0 .45rem; white-space:nowrap; }
+ .row { border-top:1px solid #e5dcc9; padding:.5rem 0; } .row:first-child { border-top:0; }
+ .small { font-size:.88rem; color:var(--muted); } textarea { width:100%; box-sizing:border-box; font-family:monospace; font-size:.8rem; }
+ button.light { background:#f1e8d3; color:var(--purple); } button.light:hover { background:var(--gold); color:#fff; }
+ label.inline { margin-right:.8rem; white-space:nowrap; }
+</style></head>
+<body>
+<!--menu--><nav class="menu" aria-label="Main menu"><a href="index.html">Start</a><a href="pipe/index.html">Pipes</a><a href="viewer.html">Viewer</a><a href="playground.html" class="on" aria-current="page">Playground</a><a href="tools/index.html">Tool registry</a><a href="ontology.html">Ontology</a><a class="ext" href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></nav><!--/menu-->
+<header><h1>Linked Pipes: playground</h1></header>
+
+<p>Build a pipe from the tools of the chublets library and check, step by step, whether the file formats fit: what one step writes must be something the next step can read.
+Everything runs in your browser; nothing is sent anywhere. The tools know their file formats only partly yet (<span id="nfmt"></span>), and a step without known formats is shown as <span class="v v-unknown">unknown</span>, not as an error.</p>
+
+<div class="card"><h2 style="margin-top:0">1. Start</h2>
+ <label>Load a pipe: <select id="example"></select></label> <button class="light" id="empty">Start empty</button>
+ <label class="inline">ID <input id="pid" size="14"></label> <label class="inline">Title <input id="ptitle" size="26"></label>
+ <p class="small">Or search for a way: I have <select id="from"></select> and want <select id="to"></select> <button id="find">Find routes</button></p>
+ <div id="routes"></div></div>
+
+<div class="card"><h2 style="margin-top:0">2. Data stores</h2><div id="stores"></div>
+ <button class="light" id="addStore">Add data store</button>
+ <span class="small"> New file format: <input id="nfl" size="14" placeholder="name"> <input id="nfq" size="10" placeholder="Wikidata Q..."> <button class="light" id="addFormat">Add</button>
+ (<a href="https://www.wikidata.org/w/index.php?search=file+format" target="_blank" rel="noopener">find the item on Wikidata</a>)</span></div>
+
+<div class="card"><h2 style="margin-top:0">3. Steps</h2><div id="steps"></div>
+ <label>Tool: <input id="toolq" list="toollist" size="30" placeholder="type to search the tools"></label><datalist id="toollist"></datalist>
+ <button class="light" id="addStep">Add step with this tool</button> <span class="small" id="toolinfo"></span></div>
+
+<div class="card"><h2 style="margin-top:0">4. Do the file formats fit?</h2><div id="result"></div><div id="proposals"></div></div>
+
+<div class="card"><h2 style="margin-top:0">5. Take it with you</h2>
+ <p class="small">Pipe text (<code>docs/pipes_txt/&lt;id&gt;.txt</code>)</p><textarea id="txt" rows="8" readonly></textarea>
+ <p class="small">File formats of the stores (<code>docs/pipes_txt/&lt;id&gt;.formats.csv</code>)</p><textarea id="csv" rows="4" readonly></textarea>
+ <p class="small">Formats of tools you ticked in step 4 (lines for <code>data/tool_formats.csv</code>)</p><textarea id="tf" rows="3" readonly></textarea>
+ <p><button id="dl">Download the files</button> <a id="pr" href="#" target="_blank" rel="noopener">Propose the pipe on GitHub</a> &middot; <a id="is" href="#" target="_blank" rel="noopener">Propose the tool formats on GitHub</a></p>
+ <p class="small">A proposal on GitHub is checked by a maintainer; a new pipe is added to the list in <code>py/lp_pipes.py</code> and built into the site.</p></div>
+
+<footer>Linked Pipes &middot; <a href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">source and data on GitHub</a></footer>
+<script src="playground-data.js"></script><script src="lpcheck.js"></script><script src="playground.js"></script>
+</body></html>

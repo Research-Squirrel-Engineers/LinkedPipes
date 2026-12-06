@@ -10,6 +10,16 @@
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+wd:Q8811 a lp:FileFormat .
+
+<https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat .
+
+wd:Q114409 a lp:FileFormat .
+
+wd:Q16834355 a lp:FileFormat .
+
+wd:Q935809 a lp:FileFormat .
+
 <https://w3id.org/linkedpipes/pipe/alligator/alligator> a lp:Script ;
     rdfs:label "Alligator, alligator-py (Q74004218)"@en ;
     lp:partOf pipe:alligator ;

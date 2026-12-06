@@ -3,6 +3,8 @@ Usage: python py/build_ontology_page.py   (needs rdflib)"""
 from __future__ import annotations
 import html
 from pathlib import Path
+
+import lp_menu as M
 from rdflib import Graph, Namespace, RDF, RDFS, OWL, URIRef
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -60,8 +62,9 @@ def main():
 <link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
+{M.menu('', 'ontology')}
 <header><h1>{html.escape(str(label))}</h1>
-<p class="sub"><a href="index.html">Start</a> &middot; <a href="viewer.html">Viewer</a> &middot; <a href="pipe/index.html">All pipes</a> &middot; <a href="tools/index.html">Tool registry</a> &middot; namespace <code>{LP}</code></p></header>
+<p class="sub">namespace <code>{LP}</code></p></header>
 <div class="card"><p>The Linked Pipes Ontology extends the Data Flow Diagram ontology (<a href="https://w3id.org/dfd/1.0.0">DFD</a>) and builds on PROV-O.
 A <span class="cls">lp:LinkedPipe</span> is a workflow whose steps (<span class="cls">lp:Script</span>, a <span class="prov">prov:Agent</span>) read from and write to data stores
 (<span class="cls">dfd:DataStore</span>, a <span class="prov">prov:Entity</span>). Tools are linked to the registry and, where possible, to Wikidata.

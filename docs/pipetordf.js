@@ -116,5 +116,6 @@
   }
 
   root.lpPipeToTurtle = lpPipeToTurtle;
+  root.lpParse = parse;
   if (typeof module !== 'undefined') module.exports = { lpPipeToTurtle: lpPipeToTurtle, parse: parse };
 })(typeof window !== 'undefined' ? window : this);

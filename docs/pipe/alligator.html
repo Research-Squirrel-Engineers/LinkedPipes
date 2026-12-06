@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
-<header><h1>Alligator pipe</h1>
-<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
+<nav class="menu" aria-label="Main menu"><a href="../index.html">Start</a><a href="../pipe/index.html" class="on" aria-current="page">Pipes</a><a href="../viewer.html">Viewer</a><a href="../playground.html">Playground</a><a href="../tools/index.html">Tool registry</a><a href="../ontology.html">Ontology</a><a class="ext" href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></nav>
+<header><h1>Alligator pipe</h1></header>
 <div class="card"><p>Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026).</p>
 <table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/alligator</code></td></tr>
 <tr><th>Goes in</th><td>Counts and dates (CSV)</td></tr><tr><th>Comes out</th><td>Chronology (TTL, Cypher, HTML)</td></tr>
@@ -16,6 +16,7 @@
 <tr><th>Download</th><td><a href="../rdf/alligator.ttl">Turtle</a> &middot; <a href="../rdf/alligator.jsonld">JSON-LD</a> &middot; <a href="../svg/alligator.svg">graphic (SVG)</a> &middot; <a href="../svg/alligator-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/alligator.txt">source text</a></td></tr></table></div>
 
 <h2>The pipe</h2><div class="card scroll"><img src="../svg/alligator.svg" alt="Graphic of the pipe Alligator pipe"></div>
+<p class="sub">Download: <a href="../svg/alligator.svg" download="alligator.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator.svg" data-name="alligator.png" title="PNG of alligator">PNG</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>alligator-ca (R)<br><code>pipe:alligator/alligatorca</code></td><td><a href="../tools/index.html#K3M9QX7A">alligator-ca</a></td><td>Counts and dates (CSV)</td><td>Alligator file (.agt)</td></tr><tr><td>1</td><td>Alligator, alligator-py (Q74004218)<br><code>pipe:alligator/alligator</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)<br><a href="../tools/index.html#P8T2WD5C">alligator-py</a></td><td>Alligator file (.agt)</td><td>Allen relations (TTL, Cypher, CSV)</td></tr><tr><td>2</td><td>Academic Meta Tool, amt-engine (Q74003194)<br><code>pipe:alligator/amt</code></td><td><a href="../tools/index.html#E6N4HV2B">amt-engine</a><br><a href="../tools/index.html#H9ASQQT5">Academic Meta Tool</a> (<a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a>)</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Chronology (TTL, Cypher, HTML)</td></tr></table>
@@ -76,6 +77,7 @@ ORDER BY ?format ?name</pre></details>
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card scroll"><img src="../svg/alligator-rdf.svg" alt="RDF model of the pipe Alligator pipe"></div>
+<p class="sub">Download: <a href="../svg/alligator-rdf.svg" download="alligator-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator-rdf.svg" data-name="alligator-rdf.png" title="PNG of alligator (RDF model)">PNG</button></p>
 <pre class="card scroll">@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
 @prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
@@ -87,6 +89,16 @@ ORDER BY ?format ?name</pre></details>
 @prefix tool: &lt;https://w3id.org/linkedpipes/tool/&gt; .
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
+
+wd:Q8811 a lp:FileFormat .
+
+&lt;https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940&gt; a lp:FileFormat .
+
+wd:Q114409 a lp:FileFormat .
+
+wd:Q16834355 a lp:FileFormat .
+
+wd:Q935809 a lp:FileFormat .
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; a lp:Script ;
     rdfs:label &quot;Alligator, alligator-py (Q74004218)&quot;@en ;
@@ -159,4 +171,5 @@ pipe:alligator a lp:LinkedPipe ;
 
 </pre>
 <p class="sub">Other pipes: <a href="alligator_legacy.html">Alligator pipe (legacy)</a> &middot; <a href="AAA.html">AAA pipe</a> &middot; <a href="julesverne.html">Jules Verne example</a> &middot; <a href="ogham_recogito_qgis.html">Ogham Recogito to QGIS</a> &middot; <a href="oghamciic.html">Ogham CIIC</a> &middot; <a href="oghamcisp.html">Ogham CISP</a> &middot; <a href="samianresearch.html">Samian Research</a></p>
+<script src="../svgdownload.js"></script>
 </body></html>

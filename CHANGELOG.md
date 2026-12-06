@@ -13,7 +13,14 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 - `py/lp_formats.py` checks every step against the stores it reads and writes (SPARQL query over the pipe and the registry); the pipe pages show the result and the query, and answer which tools can read what a step writes. `python py/lp_formats.py --self-test` shows that a wrong copy of the pipe is reported.
 - The tool registry page shows the formats taken from the chublets.
 
+- Playground (`docs/playground.html`): build a pipe from the tools of the registry, tick the file formats of the data stores and see at once whether they fit; find routes from one file format to another (`py/lp_route.py`, same algorithm in `docs/lpcheck.js`); take the pipe text, the formats and proposals for tool formats away or propose them on GitHub.
+- `data/tool_formats.csv` and `py/import_formats.py` (confirmed file formats of tools, generated `linkedpipes-formats.ttl`); `py/suggest_formats.py` and `py/lookup_format_iris.py` suggest formats for tools that have none (a suggestion counts only after a person has confirmed it).
+- A pipe text can name a registry tool by its id (`tool:<id>`).
+- SHACL shapes (`ontology/shapes.ttl`, `py/lp_validate.py`), tests (`tests/`) and a GitHub Actions workflow that rebuilds everything and fails when a generated file is out of date.
+- PNG and SVG download under every graphic; a main menu on every page (`py/lp_menu.py`).
+
 ### Changed
+- The viewer draws pipes in the layout of the pipe pages (`docs/pipesvg.js`) instead of with flowchart.js.
 - The JSON-LD files of the pipes are written in a fixed order (nodes by `@id`, values sorted): two builds give the same files. The graph is the same.
 - The redirects of `https://w3id.org/linkedpipes/` are active (pull request merged, tested 2026-12-06).
 

@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
-<header><h1>Samian Research</h1>
-<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
+<nav class="menu" aria-label="Main menu"><a href="../index.html">Start</a><a href="../pipe/index.html" class="on" aria-current="page">Pipes</a><a href="../viewer.html">Viewer</a><a href="../playground.html">Playground</a><a href="../tools/index.html">Tool registry</a><a href="../ontology.html">Ontology</a><a class="ext" href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></nav>
+<header><h1>Samian Research</h1></header>
 <div class="card"><p>From the Samian Research database through views and Python to Linked Open Data.</p>
 <table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/samianresearch</code></td></tr>
 <tr><th>Goes in</th><td>Samian Research Database</td></tr><tr><th>Comes out</th><td>RDF4J LOSW Repository, WikiProject Linked Open Samian Ware</td></tr>
@@ -16,6 +16,7 @@
 <tr><th>Download</th><td><a href="../rdf/samianresearch.ttl">Turtle</a> &middot; <a href="../rdf/samianresearch.jsonld">JSON-LD</a> &middot; <a href="../svg/samianresearch.svg">graphic (SVG)</a> &middot; <a href="../svg/samianresearch-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/samianresearch.txt">source text</a></td></tr></table></div>
 
 <h2>The pipe</h2><div class="card scroll"><img src="../svg/samianresearch.svg" alt="Graphic of the pipe Samian Research"></div>
+<p class="sub">Download: <a href="../svg/samianresearch.svg" download="samianresearch.svg">SVG</a> &middot; <button class="png" data-svg="../svg/samianresearch.svg" data-name="samianresearch.png" title="PNG of samianresearch">PNG</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>User Community Input<br><code>pipe:samianresearch/userinput</code></td><td>&ndash;</td><td>Samian Research Database</td><td>Samian Research PostGIS</td></tr><tr><td>1</td><td>ColdFusion Scripts<br><code>pipe:samianresearch/cfscripts</code></td><td>&ndash;</td><td>Samian Research PostGIS</td><td>Samian Research PostGIS Views</td></tr><tr><td>2</td><td>POSTGIS to CSV Export<br><code>pipe:samianresearch/postgistocsv</code></td><td>&ndash;</td><td>Samian Research PostGIS Views</td><td>Samian Research CSVs</td></tr><tr><td>3</td><td>Python Script<br><code>pipe:samianresearch/python</code></td><td>&ndash;</td><td>Samian Research CSVs</td><td>Linked Open Samian Ware</td></tr><tr><td>4</td><td>RDF4J Import JAVA Maven Tool<br><code>pipe:samianresearch/ttltordf4j</code></td><td>&ndash;</td><td>Linked Open Samian Ware</td><td>RDF4J LOSW Repository</td></tr><tr><td>5</td><td>Wikidata or own triplestore<br><code>pipe:samianresearch/cond</code></td><td>&ndash;</td><td>Linked Open Samian Ware</td><td>&ndash;</td></tr><tr><td>6</td><td>QuickStatements 2 (Q29032512)<br><code>pipe:samianresearch/qs</code></td><td>Wikidata <a href="http://www.wikidata.org/entity/Q29032512">wd:Q29032512</a></td><td>&ndash;</td><td>WikiProject Linked Open Samian Ware</td></tr></table>
@@ -26,6 +27,7 @@
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card scroll"><img src="../svg/samianresearch-rdf.svg" alt="RDF model of the pipe Samian Research"></div>
+<p class="sub">Download: <a href="../svg/samianresearch-rdf.svg" download="samianresearch-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/samianresearch-rdf.svg" data-name="samianresearch-rdf.png" title="PNG of samianresearch (RDF model)">PNG</button></p>
 <pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
@@ -141,4 +143,5 @@ pipe:samianresearch a lp:LinkedPipe ;
 
 </pre>
 <p class="sub">Other pipes: <a href="alligator.html">Alligator pipe</a> &middot; <a href="alligator_legacy.html">Alligator pipe (legacy)</a> &middot; <a href="AAA.html">AAA pipe</a> &middot; <a href="julesverne.html">Jules Verne example</a> &middot; <a href="ogham_recogito_qgis.html">Ogham Recogito to QGIS</a> &middot; <a href="oghamciic.html">Ogham CIIC</a> &middot; <a href="oghamcisp.html">Ogham CISP</a></p>
+<script src="../svgdownload.js"></script>
 </body></html>

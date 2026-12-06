@@ -1,0 +1,36 @@
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix lp: <http://linkedpipes.xyz/ontology/> .
+@prefix dfd: <https://w3id.org/dfd/1.0.0/> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix rset: <http://rsetools.squirrel.link#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix lps: <http://linkedpipes.xyz/shapes/> .
+
+# SHACL shapes of the Linked Pipes data: the pipes (docs/rdf/all.ttl) together with the tool registry. Checked by py/lp_validate.py.
+
+lps:PipeShape a sh:NodeShape ; sh:targetClass lp:LinkedPipe ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:message "A pipe needs a label." ] ;
+    sh:property [ sh:path foaf:page ; sh:minCount 1 ; sh:message "A pipe needs the page that describes it (foaf:page)." ] .
+
+lps:StepShape a sh:NodeShape ; sh:targetClass lp:Script ;
+    sh:property [ sh:path lp:partOf ; sh:minCount 1 ; sh:message "A step belongs to a pipe (lp:partOf)." ] ;
+    sh:property [ sh:path lp:usesTool ; sh:class rset:Tool ; sh:nodeKind sh:IRI ; sh:message "lp:usesTool points to a tool of the registry (rset:Tool)." ] ;
+    sh:property [ sh:path dfd:fromEntity ; sh:class dfd:DataStore ; sh:message "A step reads from data stores (dfd:fromEntity)." ] ;
+    sh:property [ sh:path dfd:toEntity ; sh:class dfd:DataStore ; sh:message "A step writes to data stores (dfd:toEntity)." ] .
+
+lps:StoreShape a sh:NodeShape ; sh:targetClass dfd:DataStore ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:message "A data store needs a label." ] ;
+    sh:property [ sh:path dct:format ; sh:class lp:FileFormat ; sh:nodeKind sh:IRI ; sh:message "dct:format of a data store is a file format (lp:FileFormat) with an IRI." ] .
+
+lps:ToolShape a sh:NodeShape ; sh:targetClass rset:Tool ;
+    sh:property [ sh:path rset:name ; sh:minCount 1 ; sh:message "A tool needs a name (rset:name)." ] ;
+    sh:property [ sh:path lp:canRead ; sh:class lp:FileFormat ; sh:nodeKind sh:IRI ; sh:message "lp:canRead points to a file format (lp:FileFormat) with an IRI." ] ;
+    sh:property [ sh:path lp:canWrite ; sh:class lp:FileFormat ; sh:nodeKind sh:IRI ; sh:message "lp:canWrite points to a file format (lp:FileFormat) with an IRI." ] .
+
+lps:FormatOwnerShape a sh:NodeShape ; sh:targetSubjectsOf lp:canRead, lp:canWrite ; sh:class rset:Tool ;
+    sh:message "Only a tool of the registry (rset:Tool) can read or write a file format." .
+
+lps:FormatShape a sh:NodeShape ; sh:targetClass lp:FileFormat ; sh:nodeKind sh:IRI ;
+    sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "A file format should have a label." ] .

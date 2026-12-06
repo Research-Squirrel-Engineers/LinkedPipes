@@ -6,182 +6,37 @@ var graphmap = {
     "alligator_legacy": alligator_legacy,
     "cuneiform_3d": cuneiform_3d,
     "samianresearch": samianresearch,
-	"ciicrecogito": ciicrecogito
-}
-
-var chart;
-window.onload = function() {
-    var btn = document.getElementById("run"),
-        cd = document.getElementById("code");
-
-    (btn.onclick = function() {
-        var code = cd.value;
-
-        if (chart) {
-            chart.clean();
-        }
-
-        chart = flowchart.parse(code);
-        chart.drawSVG('canvas', {
-            // 'x': 30,
-            // 'y': 50,
-            'line-width': 3,
-            'maxWidth': 3, //ensures the flowcharts fits within a certian width
-            'line-length': 50,
-            'text-margin': 10,
-            'font-size': 14,
-            'font': 'normal',
-            'font-family': 'Fira Sans',
-            'font-weight': 'normal',
-            'font-color': '#2b2b2b',
-            'line-color': '#5a5470',
-            'element-color': '#3B1F4A',
-            'fill': 'white',
-            'yes-text': 'yes',
-            'no-text': 'no',
-            'arrow-end': 'block',
-            'scale': 1,
-            'symbols': {
-                'start': {
-                    'font-color': 'red',
-                    'element-color': 'green',
-                    'fill': 'yellow'
-                },
-                'end': {
-                    'class': 'end-element'
-                }
-            },
-            'flowstate': {
-                'data': {
-                    'fill': '#ffffff',
-                    'font-size': 12,
-                    'font-color': 'black'
-                },
-                'datand': {
-                    'fill': '#ece8e1',
-                    'font-size': 12,
-                    'font-color': 'black'
-                },
-                'tool': {
-                    'fill': '#f6ebcf',
-                    'font-size': 12,
-                    'font-color': 'black',
-                    'font-weight': 'bold'
-                },
-                'toolwd': {
-                    'fill': '#d6efe9',
-                    'font-size': 12,
-                    'font-color': 'black',
-                    'font-weight': 'bold'
-                },
-                'cond': {
-                    'fill': '#b6d7a8',
-                    'font-size': 10,
-                    'font-color': 'black',
-                    'font-weight': 'bold'
-                }
-            }
-        });
-
-        $('[id^=sub1]').click(function() {
-            alert('info here');
-        });
-    })();
-
+    "ciicrecogito": ciicrecogito
 };
 
-function downloadSVG() {
-    console.log("download svg")
-    var svg = document.getElementsByTagName("svg");
-    var code = svg[0].outerHTML;
-    console.log(code)
-    saveTextAsFile(code, ".svg", "mydiagram")
+// The graphic is drawn by pipesvg.js in the layout of the pipe pages (same drawing as py/build_pipes.py).
+function drawPipe() {
+    var id = (pipeIds[$('#pipeselect').val()] || 'custom'), meta = (typeof PIPE_META !== 'undefined' && PIPE_META[id]) || {};
+    var p = lpParse(id, $('#code').val());
+    $('#canvas').html(p.order.length ? lpPipeSvg(p, meta.label || id) : '<p class="small">Nothing to draw yet.</p>');
+}
 
+function downloadSVG() {
+    var svg = document.querySelector('#canvas svg');
+    if (svg) saveTextAsFile(svg.outerHTML, '.svg', ($('#pipeid').val() || 'linkedpipe'));
 }
 
 function saveTextAsFile(tosave, fileext, filename) {
     var a = document.createElement('a');
     a.style = "display: none";
-    var blob = new Blob([tosave], {
-        type: 'text/plain'
-    });
+    var blob = new Blob([tosave], { type: 'text/plain' });
     var url = window.URL.createObjectURL(blob);
-    var filename = filename + fileext;
     a.href = url;
-    a.download = filename;
+    a.download = filename + fileext;
     document.body.appendChild(a);
     a.click();
-    setTimeout(function() {
-        document.body.removeChild(a);
-        window.URL.revokeObjectURL(url);
-    }, 1000);
+    setTimeout(function () { document.body.removeChild(a); window.URL.revokeObjectURL(url); }, 1000);
 }
 
-
-$('#pipeselect').change(function() {
-    $('#code').val(graphmap[$('#pipeselect').val()])
-    console.log($('#pipeselect').val())
-    console.log(graphmap[$('#pipeselect').val()])
-    if (chart) {
-        chart.clean();
-    }
-    chart = flowchart.parse(graphmap[$('#pipeselect').val()]);
-    chart.drawSVG('canvas', {
-        // 'x': 30,
-        // 'y': 50,
-        'line-width': 3,
-        'maxWidth': 3, //ensures the flowcharts fits within a certian width
-        'line-length': 50,
-        'text-margin': 10,
-        'font-size': 14,
-        'font': 'normal',
-        'font-family': 'Fira Sans',
-        'font-weight': 'normal',
-        'font-color': 'black',
-        'line-color': 'black',
-        'element-color': 'black',
-        'fill': 'white',
-        'yes-text': 'yes',
-        'no-text': 'no',
-        'arrow-end': 'block',
-        'scale': 1,
-        'symbols': {
-            'start': {
-                'font-color': 'red',
-                'element-color': 'green',
-                'fill': 'yellow'
-            },
-            'end': {
-                'class': 'end-element'
-            }
-        },
-        'flowstate': {
-            'data': {
-                'fill': '#ffffff',
-                'font-size': 12,
-                'font-color': 'black'
-            },
-            'tool': {
-                'fill': '#f6ebcf',
-                'font-size': 12,
-                'font-color': 'black',
-                'font-weight': 'bold'
-            },
-            'toolwd': {
-                'fill': '#d6efe9',
-                'font-size': 12,
-                'font-color': 'black',
-                'font-weight': 'bold'
-            },
-            'cond': {
-                'fill': '#b6d7a8',
-                'font-size': 10,
-                'font-color': 'black',
-                'font-weight': 'bold'
-            }
-        }
-    });
-});
+$('#pipeselect').change(function () { $('#code').val(graphmap[$('#pipeselect').val()]); drawPipe(); });
+$('#run').on('click', drawPipe);
+$('#dlsvg').on('click', downloadSVG);
+$(function () { $('#code').val(graphmap[$('#pipeselect').val()]); drawPipe(); });
 
 // Link the selected pipe to its page, its URI and its RDF (generated by py/build_pipes.py)
 var pipeIds = {"julesverne": "julesverne", "oghamcisp": "oghamcisp", "oghamciic": "oghamciic", "alligator": "alligator",

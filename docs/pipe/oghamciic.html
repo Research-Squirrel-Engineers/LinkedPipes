@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
-<header><h1>Ogham CIIC</h1>
-<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
+<nav class="menu" aria-label="Main menu"><a href="../index.html">Start</a><a href="../pipe/index.html" class="on" aria-current="page">Pipes</a><a href="../viewer.html">Viewer</a><a href="../playground.html">Playground</a><a href="../tools/index.html">Tool registry</a><a href="../ontology.html">Ontology</a><a class="ext" href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></nav>
+<header><h1>Ogham CIIC</h1></header>
 <div class="card"><p>From the printed CIIC book through CSV and PostGIS to analyses in R.</p>
 <table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/oghamciic</code></td></tr>
 <tr><th>Goes in</th><td>CIIC Book by Macalister</td></tr><tr><th>Comes out</th><td>Density Map Images (PNG)</td></tr>
@@ -16,6 +16,7 @@
 <tr><th>Download</th><td><a href="../rdf/oghamciic.ttl">Turtle</a> &middot; <a href="../rdf/oghamciic.jsonld">JSON-LD</a> &middot; <a href="../svg/oghamciic.svg">graphic (SVG)</a> &middot; <a href="../svg/oghamciic-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/oghamciic.txt">source text</a></td></tr></table></div>
 
 <h2>The pipe</h2><div class="card scroll"><img src="../svg/oghamciic.svg" alt="Graphic of the pipe Ogham CIIC"></div>
+<p class="sub">Download: <a href="../svg/oghamciic.svg" download="oghamciic.svg">SVG</a> &middot; <button class="png" data-svg="../svg/oghamciic.svg" data-name="oghamciic.png" title="PNG of oghamciic">PNG</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>Manual digitization process<br><code>pipe:oghamciic/booktocsv</code></td><td>&ndash;</td><td>CIIC Book by Macalister</td><td>CIIC Google Spreadsheet</td></tr><tr><td>1</td><td>Google Spreadsheet to CSV Export<br><code>pipe:oghamciic/gcsvtocsv</code></td><td>&ndash;</td><td>CIIC Google Spreadsheet</td><td>CIIC CSV</td></tr><tr><td>2</td><td>CSV to POSTGIS Import (for Enrichment and Data Cleaning)<br><code>pipe:oghamciic/csvtopostgis</code></td><td>&ndash;</td><td>CIIC CSV</td><td>PostGIS Ogham Database</td></tr><tr><td>3</td><td>POSTGIS to CSV Export<br><code>pipe:oghamciic/postgistocsv</code></td><td>&ndash;</td><td>PostGIS Ogham Database</td><td>PostGIS CSV</td></tr><tr><td>4</td><td>R Script<br><code>pipe:oghamciic/rscript</code></td><td>&ndash;</td><td>PostGIS CSV</td><td>Density Map Images (PNG)</td></tr></table>
@@ -26,6 +27,7 @@
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card scroll"><img src="../svg/oghamciic-rdf.svg" alt="RDF model of the pipe Ogham CIIC"></div>
+<p class="sub">Download: <a href="../svg/oghamciic-rdf.svg" download="oghamciic-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/oghamciic-rdf.svg" data-name="oghamciic-rdf.png" title="PNG of oghamciic (RDF model)">PNG</button></p>
 <pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
@@ -116,4 +118,5 @@ pipe:oghamciic a lp:LinkedPipe ;
 
 </pre>
 <p class="sub">Other pipes: <a href="alligator.html">Alligator pipe</a> &middot; <a href="alligator_legacy.html">Alligator pipe (legacy)</a> &middot; <a href="AAA.html">AAA pipe</a> &middot; <a href="julesverne.html">Jules Verne example</a> &middot; <a href="ogham_recogito_qgis.html">Ogham Recogito to QGIS</a> &middot; <a href="oghamcisp.html">Ogham CISP</a> &middot; <a href="samianresearch.html">Samian Research</a></p>
+<script src="../svgdownload.js"></script>
 </body></html>

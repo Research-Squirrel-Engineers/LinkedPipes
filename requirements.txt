@@ -1,1 +1,2 @@
 rdflib>=7
+pyshacl>=0.26   # SHACL check of the pipes and the registry (py/lp_validate.py)

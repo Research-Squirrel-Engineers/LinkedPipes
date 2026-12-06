@@ -15,7 +15,9 @@ from pathlib import Path
 from rdflib import Graph, URIRef, RDF, RDFS, OWL, DCTERMS
 
 import lp_formats as F
+import lp_menu as M
 import lp_pipes as L
+import lp_playground as PG
 
 ROOT = L.ROOT
 PURPLE, GOLD, TEAL, AMBER, INK, MUTED = "#3B1F4A", "#B8862E", "#0f766e", "#fbbf24", "#2b2b2b", "#6b6478"
@@ -194,6 +196,12 @@ def format_section(p: L.Pipe, g: Graph, reg: Graph) -> str:
 """
 
 
+def downloads(name: str, what: str) -> str:
+    """Download links under a graphic: SVG as it is, PNG drawn in the browser (docs/svgdownload.js)."""
+    return (f'<p class="sub">Download: <a href="../svg/{name}.svg" download="{name}.svg">SVG</a> &middot; '
+            f'<button class="png" data-svg="../svg/{name}.svg" data-name="{name}.png" title="PNG of {esc(what)}">PNG</button></p>')
+
+
 def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
     uri = L.PIPE[p.id]
     label, desc = L.PIPES.get(p.id, (p.id, ""))
@@ -240,8 +248,8 @@ def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
 <link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
-<header><h1>{esc(label)}</h1>
-<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
+{M.menu('../', 'pipes')}
+<header><h1>{esc(label)}</h1></header>
 <div class="card"><p>{esc(desc)}</p>
 <table class="kv"><tr><th>Pipe URI</th><td><code>{esc(uri)}</code></td></tr>
 <tr><th>Goes in</th><td>{ins or '&ndash;'}</td></tr><tr><th>Comes out</th><td>{outs or '&ndash;'}</td></tr>
@@ -249,6 +257,7 @@ def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
 <tr><th>Download</th><td><a href="../rdf/{p.id}.ttl">Turtle</a> &middot; <a href="../rdf/{p.id}.jsonld">JSON-LD</a> &middot; <a href="../svg/{p.id}.svg">graphic (SVG)</a> &middot; <a href="../svg/{p.id}-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/{p.id}.txt">source text</a></td></tr></table></div>
 {warnblock}
 <h2>The pipe</h2><div class="card scroll"><img src="../svg/{p.id}.svg" alt="Graphic of the pipe {esc(label)}"></div>
+{downloads(p.id, p.id)}
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 {''.join(rows)}</table>
@@ -259,8 +268,10 @@ def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card scroll"><img src="../svg/{p.id}-rdf.svg" alt="RDF model of the pipe {esc(label)}"></div>
+{downloads(p.id + '-rdf', p.id + ' (RDF model)')}
 <pre class="card scroll">{esc(ttl)}</pre>
 <p class="sub">Other pipes: {nav}</p>
+<script src="../svgdownload.js"></script>
 </body></html>
 """
 
@@ -272,7 +283,7 @@ def index_page(ids: list[str], graphs: dict[str, Graph]) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linked Pipes: pipes</title>
 <link rel="stylesheet" href="../style.css"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
-<body><header><h1>Linked Pipes: all pipes</h1><p class="sub"><a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a> &middot; <a href="../rdf/all.ttl">all pipes as Turtle</a></p></header>
+<body>{M.menu('../', 'pipes')}<header><h1>Linked Pipes: all pipes</h1></header>
 <p>Every pipe has a URI under <code>https://w3id.org/linkedpipes/pipe/</code> and a page that shows which tools it uses and what goes in and out.</p>
 <table><tr><th>Pipe</th><th>URI</th><th>About</th><th>RDF and graphic</th></tr>{rows}</table></body></html>
 """
@@ -305,7 +316,7 @@ def tools_page(reg: Graph, graphs: dict[str, Graph]) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linked Pipes: tool registry</title>
 <link rel="stylesheet" href="../style.css"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
-<body><header><h1>Linked Pipes: tool registry</h1><p class="sub"><a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../pipe/index.html">All pipes</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../linkedpipes.ttl">linkedpipes.ttl</a></p></header>
+<body>{M.menu('../', 'tools')}<header><h1>Linked Pipes: tool registry</h1></header>
 <p><span id="count">{len(items)}</span> of {len(items)} tools: the hand-kept entries of <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and the {n_gen} chublets taken over from <a href="https://n4o-rse.github.io/chublets-wikibase-demo/">chublets.software</a> (<a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a>, generated). Each tool has a URI of the form <code>https://w3id.org/linkedpipes/tool/&lt;id&gt;</code>.</p>
 <p><input id="q" type="search" placeholder="Search by name, description, Wikidata id, link or pipe ..." autofocus style="width:100%;max-width:36rem;padding:.5rem .7rem;font:inherit;border:1px solid #c9bfa8;border-radius:6px"></p>
 <table id="tools"><tr><th>Tool</th><th>Description</th><th>Wikidata</th><th>Links</th><th>Formats</th><th>Used in pipes</th></tr>
@@ -315,7 +326,7 @@ def tools_page(reg: Graph, graphs: dict[str, Graph]) -> str:
   var q = document.getElementById('q'), rows = [].slice.call(document.querySelectorAll('#tools tr')).slice(1), n = document.getElementById('count');
   var texts = rows.map(function (r) {{ return r.textContent.toLowerCase(); }});
   function run() {{
-    var t = q.value.toLowerCase().split(/\s+/).filter(Boolean), c = 0;
+    var t = q.value.toLowerCase().split(/\\s+/).filter(Boolean), c = 0;
     rows.forEach(function (r, i) {{
       var ok = t.every(function (w) {{ return texts[i].indexOf(w) >= 0; }});
       r.style.display = ok ? '' : 'none'; if (ok) c++;
@@ -335,10 +346,10 @@ def main() -> None:
     for d in ("rdf", "svg", "pipe"):
         (docs / d).mkdir(exist_ok=True)
     ids = sorted((f.stem for f in (docs / "pipes_txt").glob("*.txt") if f.stem in L.PIPES), key=lambda s: list(L.PIPES).index(s))
-    allg, graphs = Graph(), {}
+    allg, graphs, models = Graph(), {}, {}
     for pid in ids:
         p = L.parse(pid, (docs / "pipes_txt" / f"{pid}.txt").read_text(encoding="utf8"))
-        g = L.to_graph(p, reg); graphs[pid] = g
+        g = L.to_graph(p, reg); graphs[pid] = g; models[pid] = PG.pipe_model(p, g)
         ttl = g.serialize(format="turtle")
         (docs / "rdf" / f"{pid}.ttl").write_text(ttl, encoding="utf8")
         (docs / "rdf" / f"{pid}.jsonld").write_text(jsonld(g), encoding="utf8")
@@ -357,6 +368,7 @@ def main() -> None:
     (docs / "registry.js").write_text("/* generated by py/build_pipes.py from linkedpipes.ttl */\nvar LP_REGISTRY = " + json.dumps(tools, indent=1) + ";\n", encoding="utf8")
     meta = {k: {"label": v[0], "description": v[1]} for k, v in L.PIPES.items()}
     (docs / "pipemeta.js").write_text("/* generated by py/build_pipes.py */\nvar PIPE_META = " + json.dumps(meta, indent=1) + ";\n", encoding="utf8")
+    (docs / "playground-data.js").write_text(PG.render(reg, models), encoding="utf8")
     (docs / "rdf" / "all.ttl").write_text(allg.serialize(format="turtle"), encoding="utf8")
     (docs / "pipe" / "index.html").write_text(index_page(ids, graphs), encoding="utf8")
     (docs / "tools").mkdir(exist_ok=True)
@@ -365,9 +377,13 @@ def main() -> None:
     (docs / "ontology" / "dfd_lp_ext.ttl").write_text((ROOT / "ontology/dfd_lp_ext.ttl").read_text(encoding="utf8"), encoding="utf8")
     if (ROOT / "linkedpipes-chublets.ttl").exists():
         (docs / "linkedpipes-chublets.ttl").write_text((ROOT / "linkedpipes-chublets.ttl").read_text(encoding="utf8"), encoding="utf8")
+    if (ROOT / "linkedpipes-formats.ttl").exists():
+        (docs / "linkedpipes-formats.ttl").write_text((ROOT / "linkedpipes-formats.ttl").read_text(encoding="utf8"), encoding="utf8")
     (docs / "linkedpipes.ttl").write_text((ROOT / "linkedpipes.ttl").read_text(encoding="utf8"), encoding="utf8")
     import build_ontology_page
     build_ontology_page.main()
+    for page_, key in (("index.html", "start"), ("viewer.html", "viewer"), ("playground.html", "playground")):   # hand-kept pages: only the menu is filled in
+        M.inject(docs / page_, "", key)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,35 @@
 [
   {
+    "@id": "http://www.wikidata.org/entity/Q114409",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat"
+    ]
+  },
+  {
+    "@id": "http://www.wikidata.org/entity/Q16834355",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat"
+    ]
+  },
+  {
+    "@id": "http://www.wikidata.org/entity/Q8811",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat"
+    ]
+  },
+  {
+    "@id": "http://www.wikidata.org/entity/Q935809",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat"
+    ]
+  },
+  {
+    "@id": "https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat"
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator",
     "@type": [
       "http://linkedpipes.xyz/ontology/LinkedPipe"

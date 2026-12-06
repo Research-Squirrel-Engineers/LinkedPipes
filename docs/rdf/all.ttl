@@ -10,6 +10,10 @@
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
+wd:Q8811 a lp:FileFormat .
+
+<https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat .
+
 <https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt> a lp:Script ;
     rdfs:label "Alligator to Amt transformer"@en ;
     lp:partOf pipe:AAA ;
@@ -30,6 +34,12 @@
     lp:pipeindex "5"^^xsd:int ;
     rdfs:comment "Decision point of the pipe."@en ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/samianresearch/lod> .
+
+wd:Q114409 a lp:FileFormat .
+
+wd:Q16834355 a lp:FileFormat .
+
+wd:Q935809 a lp:FileFormat .
 
 <https://w3id.org/linkedpipes/pipe/AAA/alligator> a lp:Script ;
     rdfs:label "Alligator (Q74004218)"@en ;

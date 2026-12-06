@@ -74,6 +74,16 @@ Eigenschaften, die das Ergebnis haben muss:
 | Wann passt ein Schritt zu einem Datenspeicher? | Wenn die Tools des Schritts zusammen mindestens ein Format des Speichers lesen (lp:canRead) bzw. schreiben (lp:canWrite) können. Ohne Formate an Speicher oder Tools: „unknown“, kein Fehler. Mehrere Tools eines Schritts zählen zusammen (Software und Repository-Eintrag) | 2026-12-06 |
 | Neue Eigenschaften der Ontologie | `lp:canRead` und `lp:canWrite` am Tool, `dct:format` am Datenspeicher; Version 0.5.0 | Vorschlag |
 | Werden Tools ausgeführt? | Nein. „Machine-actionable“ heißt hier beschreiben, finden und prüfen, keine Workflow-Engine | Vorschlag |
+| Woher kommen die Formate der vielen Tools? | Nicht aus Wikidata: `P1072`/`P1073` stehen bei nur 1 von 16 Tools mit Wikidata-Item (Recogito liest TEI/XML, Q124622467); nur 6 von 421 chublets haben überhaupt einen Wikidata-Twin. Stattdessen: Vorschlagsskript (`py/suggest_formats.py`, bestätigt wird von Hand) und der Playground | 2026-12-06 |
+| Wo stehen bestätigte Tool-Formate, die nicht aus einem chublet kommen? | In `data/tool_formats.csv` (tool, direction, format, label); `py/import_formats.py` macht daraus `linkedpipes-formats.ttl`. Bestätigte Zeilen (`status` = `yes`) aus `data/format_suggestions.csv` zählen mit | 2026-12-06 |
+| Wird das Recogito-Chublet in der Demo angelegt? | Nein, Recogito steht nur in der handgepflegten Registry; die Aussage „liest TEI/XML“ steht in `data/tool_formats.csv`. Damit entfällt ein Demo-Patch | 2026-12-06 |
+| Läuft die Prüfung im Browser über Pyodide oder in JavaScript? | JavaScript (`docs/lpcheck.js`), dieselben Regeln wie die SPARQL-Abfragen; `tests/test_lp.py` vergleicht beide Seiten (Urteile, Wege, Grafiken). Kein Pyodide, kein Server | 2026-12-06 |
+| Wie kommen neue Pipes und Tool-Formate von Besuchern ins Repo? | Playground erzeugt Pipe-Text, `.formats.csv` und Tool-Formate; Link „auf GitHub vorschlagen“ (Datei anlegen bzw. Issue mit Zeilen). Ein Maintainer trägt eine neue Pipe in `PIPES` (`py/lp_pipes.py`) ein | 2026-12-06 |
+| Was prüft SHACL? | `ontology/shapes.ttl` über `docs/rdf/all.ttl` und die Registries (`py/lp_validate.py`); läuft in der CI, nicht beim Bauen | 2026-12-06 |
+| Wie sieht die Seite aus? | Ein Menü oben auf jeder Seite (`py/lp_menu.py`, eine Quelle; die handgepflegten Seiten tragen die Marken `<!--menu-->`); Viewer zeichnet im Layout der Pipe-Seiten (`docs/pipesvg.js`); PNG und SVG zum Herunterladen | 2026-12-06 |
+| Bekommt jede Pipe eine DOI? | Nein, die `w3id`-URI genügt; eine DOI nur für das Repo (Zenodo-Release) | 2026-12-06 |
+| Workshop auf der deRSE27 zum Playground? | Vorerst nicht | 2026-12-06 |
+| Was steht im CAA-Paper? | Zwei Sätze als Ausblick im Absatz „Linked Pipes“ (Doc-Vorschlag 2026-12-06); die Zahlen „1,000 entities“ und „420 chublets“ bleiben, sie beziehen sich auf den Snapshot vom 2. November | 2026-12-06 |
 
 ### A5 Was in welchem Chat hochgeladen wird
 
@@ -108,10 +118,15 @@ Offen: eigener Pfad für die Formatliste ist nicht nötig, solange Formate auf W
 | S4 | Import erweitern: Formate, Sprache, Lizenz, Abhängigkeiten in die Registry | LinkedPipes | S2, S3 | Formate erledigt 2026-12-06; Sprache, Lizenz, Abhängigkeiten offen |
 | S5 | Pipe `alligator` annotieren: `dct:format` an den vier Datenspeichern | LinkedPipes | S3 | erledigt 2026-12-06 |
 | S6 | Prüfung auf der Pipe-Seite: SPARQL für Kanten und „Wer kann lesen, was X schreibt?“ | LinkedPipes | S4, S5 | erledigt 2026-12-06 (läuft beim Bauen, nicht im Browser) |
-| S7 | Papers: CAA-Ausblick, deRSE26-Abschnitt | CAA, deRSE | S6 | offen |
+| S7 | Papers: CAA-Ausblick, deRSE26-Abschnitt | CAA, deRSE | S6 | CAA-Ausblick als Doc-Vorschlag 2026-12-06; deRSE26-Abschnitt offen |
 | S8 | Läufe als PROV-O-Aktivitäten festhalten (optional) | LinkedPipes | S6 | offen |
+| S9 | Formate der vielen Tools beschaffen: Wikidata-Lookup, Begleitdatei, Vorschlagsskript | LinkedPipes | S4 | erledigt 2026-12-06 |
+| S10 | Playground, Viewer im Pipe-Layout, Menü, PNG/SVG-Download | LinkedPipes | S6, S9 | erledigt 2026-12-06 |
+| S11 | Von–nach-Suche: Tool-Ketten zwischen zwei Formaten | LinkedPipes | S9 | erledigt 2026-12-06 |
+| S12 | SHACL-Shapes, Tests und CI | LinkedPipes | S6 | erledigt 2026-12-06 |
+| S13 | Formate füllen: Vorschläge bestätigen, die eigenen Pipes (AAA, Ogham, Samian) annotieren | LinkedPipes | S9, S10 | offen |
 
-S1 und S3 sind voneinander unabhängig, beide können vor S2 laufen. S5 braucht nur S3 und kann parallel zu S2 und S4 gemacht werden. S6 braucht alles davor.
+S9 bis S12 wurden in einem Chat gemacht. S13 ist Handarbeit und wächst mit dem Playground. S1 und S3 sind voneinander unabhängig, beide können vor S2 laufen. S5 braucht nur S3 und kann parallel zu S2 und S4 gemacht werden. S6 braucht alles davor.
 
 ---
 
@@ -216,14 +231,71 @@ Die Texte entstehen zuerst im Google Doc des jeweiligen Papers (Master) und werd
 
 Erst nach S6 entscheiden, ob das für die Papers gebraucht wird.
 
+## S9 — Formate beschaffen
+
+**Ziel:** Mehr Tools wissen, welche Dateiformate sie lesen und schreiben, ohne dass jedes chublet von Hand ergänzt werden muss.
+
+**Abnahme:** `python py/import_formats.py` und `python py/suggest_formats.py` laufen zweimal hintereinander ohne Änderung (`git status` sauber); eine bestätigte Zeile erscheint in `linkedpipes-formats.ttl`.
+
+### Erledigt 2026-12-06
+
+- Lookup `py`-frei (einmaliges Skript, Windows): `P1072` = „readable file format“, `P1073` = „writable file format“ bestätigt. Von den 16 Tools mit Wikidata-Item (6 chublets, 13 handgepflegte, Überschneidung eingerechnet) hat nur Recogito eine Aussage: liest TEI/XML (Q124622467). Der Massenimport aus Wikidata entfällt.
+- `data/tool_formats.csv` (tool, direction, format, label) mit der Recogito-Zeile; `py/import_formats.py` erzeugt `linkedpipes-formats.ttl`, `lp_pipes.load_registry()` liest sie mit. Das Recogito-Chublet existiert in der Demo nicht, deshalb kein Demo-Patch.
+- `py/suggest_formats.py`: rät aus Name und Beschreibung (Formatnamen im Text, dazu Plattform-Hinweise wie QGIS) und schreibt `data/format_suggestions.csv` (Spalten tool, name, direction, label, format, confidence, evidence, status). Ergebnis auf dem Stand 2026-12-06: 53 Vorschläge für 24 Tools von 417, überwiegend QGIS-Hinweise. Nichts davon gilt, bis `status` = `yes` gesetzt ist. Ein neuer Lauf behält Handeingaben.
+- `py/lookup_format_iris.py` (Netz, läuft bei Flo): schlägt Wikidata-Items für Formatnamen ohne IRI vor.
+- Pipe-Texte können ein Tool jetzt über die Registry-Kennung nennen (`tool:K3M9QX7A` im Label); `lp_pipes.match_tools` findet es so auch ohne Wikidata-Item.
+
+## S10 — Playground, Viewer, Menü
+
+**Ziel:** Wer die chublets-Bibliothek nutzt, baut im Browser eine Pipe aus Tools, sieht, ob die Formate passen, und nimmt Text und Formate mit.
+
+**Abnahme:** `node tests/playground_dom.js` (jsdom): Alligator-Beispiel 6 von 6 passend, eine falsche Kopie meldet 2 Verstöße, eine Route CSV nach Turtle lässt sich übernehmen und passt.
+
+### Erledigt 2026-12-06
+
+- `docs/playground.html`, `playground.js`, `lpcheck.js`, generiert `playground-data.js` (alle Tools mit Formaten, Formate, alle Pipes als Modell; `py/lp_playground.py`). Export: Pipe-Text, `.formats.csv`, Tool-Formate; Links zum Vorschlagen auf GitHub.
+- Der Viewer zeichnet jetzt mit `docs/pipesvg.js` im Layout der Pipe-Seiten (kein flowchart.js, Raphael mehr); Test: die JavaScript-Grafik gleicht der Python-Grafik bei allen 8 Pipes (bis auf `.0` bei Zahlen). Download als SVG und PNG (`docs/svgdownload.js`, PNG im Browser über ein Canvas), auch unter den Grafiken der Pipe-Seiten.
+- Ein Menü auf jeder Seite (`py/lp_menu.py`); die Seiten `index.html`, `viewer.html`, `playground.html` bekommen es beim Bauen an den Marken `<!--menu-->` eingesetzt.
+
+## S11 — Von–nach-Suche
+
+**Ziel:** „Ich habe CSV und will Turtle“: Ketten von Tools, deren Formate aneinander anschließen.
+
+**Abnahme:** `python py/lp_route.py CSV Turtle` und die Suche im Playground liefern dieselben Ketten.
+
+### Erledigt 2026-12-06
+
+`py/lp_route.py` (Breitensuche, höchstens 4 Schritte, kein Format doppelt); gleicher Algorithmus in `docs/lpcheck.js`. Heutiger Stand: 4 Tools kennen Formate, Weg CSV → alligator-ca → Alligator-Datei → Alligator → Turtle (ein Treffer). Mehr Wege brauchen mehr Formate (S13).
+
+## S12 — SHACL, Tests, CI
+
+**Ziel:** Fehler in Pipes und Registry fallen bei jedem Push auf.
+
+**Abnahme:** `.github/workflows/check.yml` läuft grün; `python py/lp_validate.py --self-test` meldet absichtlich falsche Daten.
+
+### Erledigt 2026-12-06
+
+`ontology/shapes.ttl` (Pipe, Schritt, Datenspeicher, Tool, Format), `py/lp_validate.py` (pyshacl; Daten: `docs/rdf/all.ttl`, Registries, Ontologie; Selbsttest findet 3 eingebaute Fehler). `tests/test_lp.py` (12 Tests: Formate, Wege, Importdatei, Vorschläge, JavaScript gegen Python) und `tests/playground_dom.js`. Die CI baut alles neu und verlangt, dass `git status` danach sauber ist. Datenspeicher-Formate sind in den Pipe-Graphen jetzt als `lp:FileFormat` getypt.
+
+## S13 — Formate füllen
+
+**Ziel:** Die Prüfung und die Suche tragen, weil genug Tools und Speicher Formate haben.
+
+Vorgehen: `python py/suggest_formats.py`, die Datei `data/format_suggestions.csv` durchgehen (`status` `yes` oder `no`, `direction` und `format` ergänzen, IRIs mit `py/lookup_format_iris.py` suchen), `python py/import_formats.py`; die eigenen Pipes (AAA, Ogham, Samian) mit `.formats.csv` annotieren, am besten im Playground.
+
+**Abnahme:** Mindestens drei Pipes haben Formate an allen Speichern; die Prüfung meldet dort keine Verstöße.
+
 ---
 
 ## Teil D — Offene Punkte
 
-- Abfragen im Browser ausführbar machen (Pyodide wie bei den Seiten der Demo), oder beim Bau lassen?
+- (erledigt 2026-12-06, S10) Prüfung im Browser: JavaScript statt Pyodide.
 - Alligator wird als Software (Q74004218) und als Repository-Eintrag (alligator-py) geführt, ebenso AMT (amt-engine); die Formate hängen am Chublet und gelten nur für den Software-Eintrag. Die Prüfung zählt beide Einträge eines Schritts zusammen.
 - Die übrigen Pipes (AAA, Ogham, Samian Research …) haben keine Formate; S1 (Inventar) würde zeigen, welche Tools und Speicher dafür fehlen.
-- Gibt es für die vorkommenden Formate (CSV, Turtle, JSON-LD, GeoPackage, TEI/XML …) schon Wikidata-Items mit IANA-Media-Type, oder müssen Items ergänzt werden?
+- Wikidata-Items für weitere Formate (GeoPackage, GeoJSON, Shapefile …): mit `py/lookup_format_iris.py` suchen und von Hand auswählen; bisher gibt es CSV, Turtle, HTML, JSON-LD, TEI/XML.
+- Vorschläge aus `py/suggest_formats.py` sind schwach (53 für 24 von 417 Tools, vor allem QGIS-Hinweise). Reicht das als Anschub, oder braucht es eine bessere Quelle (README der Repositories, GitHub-Themen)?
+- Neue Pipes aus dem Playground brauchen einen Eintrag in `PIPES` (`py/lp_pipes.py`), sonst baut `build_pipes.py` sie nicht. Soll das automatisch gehen (Titel aus der ersten Zeile der Pipe-Datei)?
+- PNG-Download und Playground sind nur im Browser getestet (jsdom, nicht echter Chrome); die Schrift Fira Sans fehlt im PNG, weil ein SVG als Bild keine Webschriften lädt.
 - Tools ohne chublet (CRAN-Pakete, Web-Dienste): Reicht ein Registry-Eintrag mit Formaten ohne chublet, oder muss zuerst ein chublet angelegt werden?
 - Versionen: Formate können sich je Version eines Tools ändern. Wie bilden wir das ab, ohne das Modell zu überladen?
 - Aufrufhilfe (Kommandozeile, API): sinnvoll als Aussage im chublet oder zu viel für diese Runde?

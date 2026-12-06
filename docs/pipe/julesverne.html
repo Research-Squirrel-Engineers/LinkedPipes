@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
-<header><h1>Jules Verne example</h1>
-<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
+<nav class="menu" aria-label="Main menu"><a href="../index.html">Start</a><a href="../pipe/index.html" class="on" aria-current="page">Pipes</a><a href="../viewer.html">Viewer</a><a href="../playground.html">Playground</a><a href="../tools/index.html">Tool registry</a><a href="../ontology.html">Ontology</a><a class="ext" href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></nav>
+<header><h1>Jules Verne example</h1></header>
 <div class="card"><p>Annotating a text in Recogito, exporting GeoJSON and enriching a QGIS layer through SPARQL.</p>
 <table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/julesverne</code></td></tr>
 <tr><th>Goes in</th><td>Jules_Vernes_Five_Weeks_in_a_balloon.txt</td></tr><tr><th>Comes out</th><td>Map PDF</td></tr>
@@ -16,6 +16,7 @@
 <tr><th>Download</th><td><a href="../rdf/julesverne.ttl">Turtle</a> &middot; <a href="../rdf/julesverne.jsonld">JSON-LD</a> &middot; <a href="../svg/julesverne.svg">graphic (SVG)</a> &middot; <a href="../svg/julesverne-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/julesverne.txt">source text</a></td></tr></table></div>
 
 <h2>The pipe</h2><div class="card scroll"><img src="../svg/julesverne.svg" alt="Graphic of the pipe Jules Verne example"></div>
+<p class="sub">Download: <a href="../svg/julesverne.svg" download="julesverne.svg">SVG</a> &middot; <button class="png" data-svg="../svg/julesverne.svg" data-name="julesverne.png" title="PNG of julesverne">PNG</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>Recogito (Q74692524)<br><code>pipe:julesverne/recogito</code></td><td><a href="../tools/index.html#7FGCEY65">Recogito</a> (<a href="http://www.wikidata.org/entity/Q74692524">wd:Q74692524</a>)</td><td>Jules_Vernes_Five_Weeks_in_a_balloon.txt</td><td>Recogito Dataset</td></tr><tr><td>1</td><td>Recogito Annotation tool<br><code>pipe:julesverne/recogitoannotator</code></td><td><a href="../tools/index.html#7FGCEY65">Recogito</a> (<a href="http://www.wikidata.org/entity/Q74692524">wd:Q74692524</a>)</td><td>Recogito Dataset</td><td>Annotated Recogito Dataset</td></tr><tr><td>2</td><td>Recogito Exporter<br><code>pipe:julesverne/recogitoexporter</code></td><td><a href="../tools/index.html#7FGCEY65">Recogito</a> (<a href="http://www.wikidata.org/entity/Q74692524">wd:Q74692524</a>)</td><td>Annotated Recogito Dataset</td><td>GeoJSON</td></tr><tr><td>3</td><td>QGIS 3.18 (Q1329181)<br><code>pipe:julesverne/qgistool</code></td><td>Wikidata <a href="http://www.wikidata.org/entity/Q1329181">wd:Q1329181</a></td><td>GeoJSON</td><td>QGIS Vector Layer</td></tr><tr><td>4</td><td>SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)<br><code>pipe:julesverne/sparqlunicorntool</code></td><td><a href="../tools/index.html#IV2WF71Z">SPARQLing Unicorn QGIS Plugin</a> (<a href="http://www.wikidata.org/entity/Q74005133">wd:Q74005133</a>)<br>Wikidata <a href="http://www.wikidata.org/entity/Q71937877">wd:Q71937877</a></td><td>QGIS Vector Layer</td><td>Enriched QGIS Vector Layer</td></tr><tr><td>5</td><td>QGIS 3.18 Print Composer<br><code>pipe:julesverne/qgisprintcomposer</code></td><td>&ndash;</td><td>Enriched QGIS Vector Layer</td><td>Map PDF</td></tr></table>
@@ -26,6 +27,7 @@
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card scroll"><img src="../svg/julesverne-rdf.svg" alt="RDF model of the pipe Jules Verne example"></div>
+<p class="sub">Download: <a href="../svg/julesverne-rdf.svg" download="julesverne-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/julesverne-rdf.svg" data-name="julesverne-rdf.png" title="PNG of julesverne (RDF model)">PNG</button></p>
 <pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
@@ -136,4 +138,5 @@ pipe:julesverne a lp:LinkedPipe ;
 
 </pre>
 <p class="sub">Other pipes: <a href="alligator.html">Alligator pipe</a> &middot; <a href="alligator_legacy.html">Alligator pipe (legacy)</a> &middot; <a href="AAA.html">AAA pipe</a> &middot; <a href="ogham_recogito_qgis.html">Ogham Recogito to QGIS</a> &middot; <a href="oghamciic.html">Ogham CIIC</a> &middot; <a href="oghamcisp.html">Ogham CISP</a> &middot; <a href="samianresearch.html">Samian Research</a></p>
+<script src="../svgdownload.js"></script>
 </body></html>

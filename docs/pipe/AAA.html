@@ -7,8 +7,8 @@
 <link rel="stylesheet" href="../style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
-<header><h1>AAA pipe</h1>
-<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
+<nav class="menu" aria-label="Main menu"><a href="../index.html">Start</a><a href="../pipe/index.html" class="on" aria-current="page">Pipes</a><a href="../viewer.html">Viewer</a><a href="../playground.html">Playground</a><a href="../tools/index.html">Tool registry</a><a href="../ontology.html">Ontology</a><a class="ext" href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></nav>
+<header><h1>AAA pipe</h1></header>
 <div class="card"><p>Alligator and the Academic Meta Tool: from statistical data to an RDF chronology.</p>
 <table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/AAA</code></td></tr>
 <tr><th>Goes in</th><td>Statistical data (CSV)</td></tr><tr><th>Comes out</th><td>AMT RDF</td></tr>
@@ -16,6 +16,7 @@
 <tr><th>Download</th><td><a href="../rdf/AAA.ttl">Turtle</a> &middot; <a href="../rdf/AAA.jsonld">JSON-LD</a> &middot; <a href="../svg/AAA.svg">graphic (SVG)</a> &middot; <a href="../svg/AAA-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/AAA.txt">source text</a></td></tr></table></div>
 
 <h2>The pipe</h2><div class="card scroll"><img src="../svg/AAA.svg" alt="Graphic of the pipe AAA pipe"></div>
+<p class="sub">Download: <a href="../svg/AAA.svg" download="AAA.svg">SVG</a> &middot; <button class="png" data-svg="../svg/AAA.svg" data-name="AAA.png" title="PNG of AAA">PNG</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>Alligator-CA Tool<br><code>pipe:AAA/alligatorca</code></td><td><a href="../tools/index.html#K3M9QX7A">alligator-ca</a></td><td>Statistical data (CSV)</td><td>Alligator File</td></tr><tr><td>1</td><td>Alligator (Q74004218)<br><code>pipe:AAA/alligator</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)</td><td>Alligator File</td><td>Alligator RDF</td></tr><tr><td>2</td><td>Academic Meta Tool (Q74003194)<br><code>pipe:AAA/amt</code></td><td><a href="../tools/index.html#H9ASQQT5">Academic Meta Tool</a> (<a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a>)</td><td>Alligator RDF</td><td>AMT RDF</td></tr><tr><td>3</td><td>Alligator to Amt transformer<br><code>pipe:AAA/alligatortoamt</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)</td><td>&ndash;</td><td>&ndash;</td></tr></table>
@@ -26,6 +27,7 @@
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card scroll"><img src="../svg/AAA-rdf.svg" alt="RDF model of the pipe AAA pipe"></div>
+<p class="sub">Download: <a href="../svg/AAA-rdf.svg" download="AAA-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/AAA-rdf.svg" data-name="AAA-rdf.png" title="PNG of AAA (RDF model)">PNG</button></p>
 <pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
@@ -106,4 +108,5 @@ pipe:AAA a lp:LinkedPipe ;
 
 </pre>
 <p class="sub">Other pipes: <a href="alligator.html">Alligator pipe</a> &middot; <a href="alligator_legacy.html">Alligator pipe (legacy)</a> &middot; <a href="julesverne.html">Jules Verne example</a> &middot; <a href="ogham_recogito_qgis.html">Ogham Recogito to QGIS</a> &middot; <a href="oghamciic.html">Ogham CIIC</a> &middot; <a href="oghamcisp.html">Ogham CISP</a> &middot; <a href="samianresearch.html">Samian Research</a></p>
+<script src="../svgdownload.js"></script>
 </body></html>
