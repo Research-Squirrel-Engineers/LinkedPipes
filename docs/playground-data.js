@@ -65,12 +65,16 @@ var LP_PLAYGROUND = {
 ],
 "stores":[
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q935809"
+],
 "id":"statisticaldata",
 "label":"Statistical data (CSV)"
 },
 {
-"formats":[],
+"formats":[
+"https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940"
+],
 "id":"alligatorfile",
 "label":"Alligator File"
 },
@@ -244,12 +248,16 @@ var LP_PLAYGROUND = {
 ],
 "stores":[
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q935809"
+],
 "id":"statisticaldata",
 "label":"Statistical data (CSV)"
 },
 {
-"formats":[],
+"formats":[
+"https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940"
+],
 "id":"alligatorfile",
 "label":"Alligator File"
 },
@@ -259,7 +267,9 @@ var LP_PLAYGROUND = {
 "label":"Alligator RDF"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q16834355"
+],
 "id":"cypher",
 "label":"Cypher Dataset"
 },
@@ -528,12 +538,16 @@ var LP_PLAYGROUND = {
 "label":"Recogito fcefbnt6ajqg8t"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q935809"
+],
 "id":"csv8283",
 "label":"fcefbnt6ajqg8t.csv"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q935809"
+],
 "id":"csv8283edit",
 "label":"fcefbnt6ajqg8t_edit.csv"
 },
@@ -626,7 +640,9 @@ var LP_PLAYGROUND = {
 "label":"CIIC Google Spreadsheet"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q935809"
+],
 "id":"csv",
 "label":"CIIC CSV"
 },
@@ -636,7 +652,9 @@ var LP_PLAYGROUND = {
 "label":"PostGIS Ogham Database"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q935809"
+],
 "id":"csv2",
 "label":"PostGIS CSV"
 },
@@ -759,12 +777,16 @@ var LP_PLAYGROUND = {
 "label":"Ogham PostGIS Database"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q935809"
+],
 "id":"csv",
 "label":"Ogham CSV"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q114409"
+],
 "id":"ttl",
 "label":"Ogham TTL"
 },
@@ -885,7 +907,9 @@ var LP_PLAYGROUND = {
 "label":"Samian Research PostGIS Views"
 },
 {
-"formats":[],
+"formats":[
+"http://www.wikidata.org/entity/Q935809"
+],
 "id":"csvs",
 "label":"Samian Research CSVs"
 },

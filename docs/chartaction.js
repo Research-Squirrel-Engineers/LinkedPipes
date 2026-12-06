@@ -14,11 +14,13 @@ function drawPipe() {
     var id = (pipeIds[$('#pipeselect').val()] || 'custom'), meta = (typeof PIPE_META !== 'undefined' && PIPE_META[id]) || {};
     var p = lpParse(id, $('#code').val());
     $('#canvas').html(p.order.length ? lpPipeSvg(p, meta.label || id) : '<p class="small">Nothing to draw yet.</p>');
+    var svg = document.querySelector('#canvas svg');          // scaled to the width of the card, never larger than its own size
+    if (svg) svg.style.maxWidth = svg.getAttribute('width') + 'px';
 }
 
 function downloadSVG() {
     var svg = document.querySelector('#canvas svg');
-    if (svg) saveTextAsFile(svg.outerHTML, '.svg', ($('#pipeid').val() || 'linkedpipe'));
+    if (svg) { var c = svg.cloneNode(true); c.removeAttribute('style'); saveTextAsFile(c.outerHTML, '.svg', ($('#pipeid').val() || 'linkedpipe')); }
 }
 
 function saveTextAsFile(tosave, fileext, filename) {

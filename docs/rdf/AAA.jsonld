@@ -1,8 +1,25 @@
 [
   {
+    "@id": "http://www.wikidata.org/entity/Q935809",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
+    "@id": "https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/AAA",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/LinkedPipe",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/dcat#Resource",
+      "http://www.w3.org/ns/prov#Plan"
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [
       {
@@ -28,6 +45,23 @@
         "@id": "https://w3id.org/linkedpipes/pipe/AAA/amt"
       }
     ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "Alligator and the Academic Meta Tool: from statistical data to an RDF chronology."
+      }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "AAA"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "AAA pipe"
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
@@ -49,7 +83,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligator",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -92,7 +128,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorca",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -135,7 +173,21 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorfile",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Alligator File"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -162,7 +214,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Alligator RDF"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -189,7 +250,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -217,7 +280,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/AAA/amt",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -260,7 +325,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/AAA/amtrdf",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "AMT RDF"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -288,7 +362,21 @@
     "@id": "https://w3id.org/linkedpipes/pipe/AAA/statisticaldata",
     "@type": [
       "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Statistical data (CSV)"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {

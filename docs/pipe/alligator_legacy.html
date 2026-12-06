@@ -15,35 +15,103 @@
 <tr><th>Steps / data stores</th><td>6 / 6</td></tr>
 <tr><th>Download</th><td><a href="../rdf/alligator_legacy.ttl">Turtle</a> &middot; <a href="../rdf/alligator_legacy.jsonld">JSON-LD</a> &middot; <a href="../svg/alligator_legacy.svg">graphic (SVG)</a> &middot; <a href="../svg/alligator_legacy-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/alligator_legacy.txt">source text</a></td></tr></table></div>
 
-<h2>The pipe</h2><div class="card scroll"><img src="../svg/alligator_legacy.svg" alt="Graphic of the pipe Alligator pipe (legacy)"></div>
-<p class="sub">Download: <a href="../svg/alligator_legacy.svg" download="alligator_legacy.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator_legacy.svg" data-name="alligator_legacy.png" title="PNG of alligator_legacy">PNG</button></p>
+<h2>The pipe</h2><div class="card fsbox" id="box-alligator_legacy"><img src="../svg/alligator_legacy.svg" alt="Graphic of the pipe Alligator pipe (legacy)"></div>
+<p class="sub">Download: <a href="../svg/alligator_legacy.svg" download="alligator_legacy.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator_legacy.svg" data-name="alligator_legacy.png" title="PNG of alligator_legacy">PNG</button> <button class="fs" data-target="#box-alligator_legacy">Fullscreen</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>Alligator-CA Coorespondance Analysis<br><code>pipe:alligator_legacy/alligatorca</code></td><td><a href="../tools/index.html#K3M9QX7A">alligator-ca</a></td><td>Statistical data (CSV)</td><td>Alligator File</td></tr><tr><td>1</td><td>Alligator<br><code>pipe:alligator_legacy/alligator</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)</td><td>Alligator File</td><td>Alligator RDF</td></tr><tr><td>2</td><td>Academic Meta Tool<br><code>pipe:alligator_legacy/amt</code></td><td><a href="../tools/index.html#H9ASQQT5">Academic Meta Tool</a> (<a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a>)</td><td>Alligator RDF</td><td>Cypher Dataset</td></tr><tr><td>3</td><td>Neo4J Importer<br><code>pipe:alligator_legacy/neo4jimporter</code></td><td>&ndash;</td><td>Cypher Dataset</td><td>Neo4J Database</td></tr><tr><td>4</td><td>Neo4J GUI Frontend Screenshot Tool<br><code>pipe:alligator_legacy/neo4jguifrontend</code></td><td>&ndash;</td><td>Neo4J Database</td><td>Screenshot of Graph (PNG)</td></tr><tr><td>5</td><td>Alligator To Amt<br><code>pipe:alligator_legacy/alligatortoamt</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)</td><td>&ndash;</td><td>&ndash;</td></tr></table>
 <h2>Data stores</h2>
 <table><tr><th>Data store</th><th>Role in the pipe</th><th>File formats (dct:format)</th><th>Written by</th><th>Read by</th></tr>
-<tr class="input"><td>Statistical data (CSV)<br><code>pipe:alligator_legacy/statisticaldata</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv</a></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>Alligator-CA Coorespondance Analysis</td></tr><tr class="intermediate"><td>Alligator File<br><code>pipe:alligator_legacy/alligatorfile</code> <a href="https://github.com/RGZM/alligator-mt-data">https://github.com/RGZM/alligator-mt-data</a></td><td>intermediate</td><td>&ndash;</td><td>Alligator-CA Coorespondance Analysis</td><td>Alligator</td></tr><tr class="intermediate"><td>Alligator RDF<br><code>pipe:alligator_legacy/alligatorrdf</code> <a href="https://github.com/RGZM/alligator-mt-data">https://github.com/RGZM/alligator-mt-data</a></td><td>intermediate</td><td>&ndash;</td><td>Alligator</td><td>Academic Meta Tool</td></tr><tr class="intermediate"><td>Cypher Dataset<br><code>pipe:alligator_legacy/cypher</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql</a></td><td>intermediate</td><td>&ndash;</td><td>Academic Meta Tool</td><td>Neo4J Importer</td></tr><tr class="intermediate"><td>Neo4J Database<br><code>pipe:alligator_legacy/neo4jdb</code></td><td>intermediate</td><td>&ndash;</td><td>Neo4J Importer</td><td>Neo4J GUI Frontend Screenshot Tool</td></tr><tr class="output"><td>Screenshot of Graph (PNG)<br><code>pipe:alligator_legacy/images</code></td><td>output</td><td>&ndash;</td><td>Neo4J GUI Frontend Screenshot Tool</td><td>&ndash;</td></tr></table>
+<tr class="input"><td>Statistical data (CSV)<br><code>pipe:alligator_legacy/statisticaldata</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv</a></td><td>input</td><td>comma-separated values</td><td>&ndash;</td><td>Alligator-CA Coorespondance Analysis</td></tr><tr class="intermediate"><td>Alligator File<br><code>pipe:alligator_legacy/alligatorfile</code> <a href="https://github.com/RGZM/alligator-mt-data">https://github.com/RGZM/alligator-mt-data</a></td><td>intermediate</td><td>Alligator file</td><td>Alligator-CA Coorespondance Analysis</td><td>Alligator</td></tr><tr class="intermediate"><td>Alligator RDF<br><code>pipe:alligator_legacy/alligatorrdf</code> <a href="https://github.com/RGZM/alligator-mt-data">https://github.com/RGZM/alligator-mt-data</a></td><td>intermediate</td><td>&ndash;</td><td>Alligator</td><td>Academic Meta Tool</td></tr><tr class="intermediate"><td>Cypher Dataset<br><code>pipe:alligator_legacy/cypher</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql</a></td><td>intermediate</td><td>Cypher Query Language</td><td>Academic Meta Tool</td><td>Neo4J Importer</td></tr><tr class="intermediate"><td>Neo4J Database<br><code>pipe:alligator_legacy/neo4jdb</code></td><td>intermediate</td><td>&ndash;</td><td>Neo4J Importer</td><td>Neo4J GUI Frontend Screenshot Tool</td></tr><tr class="output"><td>Screenshot of Graph (PNG)<br><code>pipe:alligator_legacy/images</code></td><td>output</td><td>&ndash;</td><td>Neo4J GUI Frontend Screenshot Tool</td><td>&ndash;</td></tr></table>
+<h2>Do the file formats fit?</h2>
+<p>A step fits a data store when its tools can read (<code>lp:canRead</code>) respectively write (<code>lp:canWrite</code>) at least one of the formats of the store (<code>dct:format</code>). &ldquo;unknown&rdquo; means that the store or the tools have no file format yet; steps without a registry tool are not checked. The formats of the tools come from the chublets (<code>py/import_chublets.py</code>). The result below was computed when the page was built with the query underneath; it can be run on <a href="../rdf/all.ttl">all.ttl</a>, <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and <a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a> in any SPARQL engine.</p>
+<table><tr><th>Step</th><th>Direction</th><th>Data store</th><th>Tools</th><th>Verdict</th><th>Shared formats</th></tr><tr class="fmt-fits"><td>Alligator</td><td>reads</td><td>Alligator File</td><td>Alligator</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-unknown"><td>Alligator</td><td>writes</td><td>Alligator RDF</td><td>Alligator</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-fits"><td>Alligator-CA Coorespondance Analysis</td><td>reads</td><td>Statistical data (CSV)</td><td>alligator-ca</td><td><strong>fits</strong></td><td>comma-separated values</td></tr><tr class="fmt-fits"><td>Alligator-CA Coorespondance Analysis</td><td>writes</td><td>Alligator File</td><td>alligator-ca</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-unknown"><td>Academic Meta Tool</td><td>reads</td><td>Alligator RDF</td><td>Academic Meta Tool</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-fits"><td>Academic Meta Tool</td><td>writes</td><td>Cypher Dataset</td><td>Academic Meta Tool</td><td><strong>fits</strong></td><td>Cypher Query Language</td></tr></table>
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT ?step ?direction ?store ?tools ?verdict ?shared
+WHERE {
+  {
+    SELECT ?step ?direction ?store
+           (GROUP_CONCAT(DISTINCT ?toolName; separator=&quot;, &quot;) AS ?tools)
+           (COUNT(DISTINCT ?storeFormat) AS ?nStore) (COUNT(DISTINCT ?toolFormat) AS ?nTool) (COUNT(DISTINCT ?both) AS ?nBoth)
+           (GROUP_CONCAT(DISTINCT ?bothLabel; separator=&quot;, &quot;) AS ?shared)
+    WHERE {
+      { ?step dfd:fromEntity ?store . BIND(lp:canRead AS ?cap) BIND(&quot;reads&quot; AS ?direction) }
+      UNION
+      { ?step dfd:toEntity ?store . BIND(lp:canWrite AS ?cap) BIND(&quot;writes&quot; AS ?direction) }
+      ?step lp:usesTool ?tool .
+      OPTIONAL { ?store dct:format ?storeFormat }
+      OPTIONAL { ?tool rdfs:label ?tl }
+      BIND(COALESCE(STR(?tl), STR(?tool)) AS ?toolName)
+      OPTIONAL { ?tool ?cap ?toolFormat }
+      OPTIONAL { ?store dct:format ?both . ?tool ?cap ?both . OPTIONAL { ?both rdfs:label ?label } }
+      BIND(COALESCE(STR(?label), STR(?both), &quot;&quot;) AS ?bothLabel)
+    }
+    GROUP BY ?step ?direction ?store
+  }
+  BIND(IF(?nStore = 0 || ?nTool = 0, &quot;unknown&quot;, IF(?nBoth &gt; 0, &quot;fits&quot;, &quot;does not fit&quot;)) AS ?verdict)
+}
+ORDER BY ?step ?direction ?store</pre></details>
+<h3>Which tools can read what a step writes?</h3><table><tr><th>Tool of the pipe</th><th>Format it writes</th><th>Tool that reads it</th></tr><tr><td>Alligator</td><td>Turtle</td><td><a href="https://w3id.org/linkedpipes/tool/H9ASQQT5">Academic Meta Tool</a></td></tr><tr><td>Alligator</td><td>comma-separated values</td><td><a href="https://w3id.org/linkedpipes/tool/K3M9QX7A">alligator-ca</a></td></tr><tr><td>alligator-ca</td><td>Alligator file</td><td><a href="https://w3id.org/linkedpipes/tool/JDAH36PP">Alligator</a></td></tr></table>
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT DISTINCT ?format ?reader ?name
+WHERE {
+  ?writer lp:canWrite ?fmt .
+  ?reader lp:canRead ?fmt ; rset:name ?name .
+  OPTIONAL { ?fmt rdfs:label ?format }
+  FILTER (?reader != ?writer)
+}
+ORDER BY ?format ?name</pre></details>
 
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
-<div class="card scroll"><img src="../svg/alligator_legacy-rdf.svg" alt="RDF model of the pipe Alligator pipe (legacy)"></div>
-<p class="sub">Download: <a href="../svg/alligator_legacy-rdf.svg" download="alligator_legacy-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator_legacy-rdf.svg" data-name="alligator_legacy-rdf.png" title="PNG of alligator_legacy (RDF model)">PNG</button></p>
-<pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
+<div class="card fsbox" id="box-alligator_legacy-rdf"><img src="../svg/alligator_legacy-rdf.svg" alt="RDF model of the pipe Alligator pipe (legacy)"></div>
+<p class="sub">Download: <a href="../svg/alligator_legacy-rdf.svg" download="alligator_legacy-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator_legacy-rdf.svg" data-name="alligator_legacy-rdf.png" title="PNG of alligator_legacy (RDF model)">PNG</button> <button class="fs" data-target="#box-alligator_legacy-rdf">Fullscreen</button></p>
+<pre class="card scroll">@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/&gt; .
+@prefix crmdig: &lt;http://www.ics.forth.gr/isl/CRMdig/&gt; .
+@prefix dcat: &lt;http://www.w3.org/ns/dcat#&gt; .
+@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix pipe: &lt;https://w3id.org/linkedpipes/pipe/&gt; .
 @prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix tool: &lt;https://w3id.org/linkedpipes/tool/&gt; .
+@prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatortoamt&gt; a lp:Script ;
+wd:Q16834355 a lp:FileFormat,
+        crm:E55_Type .
+
+wd:Q935809 a lp:FileFormat,
+        crm:E55_Type .
+
+&lt;https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940&gt; a lp:FileFormat,
+        crm:E55_Type .
+
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatortoamt&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Alligator To Amt&quot;@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex &quot;5&quot;^^xsd:int ;
     lp:usesTool tool:JDAH36PP .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Alligator&quot;@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
@@ -52,7 +120,9 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Alligator-CA Coorespondance Analysis&quot;@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
@@ -61,7 +131,9 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/amt&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/amt&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Academic Meta Tool&quot;@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex &quot;2&quot;^^xsd:int ;
@@ -70,54 +142,88 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/images&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/images&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Screenshot of Graph (PNG)&quot;@en ;
+    dct:title &quot;Screenshot of Graph (PNG)&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Neo4J GUI Frontend Screenshot Tool&quot;@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex &quot;4&quot;^^xsd:int ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/images&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Neo4J Importer&quot;@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex &quot;3&quot;^^xsd:int ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Alligator File&quot;@en ;
+    dct:format &lt;https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940&gt; ;
+    dct:title &quot;Alligator File&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/alligator-mt-data&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Alligator RDF&quot;@en ;
+    dct:title &quot;Alligator RDF&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/alligator-mt-data&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Cypher Dataset&quot;@en ;
+    dct:format wd:Q16834355 ;
+    dct:title &quot;Cypher Dataset&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/amt&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Neo4J Database&quot;@en ;
+    dct:title &quot;Neo4J Database&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher&gt; .
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata&gt; a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label &quot;Statistical data (CSV)&quot;@en ;
+    dct:format wd:Q935809 ;
+    dct:title &quot;Statistical data (CSV)&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv&gt; .
 
-pipe:alligator_legacy a lp:LinkedPipe ;
+pipe:alligator_legacy a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label &quot;Alligator pipe (legacy)&quot;@en ;
     lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata&gt; ;
     lp:hasOutput &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/images&gt; ;
@@ -127,6 +233,9 @@ pipe:alligator_legacy a lp:LinkedPipe ;
         &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/amt&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter&gt; ;
+    dct:description &quot;The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot.&quot;@en ;
+    dct:identifier &quot;alligator_legacy&quot; ;
+    dct:title &quot;Alligator pipe (legacy)&quot;@en ;
     rdfs:comment &quot;The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot.&quot;@en ;
     foaf:page &lt;https://linkedpipes.xyz/pipe/alligator_legacy.html&gt; .
 

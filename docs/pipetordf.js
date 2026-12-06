@@ -14,7 +14,7 @@
   function parse(id, text) {
     var p = { id: id, nodes: {}, order: [], edges: [], warnings: [] }, flows = [];
     text.split(/\r?\n/).forEach(function (raw) {
-      var line = raw.trim(); if (!line) return;
+      var line = raw.trim(); if (!line || line.charAt(0) === '#') return;
       var m = line.match(/^(\w+)=>(\w+):?\s*(.*)$/);
       if (m) {
         var rest = m[3], bar = rest.indexOf('|'), label, tail;

@@ -1,8 +1,18 @@
 [
   {
+    "@id": "http://www.wikidata.org/entity/Q935809",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/LinkedPipe",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/dcat#Resource",
+      "http://www.w3.org/ns/prov#Plan"
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [
       {
@@ -40,6 +50,23 @@
         "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/userinput"
       }
     ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "From the Samian Research database through views and Python to Linked Open Data."
+      }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "samianresearch"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Samian Research"
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
@@ -61,7 +88,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -94,7 +123,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/cond",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/next": [
       {
@@ -137,7 +168,21 @@
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/csvs",
     "@type": [
       "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Samian Research CSVs"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -164,7 +209,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/lod",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Linked Open Samian Ware"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -191,7 +245,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Samian Research PostGIS"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -213,7 +276,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -246,7 +311,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/python",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -284,7 +351,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/qs",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -317,7 +386,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "RDF4J LOSW Repository"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -339,7 +417,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Samian Research Database"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -356,7 +443,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -389,7 +478,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/userinput",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -422,7 +513,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/views",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Samian Research PostGIS Views"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -444,7 +544,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/wikidata",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "WikiProject Linked Open Samian Ware"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {

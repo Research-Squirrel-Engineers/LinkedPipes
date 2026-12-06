@@ -15,20 +15,74 @@
 <tr><th>Steps / data stores</th><td>4 / 4</td></tr>
 <tr><th>Download</th><td><a href="../rdf/AAA.ttl">Turtle</a> &middot; <a href="../rdf/AAA.jsonld">JSON-LD</a> &middot; <a href="../svg/AAA.svg">graphic (SVG)</a> &middot; <a href="../svg/AAA-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/AAA.txt">source text</a></td></tr></table></div>
 
-<h2>The pipe</h2><div class="card scroll"><img src="../svg/AAA.svg" alt="Graphic of the pipe AAA pipe"></div>
-<p class="sub">Download: <a href="../svg/AAA.svg" download="AAA.svg">SVG</a> &middot; <button class="png" data-svg="../svg/AAA.svg" data-name="AAA.png" title="PNG of AAA">PNG</button></p>
+<h2>The pipe</h2><div class="card fsbox" id="box-AAA"><img src="../svg/AAA.svg" alt="Graphic of the pipe AAA pipe"></div>
+<p class="sub">Download: <a href="../svg/AAA.svg" download="AAA.svg">SVG</a> &middot; <button class="png" data-svg="../svg/AAA.svg" data-name="AAA.png" title="PNG of AAA">PNG</button> <button class="fs" data-target="#box-AAA">Fullscreen</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>Alligator-CA Tool<br><code>pipe:AAA/alligatorca</code></td><td><a href="../tools/index.html#K3M9QX7A">alligator-ca</a></td><td>Statistical data (CSV)</td><td>Alligator File</td></tr><tr><td>1</td><td>Alligator (Q74004218)<br><code>pipe:AAA/alligator</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)</td><td>Alligator File</td><td>Alligator RDF</td></tr><tr><td>2</td><td>Academic Meta Tool (Q74003194)<br><code>pipe:AAA/amt</code></td><td><a href="../tools/index.html#H9ASQQT5">Academic Meta Tool</a> (<a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a>)</td><td>Alligator RDF</td><td>AMT RDF</td></tr><tr><td>3</td><td>Alligator to Amt transformer<br><code>pipe:AAA/alligatortoamt</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)</td><td>&ndash;</td><td>&ndash;</td></tr></table>
 <h2>Data stores</h2>
 <table><tr><th>Data store</th><th>Role in the pipe</th><th>File formats (dct:format)</th><th>Written by</th><th>Read by</th></tr>
-<tr class="input"><td>Statistical data (CSV)<br><code>pipe:AAA/statisticaldata</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv</a></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>Alligator-CA Tool</td></tr><tr class="intermediate"><td>Alligator File<br><code>pipe:AAA/alligatorfile</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt">https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt</a></td><td>intermediate</td><td>&ndash;</td><td>Alligator-CA Tool</td><td>Alligator (Q74004218)</td></tr><tr class="intermediate"><td>Alligator RDF<br><code>pipe:AAA/alligatorrdf</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl</a></td><td>intermediate</td><td>&ndash;</td><td>Alligator (Q74004218)</td><td>Academic Meta Tool (Q74003194)</td></tr><tr class="output"><td>AMT RDF<br><code>pipe:AAA/amtrdf</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl</a></td><td>output</td><td>&ndash;</td><td>Academic Meta Tool (Q74003194)</td><td>&ndash;</td></tr></table>
+<tr class="input"><td>Statistical data (CSV)<br><code>pipe:AAA/statisticaldata</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv</a></td><td>input</td><td>comma-separated values</td><td>&ndash;</td><td>Alligator-CA Tool</td></tr><tr class="intermediate"><td>Alligator File<br><code>pipe:AAA/alligatorfile</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt">https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt</a></td><td>intermediate</td><td>Alligator file</td><td>Alligator-CA Tool</td><td>Alligator (Q74004218)</td></tr><tr class="intermediate"><td>Alligator RDF<br><code>pipe:AAA/alligatorrdf</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl</a></td><td>intermediate</td><td>&ndash;</td><td>Alligator (Q74004218)</td><td>Academic Meta Tool (Q74003194)</td></tr><tr class="output"><td>AMT RDF<br><code>pipe:AAA/amtrdf</code> <a href="https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl">https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl</a></td><td>output</td><td>&ndash;</td><td>Academic Meta Tool (Q74003194)</td><td>&ndash;</td></tr></table>
+<h2>Do the file formats fit?</h2>
+<p>A step fits a data store when its tools can read (<code>lp:canRead</code>) respectively write (<code>lp:canWrite</code>) at least one of the formats of the store (<code>dct:format</code>). &ldquo;unknown&rdquo; means that the store or the tools have no file format yet; steps without a registry tool are not checked. The formats of the tools come from the chublets (<code>py/import_chublets.py</code>). The result below was computed when the page was built with the query underneath; it can be run on <a href="../rdf/all.ttl">all.ttl</a>, <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and <a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a> in any SPARQL engine.</p>
+<table><tr><th>Step</th><th>Direction</th><th>Data store</th><th>Tools</th><th>Verdict</th><th>Shared formats</th></tr><tr class="fmt-fits"><td>Alligator (Q74004218)</td><td>reads</td><td>Alligator File</td><td>Alligator</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-unknown"><td>Alligator (Q74004218)</td><td>writes</td><td>Alligator RDF</td><td>Alligator</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-fits"><td>Alligator-CA Tool</td><td>reads</td><td>Statistical data (CSV)</td><td>alligator-ca</td><td><strong>fits</strong></td><td>comma-separated values</td></tr><tr class="fmt-fits"><td>Alligator-CA Tool</td><td>writes</td><td>Alligator File</td><td>alligator-ca</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-unknown"><td>Academic Meta Tool (Q74003194)</td><td>reads</td><td>Alligator RDF</td><td>Academic Meta Tool</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-unknown"><td>Academic Meta Tool (Q74003194)</td><td>writes</td><td>AMT RDF</td><td>Academic Meta Tool</td><td><strong>unknown</strong></td><td>&ndash;</td></tr></table>
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT ?step ?direction ?store ?tools ?verdict ?shared
+WHERE {
+  {
+    SELECT ?step ?direction ?store
+           (GROUP_CONCAT(DISTINCT ?toolName; separator=&quot;, &quot;) AS ?tools)
+           (COUNT(DISTINCT ?storeFormat) AS ?nStore) (COUNT(DISTINCT ?toolFormat) AS ?nTool) (COUNT(DISTINCT ?both) AS ?nBoth)
+           (GROUP_CONCAT(DISTINCT ?bothLabel; separator=&quot;, &quot;) AS ?shared)
+    WHERE {
+      { ?step dfd:fromEntity ?store . BIND(lp:canRead AS ?cap) BIND(&quot;reads&quot; AS ?direction) }
+      UNION
+      { ?step dfd:toEntity ?store . BIND(lp:canWrite AS ?cap) BIND(&quot;writes&quot; AS ?direction) }
+      ?step lp:usesTool ?tool .
+      OPTIONAL { ?store dct:format ?storeFormat }
+      OPTIONAL { ?tool rdfs:label ?tl }
+      BIND(COALESCE(STR(?tl), STR(?tool)) AS ?toolName)
+      OPTIONAL { ?tool ?cap ?toolFormat }
+      OPTIONAL { ?store dct:format ?both . ?tool ?cap ?both . OPTIONAL { ?both rdfs:label ?label } }
+      BIND(COALESCE(STR(?label), STR(?both), &quot;&quot;) AS ?bothLabel)
+    }
+    GROUP BY ?step ?direction ?store
+  }
+  BIND(IF(?nStore = 0 || ?nTool = 0, &quot;unknown&quot;, IF(?nBoth &gt; 0, &quot;fits&quot;, &quot;does not fit&quot;)) AS ?verdict)
+}
+ORDER BY ?step ?direction ?store</pre></details>
+<h3>Which tools can read what a step writes?</h3><table><tr><th>Tool of the pipe</th><th>Format it writes</th><th>Tool that reads it</th></tr><tr><td>Alligator</td><td>Turtle</td><td><a href="https://w3id.org/linkedpipes/tool/H9ASQQT5">Academic Meta Tool</a></td></tr><tr><td>Alligator</td><td>comma-separated values</td><td><a href="https://w3id.org/linkedpipes/tool/K3M9QX7A">alligator-ca</a></td></tr><tr><td>alligator-ca</td><td>Alligator file</td><td><a href="https://w3id.org/linkedpipes/tool/JDAH36PP">Alligator</a></td></tr></table>
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT DISTINCT ?format ?reader ?name
+WHERE {
+  ?writer lp:canWrite ?fmt .
+  ?reader lp:canRead ?fmt ; rset:name ?name .
+  OPTIONAL { ?fmt rdfs:label ?format }
+  FILTER (?reader != ?writer)
+}
+ORDER BY ?format ?name</pre></details>
 
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
-<div class="card scroll"><img src="../svg/AAA-rdf.svg" alt="RDF model of the pipe AAA pipe"></div>
-<p class="sub">Download: <a href="../svg/AAA-rdf.svg" download="AAA-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/AAA-rdf.svg" data-name="AAA-rdf.png" title="PNG of AAA (RDF model)">PNG</button></p>
-<pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
+<div class="card fsbox" id="box-AAA-rdf"><img src="../svg/AAA-rdf.svg" alt="RDF model of the pipe AAA pipe"></div>
+<p class="sub">Download: <a href="../svg/AAA-rdf.svg" download="AAA-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/AAA-rdf.svg" data-name="AAA-rdf.png" title="PNG of AAA (RDF model)">PNG</button> <button class="fs" data-target="#box-AAA-rdf">Fullscreen</button></p>
+<pre class="card scroll">@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/&gt; .
+@prefix crmdig: &lt;http://www.ics.forth.gr/isl/CRMdig/&gt; .
+@prefix dcat: &lt;http://www.w3.org/ns/dcat#&gt; .
+@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
@@ -39,13 +93,23 @@
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt&gt; a lp:Script ;
+wd:Q935809 a lp:FileFormat,
+        crm:E55_Type .
+
+&lt;https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940&gt; a lp:FileFormat,
+        crm:E55_Type .
+
+&lt;https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Alligator to Amt transformer&quot;@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex &quot;3&quot;^^xsd:int ;
     lp:usesTool tool:JDAH36PP .
 
-&lt;https://w3id.org/linkedpipes/pipe/AAA/alligator&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/AAA/alligator&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Alligator (Q74004218)&quot;@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
@@ -54,7 +118,9 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorfile&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorca&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorca&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Alligator-CA Tool&quot;@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
@@ -63,7 +129,9 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/AAA/statisticaldata&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorfile&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/AAA/amt&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/AAA/amt&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Academic Meta Tool (Q74003194)&quot;@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex &quot;2&quot;^^xsd:int ;
@@ -72,30 +140,51 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/AAA/amtrdf&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/AAA/amtrdf&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/AAA/amtrdf&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;AMT RDF&quot;@en ;
+    dct:title &quot;AMT RDF&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/AAA/amt&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorfile&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorfile&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Alligator File&quot;@en ;
+    dct:format &lt;https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940&gt; ;
+    dct:title &quot;Alligator File&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorca&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/AAA/statisticaldata&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Alligator RDF&quot;@en ;
+    dct:title &quot;Alligator RDF&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/AAA/alligator&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorfile&gt; .
 
 &lt;https://w3id.org/linkedpipes/pipe/AAA/statisticaldata&gt; a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label &quot;Statistical data (CSV)&quot;@en ;
+    dct:format wd:Q935809 ;
+    dct:title &quot;Statistical data (CSV)&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv&gt; .
 
-pipe:AAA a lp:LinkedPipe ;
+pipe:AAA a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label &quot;AAA pipe&quot;@en ;
     lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/AAA/statisticaldata&gt; ;
     lp:hasOutput &lt;https://w3id.org/linkedpipes/pipe/AAA/amtrdf&gt; ;
@@ -103,6 +192,9 @@ pipe:AAA a lp:LinkedPipe ;
         &lt;https://w3id.org/linkedpipes/pipe/AAA/alligatorca&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/AAA/amt&gt; ;
+    dct:description &quot;Alligator and the Academic Meta Tool: from statistical data to an RDF chronology.&quot;@en ;
+    dct:identifier &quot;AAA&quot; ;
+    dct:title &quot;AAA pipe&quot;@en ;
     rdfs:comment &quot;Alligator and the Academic Meta Tool: from statistical data to an RDF chronology.&quot;@en ;
     foaf:page &lt;https://linkedpipes.xyz/pipe/AAA.html&gt; .
 

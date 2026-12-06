@@ -1,3 +1,7 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.ics.forth.gr/isl/CRMdig/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix dfd: <https://w3id.org/dfd/1.0.0/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix lp: <http://linkedpipes.xyz/ontology/> .
@@ -9,13 +13,23 @@
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt> a lp:Script ;
+wd:Q935809 a lp:FileFormat,
+        crm:E55_Type .
+
+<https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat,
+        crm:E55_Type .
+
+<https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator to Amt transformer"@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex "3"^^xsd:int ;
     lp:usesTool tool:JDAH36PP .
 
-<https://w3id.org/linkedpipes/pipe/AAA/alligator> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/AAA/alligator> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator (Q74004218)"@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex "1"^^xsd:int ;
@@ -24,7 +38,9 @@
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/alligatorca> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/AAA/alligatorca> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator-CA Tool"@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex "0"^^xsd:int ;
@@ -33,7 +49,9 @@
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/AAA/statisticaldata> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/amt> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/AAA/amt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Academic Meta Tool (Q74003194)"@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex "2"^^xsd:int ;
@@ -42,30 +60,51 @@
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/AAA/amtrdf> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/amtrdf> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/AAA/amtrdf> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "AMT RDF"@en ;
+    dct:title "AMT RDF"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/AAA/amt> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Alligator File"@en ;
+    dct:format <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
+    dct:title "Alligator File"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/AAA/alligatorca> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/AAA/statisticaldata> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Alligator RDF"@en ;
+    dct:title "Alligator RDF"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/AAA/alligator> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> .
 
 <https://w3id.org/linkedpipes/pipe/AAA/statisticaldata> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "Statistical data (CSV)"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "Statistical data (CSV)"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv> .
 
-pipe:AAA a lp:LinkedPipe ;
+pipe:AAA a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "AAA pipe"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/AAA/statisticaldata> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/AAA/amtrdf> ;
@@ -73,6 +112,9 @@ pipe:AAA a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/AAA/alligatorca>,
         <https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt>,
         <https://w3id.org/linkedpipes/pipe/AAA/amt> ;
+    dct:description "Alligator and the Academic Meta Tool: from statistical data to an RDF chronology."@en ;
+    dct:identifier "AAA" ;
+    dct:title "AAA pipe"@en ;
     rdfs:comment "Alligator and the Academic Meta Tool: from statistical data to an RDF chronology."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/AAA.html> .
 

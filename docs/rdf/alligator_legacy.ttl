@@ -1,3 +1,7 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.ics.forth.gr/isl/CRMdig/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix dfd: <https://w3id.org/dfd/1.0.0/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix lp: <http://linkedpipes.xyz/ontology/> .
@@ -5,15 +9,29 @@
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix tool: <https://w3id.org/linkedpipes/tool/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatortoamt> a lp:Script ;
+wd:Q16834355 a lp:FileFormat,
+        crm:E55_Type .
+
+wd:Q935809 a lp:FileFormat,
+        crm:E55_Type .
+
+<https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat,
+        crm:E55_Type .
+
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatortoamt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator To Amt"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "5"^^xsd:int ;
     lp:usesTool tool:JDAH36PP .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "1"^^xsd:int ;
@@ -22,7 +40,9 @@
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator-CA Coorespondance Analysis"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "0"^^xsd:int ;
@@ -31,7 +51,9 @@
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/amt> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/amt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Academic Meta Tool"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "2"^^xsd:int ;
@@ -40,54 +62,88 @@
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/images> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/images> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Screenshot of Graph (PNG)"@en ;
+    dct:title "Screenshot of Graph (PNG)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Neo4J GUI Frontend Screenshot Tool"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "4"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/images> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Neo4J Importer"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "3"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Alligator File"@en ;
+    dct:format <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
+    dct:title "Alligator File"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Alligator RDF"@en ;
+    dct:title "Alligator RDF"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Cypher Dataset"@en ;
+    dct:format wd:Q16834355 ;
+    dct:title "Cypher Dataset"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/amt> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Neo4J Database"@en ;
+    dct:title "Neo4J Database"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> .
 
 <https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "Statistical data (CSV)"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "Statistical data (CSV)"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv> .
 
-pipe:alligator_legacy a lp:LinkedPipe ;
+pipe:alligator_legacy a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "Alligator pipe (legacy)"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/alligator_legacy/images> ;
@@ -97,6 +153,9 @@ pipe:alligator_legacy a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/alligator_legacy/amt>,
         <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend>,
         <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter> ;
+    dct:description "The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot."@en ;
+    dct:identifier "alligator_legacy" ;
+    dct:title "Alligator pipe (legacy)"@en ;
     rdfs:comment "The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/alligator_legacy.html> .
 

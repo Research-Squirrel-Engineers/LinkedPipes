@@ -40,3 +40,10 @@ nav.menu a.ext { margin-left:auto; opacity:.85; }
 p.sub.small, .dl { font-size:.92rem; }
 button.light { background:#f1e8d3; color:var(--purple); } button.light:hover { background:var(--gold); color:#fff; }
 .small { font-size:.88rem; color:var(--muted); }
+
+/* graphics: scale to the width of the card; fullscreen button (docs/svgdownload.js) */
+.fsbox svg { display:block; width:100%; height:auto; margin:0 auto; }
+.fsbox img { display:block; max-width:100%; height:auto; margin:0 auto; }
+.fsbox:fullscreen { background:var(--cream); padding:1rem; overflow:auto; display:flex; flex-direction:column; justify-content:center; }
+.fsbox:fullscreen svg, .fsbox:fullscreen img { width:100%; max-width:none !important; max-height:94vh; height:auto; }
+button.fs { background:#f1e8d3; color:var(--purple); } button.fs:hover { background:var(--gold); color:#fff; }

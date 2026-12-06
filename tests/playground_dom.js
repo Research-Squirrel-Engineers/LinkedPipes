@@ -13,6 +13,7 @@ JSDOM.fromFile(file, { runScripts: 'dangerously', resources: 'usable', pretendTo
     ok(/6 fit, 0 do not fit, 0 unknown/.test(text()), 'Alligator example: 6 steps fit (' + text().slice(0, 40).trim() + ')');
     ok($('txt').value.includes('alligator=>inputoutput') && $('txt').value.includes('tool:'), 'pipe text names the tools by registry id');
     ok(d.querySelectorAll('nav.menu a').length >= 7, 'menu is there');
+    ok(!!d.querySelector('#preview svg') && !!d.querySelector('button.fs'), 'the pipe is drawn in a preview, with a fullscreen button');
     // break the formats of "relations": keep only HTML
     const rel = Array.from(d.querySelectorAll('#stores .row')).find(r => r.querySelector('input').value.startsWith('Allen relations'));
     const chip = (row, label) => Array.from(row.querySelectorAll('.chip')).find(c => c.textContent === label);

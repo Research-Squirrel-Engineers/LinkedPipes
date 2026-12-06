@@ -124,7 +124,8 @@ Offen: eigener Pfad für die Formatliste ist nicht nötig, solange Formate auf W
 | S10 | Playground, Viewer im Pipe-Layout, Menü, PNG/SVG-Download | LinkedPipes | S6, S9 | erledigt 2026-12-06 |
 | S11 | Von–nach-Suche: Tool-Ketten zwischen zwei Formaten | LinkedPipes | S9 | erledigt 2026-12-06 |
 | S12 | SHACL-Shapes, Tests und CI | LinkedPipes | S6 | erledigt 2026-12-06 |
-| S13 | Formate füllen: Vorschläge bestätigen, die eigenen Pipes (AAA, Ogham, Samian) annotieren | LinkedPipes | S9, S10 | offen |
+| S13 | Formate füllen: Vorschläge bestätigen, die eigenen Pipes (AAA, Ogham, Samian) annotieren | LinkedPipes | S9, S10 | Werkzeuge erledigt 2026-12-06; IRIs und Bestätigungen (Handarbeit) offen |
+| S14 | Ontologie an DCAT / DCAT-AP, PROV-O und CIDOC CRM / CRMdig verankern | LinkedPipes | S6 | erledigt 2026-12-06 |
 
 S9 bis S12 wurden in einem Chat gemacht. S13 ist Handarbeit und wächst mit dem Playground. S1 und S3 sind voneinander unabhängig, beide können vor S2 laufen. S5 braucht nur S3 und kann parallel zu S2 und S4 gemacht werden. S6 braucht alles davor.
 
@@ -285,6 +286,20 @@ Vorgehen: `python py/suggest_formats.py`, die Datei `data/format_suggestions.csv
 
 **Abnahme:** Mindestens drei Pipes haben Formate an allen Speichern; die Prüfung meldet dort keine Verstöße.
 
+### Erledigt 2026-12-06 (Werkzeuge)
+
+- `data/formats.csv` ist das Vokabular (Label, Regex, IRI, Notiz); `py/suggest_formats.py` liest daraus und übersetzt zusätzlich die alten Registry-Codes (`rset:inputFormat` / `outputFormat`, Vertrauen `legacy`) in Vorschläge: 91 Vorschläge für 36 Tools. Das Skript bestätigt nie selbst; nur `status=yes` zählt.
+- `py/annotate_pipes.py` liest die Formate aus den Speicher-Beschriftungen (zum Beispiel „Allen relations (TTL, Cypher, CSV)“) und schreibt `docs/pipes_txt/<id>.formats.csv`; neu: AAA, alligator_legacy, ogham_recogito_qgis, oghamciic, oghamcisp, samianresearch. Nur im Fluss genannte Knoten ohne eigene Beschriftung werden übersprungen.
+- Es fehlen IRIs für GeoJSON, PDF, PNG, SQL und Klartext. Nächster Schritt von Hand: `python py/lookup_format_iris.py`, IRIs in `data/formats.csv` eintragen, `annotate_pipes.py` und `suggest_formats.py` neu laufen lassen, Vorschläge in `data/format_suggestions.csv` bestätigen.
+
+## S14 — Top-Anker: DCAT / DCAT-AP, PROV-O, CIDOC CRM / CRMdig
+
+**Ziel:** Die Ontologie hängt an drei bekannten Modellen, damit Pipes in Datenportalen (DCAT-AP), in Provenienzwerkzeugen (PROV-O) und im CIDOC-CRM-Umfeld (NFDI4Objects) gefunden werden.
+
+Festlegung: keine Imports (zu groß), sondern Unterklassen-Axiome und `skos:relatedMatch`; Tabelle im Kopf von `ontology/dfd_lp_ext.ttl`. Pipe = `prov:Plan`, `dcat:Resource`, `crm:E29`; Schritt = `prov:Agent`, `crm:E29` (Lauf: `crmdig:D10`, nur `relatedMatch`); Speicher = `prov:Entity`, `dcat:Dataset`, `crmdig:D1`; Dateiformat = `dct:MediaTypeOrExtent`, `crm:E55`; Tool (`rset:Tool`) = `prov:SoftwareAgent`, `crmdig:D14`; `lp:PipeCatalogue` = `dcat:Catalog`, `prov:Collection`. Die Instanzdaten tragen die Typen ausdrücklich (kein Reasoner nötig), dazu `dct:title`, `dct:description`, `dct:identifier`; `docs/rdf/all.ttl` enthält den Katalog (`dcat:resource` auf alle Pipes). Neue SHACL-Shapes in `ontology/shapes.ttl`. Ontologie-Version 0.6.0.
+
+**Abnahme:** `python py/lp_validate.py` meldet „conforms“, zwei Läufe von `build_pipes.py` ändern nichts, `python -m unittest discover -s tests` besteht (17 Tests).
+
 ---
 
 ## Teil D — Offene Punkte
@@ -294,7 +309,9 @@ Vorgehen: `python py/suggest_formats.py`, die Datei `data/format_suggestions.csv
 - Die übrigen Pipes (AAA, Ogham, Samian Research …) haben keine Formate; S1 (Inventar) würde zeigen, welche Tools und Speicher dafür fehlen.
 - Wikidata-Items für weitere Formate (GeoPackage, GeoJSON, Shapefile …): mit `py/lookup_format_iris.py` suchen und von Hand auswählen; bisher gibt es CSV, Turtle, HTML, JSON-LD, TEI/XML.
 - Vorschläge aus `py/suggest_formats.py` sind schwach (53 für 24 von 417 Tools, vor allem QGIS-Hinweise). Reicht das als Anschub, oder braucht es eine bessere Quelle (README der Repositories, GitHub-Themen)?
-- Neue Pipes aus dem Playground brauchen einen Eintrag in `PIPES` (`py/lp_pipes.py`), sonst baut `build_pipes.py` sie nicht. Soll das automatisch gehen (Titel aus der ersten Zeile der Pipe-Datei)?
+- (erledigt 2026-12-06) Neue Pipes aus dem Playground: jede Datei in `docs/pipes_txt/` wird gebaut; Titel und Beschreibung stehen in den Kommentarzeilen `# title:` und `# description:` (sonst gilt der Dateiname).
+- DCAT-AP: Die Pipes sind `dcat:Resource`, nicht `dcat:Dataset`, damit sie nicht als Daten missverstanden werden; ein Harvester, der nur `dcat:Dataset` liest, sieht heute nur die Speicher. Falls ein Portal die Pipes selbst braucht, können sie zusätzlich als `dcat:Dataset` getypt werden.
+- CRMdig: Für die Läufe (`crmdig:D10`) gibt es noch keine Instanzdaten; das wäre der Schritt „PROV-O-Läufe aufzeichnen“ (S8, optional).
 - PNG-Download und Playground sind nur im Browser getestet (jsdom, nicht echter Chrome); die Schrift Fira Sans fehlt im PNG, weil ein SVG als Bild keine Webschriften lädt.
 - Tools ohne chublet (CRAN-Pakete, Web-Dienste): Reicht ein Registry-Eintrag mit Formaten ohne chublet, oder muss zuerst ein chublet angelegt werden?
 - Versionen: Formate können sich je Version eines Tools ändern. Wie bilden wir das ab, ohne das Modell zu überladen?

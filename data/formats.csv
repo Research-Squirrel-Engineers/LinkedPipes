@@ -1,0 +1,31 @@
+label,pattern,iri,note
+comma-separated values,(?i:\bCSVs?\b|comma[- ]separated),http://www.wikidata.org/entity/Q935809,looked up 2026-12-06
+Turtle,(?i:\bTTL\b|\bturtle\b),http://www.wikidata.org/entity/Q114409,looked up 2026-12-06
+HTML,\bHTML\b,http://www.wikidata.org/entity/Q8811,looked up 2026-12-06
+JSON-LD,JSON-LD,http://www.wikidata.org/entity/Q6108942,looked up 2026-12-06
+TEI/XML,\bTEI\b,http://www.wikidata.org/entity/Q124622467,P1072 of Recogito (Wikidata)
+Cypher Query Language,(?i:cypher),http://www.wikidata.org/entity/Q16834355,"twin is the query language, not a file format"
+Alligator file,\.agt\b|(?i:alligator file),https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940,no Wikidata item
+RDF/XML,RDF[/-]XML,,
+JSON,\bJSON\b(?!-),,
+XML,(?<!TEI/)(?<!RDF/)(?<!RDF-)\bXML\b,,
+GeoJSON,(?i:geojson),,
+Shapefile,(?i:shapefile)|\bSHP\b,,
+GeoPackage,(?i:geopackage)|\bGPKG\b,,
+KML,\bKML\b,,
+GPX,\bGPX\b,,
+GML,\bGML\b,,
+PDF,\bPDF\b,,
+SVG,\bSVG\b,,
+PNG,\bPNG\b,,
+JPEG,\bJPE?G\b,,
+TIFF,\bTIFF?\b,,
+GeoTIFF,(?i:geotiff),,
+plain text,(?i:plain[- ]text)|\.txt\b,,
+SQL,(?i:\bSQL file\b|\.sql\b),,
+DOT (Graphviz),(?i:graphviz)|\.dot\b,,
+Excel workbook,(?i:\bexcel\b)|\.xlsx?\b,,
+LAS point cloud,\bLAZ?\b|(?i:point cloud),,
+OBJ,\bOBJ\b,,
+glTF,\bglTF\b|\bGLB\b,,
+QR code image,(?i:qr[- ]code),,

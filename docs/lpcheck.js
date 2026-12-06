@@ -70,6 +70,7 @@
   /* flowchart.js text of docs/pipes_txt/<id>.txt; a tool is named by its registry id, which py/lp_pipes.py matches */
   function toText(model, tools) {
     var out = [];
+    if (model.label) out.push('# title: ' + clean(model.label));
     model.stores.forEach(function (s) { out.push(s.id + '=>subroutine: ' + clean(s.label || s.id) + '|data'); });
     model.steps.forEach(function (st) {
       var names = st.tools.map(function (t) { return tools[t] ? tools[t].name : t; }).join(', ');

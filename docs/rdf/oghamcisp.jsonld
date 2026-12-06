@@ -1,8 +1,25 @@
 [
   {
+    "@id": "http://www.wikidata.org/entity/Q114409",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
+    "@id": "http://www.wikidata.org/entity/Q935809",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/LinkedPipe",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/dcat#Resource",
+      "http://www.w3.org/ns/prov#Plan"
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [
       {
@@ -40,6 +57,23 @@
         "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin"
       }
     ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "From the CISP MS Access database through PostGIS to Turtle, an RDF4J endpoint and QGIS."
+      }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "oghamcisp"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Ogham CISP"
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
@@ -61,7 +95,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -95,7 +131,21 @@
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csv",
     "@type": [
       "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Ogham CSV"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -117,7 +167,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -150,7 +202,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/images",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Map Image (PNG)"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -172,7 +233,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "CISP MS Access Database"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -184,7 +254,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Ogham PostGIS Database"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -206,7 +285,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -239,7 +320,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -272,7 +355,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -305,7 +390,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "QGIS Vector Layer"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -327,7 +421,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "RDF4J SPARQL Repository"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -349,7 +452,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -382,7 +487,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -415,7 +522,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Ogham SPARQL Result"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -437,7 +553,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -475,7 +593,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "SQL File"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -497,7 +624,21 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/ttl",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q114409"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Ogham TTL"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {

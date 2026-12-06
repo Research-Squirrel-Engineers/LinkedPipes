@@ -52,7 +52,7 @@ def formats_data(reg: Graph, models: dict) -> dict:
         for s in m["stores"]:
             for f in s["formats"]:
                 out.setdefault(f, "")
-    for label, (_, iri) in S.FORMATS.items():
+    for label, (_, iri) in S.vocabulary().items():
         if iri and (not out.get(iri)):
             out[iri] = label
     return {f: (lab or f.rsplit("/", 1)[-1]) for f, lab in sorted(out.items())}

@@ -2,7 +2,10 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/LinkedPipe",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/dcat#Resource",
+      "http://www.w3.org/ns/prov#Plan"
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [
       {
@@ -34,6 +37,23 @@
         "@id": "https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool"
       }
     ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "Annotating a text in Recogito, exporting GeoJSON and enriching a QGIS layer through SPARQL."
+      }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "julesverne"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Jules Verne example"
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
@@ -55,7 +75,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Annotated Recogito Dataset"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -77,7 +106,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/csv",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Jules_Vernes_Five_Weeks_in_a_balloon.txt"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -94,7 +132,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/geojson",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "GeoJSON"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -116,7 +163,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayer",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "QGIS Vector Layer"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -138,7 +194,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Enriched QGIS Vector Layer"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -160,7 +225,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgismap",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Map PDF"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -182,7 +256,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -215,7 +291,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgistool",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -253,7 +331,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogito",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -296,7 +376,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -339,7 +421,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitods",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Recogito Dataset"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -361,7 +452,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -399,7 +492,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {

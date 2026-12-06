@@ -35,6 +35,9 @@ Everything runs in your browser; nothing is sent anywhere. The tools know their 
  <label>Tool: <input id="toolq" list="toollist" size="30" placeholder="type to search the tools"></label><datalist id="toollist"></datalist>
  <button class="light" id="addStep">Add step with this tool</button> <span class="small" id="toolinfo"></span></div>
 
+<div class="card fsbox" id="previewcard"><h2 style="margin-top:0">Your pipe</h2><div id="preview"></div>
+ <p><button class="png light" data-from="#preview" data-name="pipe.png">Download PNG</button><button class="light" id="dlsvgp">Download SVG</button><button class="fs" data-target="#previewcard">Fullscreen</button></p></div>
+
 <div class="card"><h2 style="margin-top:0">4. Do the file formats fit?</h2><div id="result"></div><div id="proposals"></div></div>
 
 <div class="card"><h2 style="margin-top:0">5. Take it with you</h2>
@@ -45,5 +48,5 @@ Everything runs in your browser; nothing is sent anywhere. The tools know their 
  <p class="small">A proposal on GitHub is checked by a maintainer; a new pipe is added to the list in <code>py/lp_pipes.py</code> and built into the site.</p></div>
 
 <footer>Linked Pipes &middot; <a href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">source and data on GitHub</a></footer>
-<script src="playground-data.js"></script><script src="lpcheck.js"></script><script src="playground.js"></script>
+<script src="playground-data.js"></script><script src="lpcheck.js"></script><script src="pipetordf.js"></script><script src="pipesvg.js"></script><script src="svgdownload.js"></script><script src="playground.js"></script>
 </body></html>

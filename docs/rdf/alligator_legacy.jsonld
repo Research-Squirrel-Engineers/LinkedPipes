@@ -1,8 +1,32 @@
 [
   {
+    "@id": "http://www.wikidata.org/entity/Q16834355",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
+    "@id": "http://www.wikidata.org/entity/Q935809",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
+    "@id": "https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/LinkedPipe",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/dcat#Resource",
+      "http://www.w3.org/ns/prov#Plan"
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [
       {
@@ -34,6 +58,23 @@
         "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter"
       }
     ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot."
+      }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "alligator_legacy"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Alligator pipe (legacy)"
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
@@ -55,7 +96,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -98,7 +141,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -141,7 +186,21 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Alligator File"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -168,7 +227,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Alligator RDF"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -195,7 +263,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatortoamt",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -223,7 +293,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/amt",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -266,7 +338,21 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q16834355"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Cypher Dataset"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -293,7 +379,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/images",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Screenshot of Graph (PNG)"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -315,7 +410,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Neo4J Database"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -337,7 +441,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -370,7 +476,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -404,7 +512,21 @@
     "@id": "https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata",
     "@type": [
       "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Statistical data (CSV)"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {

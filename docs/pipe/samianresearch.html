@@ -15,20 +15,74 @@
 <tr><th>Steps / data stores</th><td>7 / 7</td></tr>
 <tr><th>Download</th><td><a href="../rdf/samianresearch.ttl">Turtle</a> &middot; <a href="../rdf/samianresearch.jsonld">JSON-LD</a> &middot; <a href="../svg/samianresearch.svg">graphic (SVG)</a> &middot; <a href="../svg/samianresearch-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/samianresearch.txt">source text</a></td></tr></table></div>
 
-<h2>The pipe</h2><div class="card scroll"><img src="../svg/samianresearch.svg" alt="Graphic of the pipe Samian Research"></div>
-<p class="sub">Download: <a href="../svg/samianresearch.svg" download="samianresearch.svg">SVG</a> &middot; <button class="png" data-svg="../svg/samianresearch.svg" data-name="samianresearch.png" title="PNG of samianresearch">PNG</button></p>
+<h2>The pipe</h2><div class="card fsbox" id="box-samianresearch"><img src="../svg/samianresearch.svg" alt="Graphic of the pipe Samian Research"></div>
+<p class="sub">Download: <a href="../svg/samianresearch.svg" download="samianresearch.svg">SVG</a> &middot; <button class="png" data-svg="../svg/samianresearch.svg" data-name="samianresearch.png" title="PNG of samianresearch">PNG</button> <button class="fs" data-target="#box-samianresearch">Fullscreen</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>User Community Input<br><code>pipe:samianresearch/userinput</code></td><td>&ndash;</td><td>Samian Research Database</td><td>Samian Research PostGIS</td></tr><tr><td>1</td><td>ColdFusion Scripts<br><code>pipe:samianresearch/cfscripts</code></td><td>&ndash;</td><td>Samian Research PostGIS</td><td>Samian Research PostGIS Views</td></tr><tr><td>2</td><td>POSTGIS to CSV Export<br><code>pipe:samianresearch/postgistocsv</code></td><td>&ndash;</td><td>Samian Research PostGIS Views</td><td>Samian Research CSVs</td></tr><tr><td>3</td><td>Python Script<br><code>pipe:samianresearch/python</code></td><td>&ndash;</td><td>Samian Research CSVs</td><td>Linked Open Samian Ware</td></tr><tr><td>4</td><td>RDF4J Import JAVA Maven Tool<br><code>pipe:samianresearch/ttltordf4j</code></td><td>&ndash;</td><td>Linked Open Samian Ware</td><td>RDF4J LOSW Repository</td></tr><tr><td>5</td><td>Wikidata or own triplestore<br><code>pipe:samianresearch/cond</code></td><td>&ndash;</td><td>Linked Open Samian Ware</td><td>&ndash;</td></tr><tr><td>6</td><td>QuickStatements 2 (Q29032512)<br><code>pipe:samianresearch/qs</code></td><td>Wikidata <a href="http://www.wikidata.org/entity/Q29032512">wd:Q29032512</a></td><td>&ndash;</td><td>WikiProject Linked Open Samian Ware</td></tr></table>
 <h2>Data stores</h2>
 <table><tr><th>Data store</th><th>Role in the pipe</th><th>File formats (dct:format)</th><th>Written by</th><th>Read by</th></tr>
-<tr class="input"><td>Samian Research Database<br><code>pipe:samianresearch/samianresearch</code> <a href="https://www.rgzm.de/samian">https://www.rgzm.de/samian</a></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>User Community Input</td></tr><tr class="intermediate"><td>Samian Research PostGIS<br><code>pipe:samianresearch/postgisdb</code></td><td>intermediate</td><td>&ndash;</td><td>User Community Input</td><td>ColdFusion Scripts</td></tr><tr class="intermediate"><td>Samian Research PostGIS Views<br><code>pipe:samianresearch/views</code></td><td>intermediate</td><td>&ndash;</td><td>ColdFusion Scripts</td><td>POSTGIS to CSV Export</td></tr><tr class="intermediate"><td>Samian Research CSVs<br><code>pipe:samianresearch/csvs</code> <a href="https://www1.rgzm.de/ips/lod/">https://www1.rgzm.de/ips/lod/</a></td><td>intermediate</td><td>&ndash;</td><td>POSTGIS to CSV Export</td><td>Python Script</td></tr><tr class="intermediate"><td>Linked Open Samian Ware<br><code>pipe:samianresearch/lod</code> <a href="https://github.com/RGZM/samian-lod/tree/main/data">https://github.com/RGZM/samian-lod/tree/main/data</a></td><td>intermediate</td><td>&ndash;</td><td>Python Script</td><td>RDF4J Import JAVA Maven Tool, Wikidata or own triplestore</td></tr><tr class="output"><td>RDF4J LOSW Repository<br><code>pipe:samianresearch/rdf4jdb</code></td><td>output</td><td>&ndash;</td><td>RDF4J Import JAVA Maven Tool</td><td>&ndash;</td></tr><tr class="output"><td>WikiProject Linked Open Samian Ware<br><code>pipe:samianresearch/wikidata</code></td><td>output</td><td>&ndash;</td><td>QuickStatements 2 (Q29032512)</td><td>&ndash;</td></tr></table>
+<tr class="input"><td>Samian Research Database<br><code>pipe:samianresearch/samianresearch</code> <a href="https://www.rgzm.de/samian">https://www.rgzm.de/samian</a></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>User Community Input</td></tr><tr class="intermediate"><td>Samian Research PostGIS<br><code>pipe:samianresearch/postgisdb</code></td><td>intermediate</td><td>&ndash;</td><td>User Community Input</td><td>ColdFusion Scripts</td></tr><tr class="intermediate"><td>Samian Research PostGIS Views<br><code>pipe:samianresearch/views</code></td><td>intermediate</td><td>&ndash;</td><td>ColdFusion Scripts</td><td>POSTGIS to CSV Export</td></tr><tr class="intermediate"><td>Samian Research CSVs<br><code>pipe:samianresearch/csvs</code> <a href="https://www1.rgzm.de/ips/lod/">https://www1.rgzm.de/ips/lod/</a></td><td>intermediate</td><td>comma-separated values</td><td>POSTGIS to CSV Export</td><td>Python Script</td></tr><tr class="intermediate"><td>Linked Open Samian Ware<br><code>pipe:samianresearch/lod</code> <a href="https://github.com/RGZM/samian-lod/tree/main/data">https://github.com/RGZM/samian-lod/tree/main/data</a></td><td>intermediate</td><td>&ndash;</td><td>Python Script</td><td>RDF4J Import JAVA Maven Tool, Wikidata or own triplestore</td></tr><tr class="output"><td>RDF4J LOSW Repository<br><code>pipe:samianresearch/rdf4jdb</code></td><td>output</td><td>&ndash;</td><td>RDF4J Import JAVA Maven Tool</td><td>&ndash;</td></tr><tr class="output"><td>WikiProject Linked Open Samian Ware<br><code>pipe:samianresearch/wikidata</code></td><td>output</td><td>&ndash;</td><td>QuickStatements 2 (Q29032512)</td><td>&ndash;</td></tr></table>
+<h2>Do the file formats fit?</h2>
+<p>A step fits a data store when its tools can read (<code>lp:canRead</code>) respectively write (<code>lp:canWrite</code>) at least one of the formats of the store (<code>dct:format</code>). &ldquo;unknown&rdquo; means that the store or the tools have no file format yet; steps without a registry tool are not checked. The formats of the tools come from the chublets (<code>py/import_chublets.py</code>). The result below was computed when the page was built with the query underneath; it can be run on <a href="../rdf/all.ttl">all.ttl</a>, <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and <a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a> in any SPARQL engine.</p>
+<table><tr><th>Step</th><th>Direction</th><th>Data store</th><th>Tools</th><th>Verdict</th><th>Shared formats</th></tr></table>
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT ?step ?direction ?store ?tools ?verdict ?shared
+WHERE {
+  {
+    SELECT ?step ?direction ?store
+           (GROUP_CONCAT(DISTINCT ?toolName; separator=&quot;, &quot;) AS ?tools)
+           (COUNT(DISTINCT ?storeFormat) AS ?nStore) (COUNT(DISTINCT ?toolFormat) AS ?nTool) (COUNT(DISTINCT ?both) AS ?nBoth)
+           (GROUP_CONCAT(DISTINCT ?bothLabel; separator=&quot;, &quot;) AS ?shared)
+    WHERE {
+      { ?step dfd:fromEntity ?store . BIND(lp:canRead AS ?cap) BIND(&quot;reads&quot; AS ?direction) }
+      UNION
+      { ?step dfd:toEntity ?store . BIND(lp:canWrite AS ?cap) BIND(&quot;writes&quot; AS ?direction) }
+      ?step lp:usesTool ?tool .
+      OPTIONAL { ?store dct:format ?storeFormat }
+      OPTIONAL { ?tool rdfs:label ?tl }
+      BIND(COALESCE(STR(?tl), STR(?tool)) AS ?toolName)
+      OPTIONAL { ?tool ?cap ?toolFormat }
+      OPTIONAL { ?store dct:format ?both . ?tool ?cap ?both . OPTIONAL { ?both rdfs:label ?label } }
+      BIND(COALESCE(STR(?label), STR(?both), &quot;&quot;) AS ?bothLabel)
+    }
+    GROUP BY ?step ?direction ?store
+  }
+  BIND(IF(?nStore = 0 || ?nTool = 0, &quot;unknown&quot;, IF(?nBoth &gt; 0, &quot;fits&quot;, &quot;does not fit&quot;)) AS ?verdict)
+}
+ORDER BY ?step ?direction ?store</pre></details>
+
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT DISTINCT ?format ?reader ?name
+WHERE {
+  ?writer lp:canWrite ?fmt .
+  ?reader lp:canRead ?fmt ; rset:name ?name .
+  OPTIONAL { ?fmt rdfs:label ?format }
+  FILTER (?reader != ?writer)
+}
+ORDER BY ?format ?name</pre></details>
 
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
-<div class="card scroll"><img src="../svg/samianresearch-rdf.svg" alt="RDF model of the pipe Samian Research"></div>
-<p class="sub">Download: <a href="../svg/samianresearch-rdf.svg" download="samianresearch-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/samianresearch-rdf.svg" data-name="samianresearch-rdf.png" title="PNG of samianresearch (RDF model)">PNG</button></p>
-<pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
+<div class="card fsbox" id="box-samianresearch-rdf"><img src="../svg/samianresearch-rdf.svg" alt="RDF model of the pipe Samian Research"></div>
+<p class="sub">Download: <a href="../svg/samianresearch-rdf.svg" download="samianresearch-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/samianresearch-rdf.svg" data-name="samianresearch-rdf.png" title="PNG of samianresearch (RDF model)">PNG</button> <button class="fs" data-target="#box-samianresearch-rdf">Fullscreen</button></p>
+<pre class="card scroll">@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/&gt; .
+@prefix crmdig: &lt;http://www.ics.forth.gr/isl/CRMdig/&gt; .
+@prefix dcat: &lt;http://www.w3.org/ns/dcat#&gt; .
+@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
@@ -38,7 +92,12 @@
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/cond&gt; a lp:Script ;
+wd:Q935809 a lp:FileFormat,
+        crm:E55_Type .
+
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/cond&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Wikidata or own triplestore&quot;@en ;
     lp:next &lt;https://w3id.org/linkedpipes/pipe/samianresearch/qs&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j&gt; ;
@@ -47,21 +106,27 @@
     rdfs:comment &quot;Decision point of the pipe.&quot;@en ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;ColdFusion Scripts&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/views&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;POSTGIS to CSV Export&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;2&quot;^^xsd:int ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/views&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/csvs&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/python&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/python&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Python Script&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;3&quot;^^xsd:int ;
@@ -69,64 +134,102 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/csvs&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;RDF4J LOSW Repository&quot;@en ;
+    dct:title &quot;RDF4J LOSW Repository&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/userinput&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/userinput&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;User Community Input&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/wikidata&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/wikidata&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;WikiProject Linked Open Samian Ware&quot;@en ;
+    dct:title &quot;WikiProject Linked Open Samian Ware&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/qs&gt; .
 
 &lt;https://w3id.org/linkedpipes/pipe/samianresearch/csvs&gt; a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label &quot;Samian Research CSVs&quot;@en ;
+    dct:format wd:Q935809 ;
+    dct:title &quot;Samian Research CSVs&quot;@en ;
     rdfs:seeAlso &lt;https://www1.rgzm.de/ips/lod/&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/views&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Samian Research PostGIS&quot;@en ;
+    dct:title &quot;Samian Research PostGIS&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/userinput&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/qs&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/qs&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;QuickStatements 2 (Q29032512)&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;6&quot;^^xsd:int ;
     owl:sameAs wd:Q29032512 ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/wikidata&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Samian Research Database&quot;@en ;
+    dct:title &quot;Samian Research Database&quot;@en ;
     rdfs:seeAlso &lt;https://www.rgzm.de/samian&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;RDF4J Import JAVA Maven Tool&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;4&quot;^^xsd:int ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/views&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/views&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Samian Research PostGIS Views&quot;@en ;
+    dct:title &quot;Samian Research PostGIS Views&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Linked Open Samian Ware&quot;@en ;
+    dct:title &quot;Linked Open Samian Ware&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/samian-lod/tree/main/data&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/python&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/csvs&gt; .
 
-pipe:samianresearch a lp:LinkedPipe ;
+pipe:samianresearch a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label &quot;Samian Research&quot;@en ;
     lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch&gt; ;
     lp:hasOutput &lt;https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb&gt;,
@@ -138,6 +241,9 @@ pipe:samianresearch a lp:LinkedPipe ;
         &lt;https://w3id.org/linkedpipes/pipe/samianresearch/qs&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/samianresearch/userinput&gt; ;
+    dct:description &quot;From the Samian Research database through views and Python to Linked Open Data.&quot;@en ;
+    dct:identifier &quot;samianresearch&quot; ;
+    dct:title &quot;Samian Research&quot;@en ;
     rdfs:comment &quot;From the Samian Research database through views and Python to Linked Open Data.&quot;@en ;
     foaf:page &lt;https://linkedpipes.xyz/pipe/samianresearch.html&gt; .
 

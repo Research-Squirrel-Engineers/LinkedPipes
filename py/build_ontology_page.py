@@ -65,6 +65,11 @@ def main():
 {M.menu('', 'ontology')}
 <header><h1>{html.escape(str(label))}</h1>
 <p class="sub">namespace <code>{LP}</code></p></header>
+<div class="card"><h3 style="margin-top:0">Top anchors</h3><p>The ontology is anchored in three models, by subclass axioms and without importing them:
+<b>DCAT / DCAT-AP</b> (the catalogue of pipes, the pipes as <code>dcat:Resource</code>, the stores as <code>dcat:Dataset</code>, formats as <code>dct:MediaTypeOrExtent</code>),
+<b>PROV-O</b> (a pipe is a <code>prov:Plan</code>, a step a <code>prov:Agent</code>, a store a <code>prov:Entity</code>, a tool a <code>prov:SoftwareAgent</code>) and
+<b>CIDOC CRM / CRMdig</b> (a pipe and its steps are <code>crm:E29 Design or Procedure</code>, a store a <code>crmdig:D1 Digital Object</code>, a tool <code>crmdig:D14 Software</code>, a file format <code>crm:E55 Type</code>; a run of a step corresponds to <code>crmdig:D10 Software Execution</code>).
+The table is in the header of the ontology file.</p></div>
 <div class="card"><p>The Linked Pipes Ontology extends the Data Flow Diagram ontology (<a href="https://w3id.org/dfd/1.0.0">DFD</a>) and builds on PROV-O.
 A <span class="cls">lp:LinkedPipe</span> is a workflow whose steps (<span class="cls">lp:Script</span>, a <span class="prov">prov:Agent</span>) read from and write to data stores
 (<span class="cls">dfd:DataStore</span>, a <span class="prov">prov:Entity</span>). Tools are linked to the registry and, where possible, to Wikidata.

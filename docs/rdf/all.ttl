@@ -1,4 +1,7 @@
-@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.ics.forth.gr/isl/CRMdig/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix dfd: <https://w3id.org/dfd/1.0.0/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix lp: <http://linkedpipes.xyz/ontology/> .
@@ -10,23 +13,52 @@
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-wd:Q8811 a lp:FileFormat .
+<https://w3id.org/linkedpipes/> a lp:PipeCatalogue,
+        dcat:Catalog,
+        prov:Collection ;
+    dct:description "Research workflows as Linked Data: pipes of tools and data stores, with the file formats that connect them."@en ;
+    dct:license <https://creativecommons.org/publicdomain/zero/1.0/> ;
+    dct:title "Linked Pipes"@en ;
+    dcat:resource pipe:AAA,
+        pipe:alligator,
+        pipe:alligator_legacy,
+        pipe:julesverne,
+        pipe:ogham_recogito_qgis,
+        pipe:oghamciic,
+        pipe:oghamcisp,
+        pipe:samianresearch ;
+    prov:hadMember pipe:AAA,
+        pipe:alligator,
+        pipe:alligator_legacy,
+        pipe:julesverne,
+        pipe:ogham_recogito_qgis,
+        pipe:oghamciic,
+        pipe:oghamcisp,
+        pipe:samianresearch ;
+    foaf:homepage <https://linkedpipes.xyz/> .
 
-<https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat .
+wd:Q8811 a lp:FileFormat,
+        crm:E55_Type .
 
-<https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator to Amt transformer"@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex "3"^^xsd:int ;
     lp:usesTool tool:JDAH36PP .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatortoamt> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatortoamt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator To Amt"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "5"^^xsd:int ;
     lp:usesTool tool:JDAH36PP .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/cond> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/cond> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Wikidata or own triplestore"@en ;
     lp:next <https://w3id.org/linkedpipes/pipe/samianresearch/qs>,
         <https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j> ;
@@ -35,13 +67,9 @@ wd:Q8811 a lp:FileFormat .
     rdfs:comment "Decision point of the pipe."@en ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/samianresearch/lod> .
 
-wd:Q114409 a lp:FileFormat .
-
-wd:Q16834355 a lp:FileFormat .
-
-wd:Q935809 a lp:FileFormat .
-
-<https://w3id.org/linkedpipes/pipe/AAA/alligator> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/AAA/alligator> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator (Q74004218)"@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex "1"^^xsd:int ;
@@ -50,7 +78,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/alligatorca> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/AAA/alligatorca> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator-CA Tool"@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex "0"^^xsd:int ;
@@ -59,7 +89,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/AAA/statisticaldata> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/amt> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/AAA/amt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Academic Meta Tool (Q74003194)"@en ;
     lp:partOf pipe:AAA ;
     lp:pipeindex "2"^^xsd:int ;
@@ -68,13 +100,19 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/AAA/amtrdf> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/amtrdf> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/AAA/amtrdf> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "AMT RDF"@en ;
+    dct:title "AMT RDF"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/AAA/amt> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> .
 
-<https://w3id.org/linkedpipes/pipe/alligator/alligator> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator/alligator> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator, alligator-py (Q74004218)"@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex "1"^^xsd:int ;
@@ -84,7 +122,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/relations> .
 
-<https://w3id.org/linkedpipes/pipe/alligator/alligatorca> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator/alligatorca> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "alligator-ca (R)"@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex "0"^^xsd:int ;
@@ -93,7 +133,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> .
 
-<https://w3id.org/linkedpipes/pipe/alligator/amt> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator/amt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Academic Meta Tool, amt-engine (Q74003194)"@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex "2"^^xsd:int ;
@@ -103,15 +145,21 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/relations> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/chronology> .
 
-<https://w3id.org/linkedpipes/pipe/alligator/chronology> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator/chronology> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Chronology (TTL, Cypher, HTML)"@en ;
-    dcterms:format wd:Q114409,
+    dct:format wd:Q114409,
         wd:Q16834355,
         wd:Q8811 ;
+    dct:title "Chronology (TTL, Cypher, HTML)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/amt> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/relations> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "1"^^xsd:int ;
@@ -120,7 +168,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Alligator-CA Coorespondance Analysis"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "0"^^xsd:int ;
@@ -129,7 +179,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/amt> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/amt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Academic Meta Tool"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "2"^^xsd:int ;
@@ -138,38 +190,54 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/images> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/images> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Screenshot of Graph (PNG)"@en ;
+    dct:title "Screenshot of Graph (PNG)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Neo4J GUI Frontend Screenshot Tool"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "4"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/images> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Neo4J Importer"@en ;
     lp:partOf pipe:alligator_legacy ;
     lp:pipeindex "3"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/qgismap> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/julesverne/qgismap> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Map PDF"@en ;
+    dct:title "Map PDF"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "QGIS 3.18 Print Composer"@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex "5"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/julesverne/qgismap> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/qgistool> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/julesverne/qgistool> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "QGIS 3.18 (Q1329181)"@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex "3"^^xsd:int ;
@@ -177,7 +245,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/julesverne/geojson> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/julesverne/qgislayer> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/recogito> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/julesverne/recogito> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Recogito (Q74692524)"@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex "0"^^xsd:int ;
@@ -186,7 +256,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/julesverne/csv> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/julesverne/recogitods> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Recogito Annotation tool"@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex "1"^^xsd:int ;
@@ -195,7 +267,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/julesverne/recogitods> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Recogito Exporter"@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex "2"^^xsd:int ;
@@ -203,7 +277,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/julesverne/geojson> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)"@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex "4"^^xsd:int ;
@@ -212,40 +288,74 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/julesverne/qgislayer> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "CIIC 1945 Vol.1"@en ;
+    dct:title "CIIC 1945 Vol.1"@en ;
     owl:sameAs wd:Q70256237 .
 
 <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
-    rdfs:label "fcefbnt6ajqg8t.csv"@en .
+    rdfs:label "fcefbnt6ajqg8t.csv"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "fcefbnt6ajqg8t.csv"@en .
 
 <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
-    rdfs:label "fcefbnt6ajqg8t_edit.csv"@en .
+    rdfs:label "fcefbnt6ajqg8t_edit.csv"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "fcefbnt6ajqg8t_edit.csv"@en .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images> a dfd:DataStore ;
-    rdfs:label "Map Image (PNG)"@en .
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "Map Image (PNG)"@en ;
+    dct:title "Map Image (PNG)"@en .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283> a dfd:DataStore ;
-    rdfs:label "ciic_82_83.PNG"@en .
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "ciic_82_83.PNG"@en ;
+    dct:title "ciic_82_83.PNG"@en .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf> a dfd:DataStore ;
-    rdfs:label "CIIC Scan"@en .
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "CIIC Scan"@en ;
+    dct:title "CIIC Scan"@en .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Map PDF"@en ;
+    dct:title "Map PDF"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "QGIS 3.18 Print Composer"@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex "5"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "QGIS 3.18 (Q1329181)"@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex "3"^^xsd:int ;
@@ -253,10 +363,16 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer> a dfd:DataStore ;
-    rdfs:label "QGIS Vector Layerv"@en .
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "QGIS Vector Layerv"@en ;
+    dct:title "QGIS Vector Layerv"@en .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Recogito (Q74692524)"@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex "0"^^xsd:int ;
@@ -265,11 +381,17 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Recogito fcefbnt6ajqg8t"@en ;
+    dct:title "Recogito fcefbnt6ajqg8t"@en ;
     rdfs:seeAlso <https://recogito.pelagios.org/document/fcefbnt6ajqg8t> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Recogito Annotation tool"@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex "1"^^xsd:int ;
@@ -278,7 +400,9 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Recogito Exporter"@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex "2"^^xsd:int ;
@@ -286,10 +410,16 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult> a dfd:DataStore ;
-    rdfs:label "Ogham SPARQL Resultv"@en .
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "Ogham SPARQL Resultv"@en ;
+    dct:title "Ogham SPARQL Resultv"@en .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)"@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex "4"^^xsd:int ;
@@ -298,101 +428,135 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Manual digitization process"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "0"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/book> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "CSV to POSTGIS Import (for Enrichment and Data Cleaning)"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "2"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/csv> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Google Spreadsheet to CSV Export"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "1"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/csv> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/images> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/images> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Density Map Images (PNG)"@en ;
+    dct:title "Density Map Images (PNG)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/rscript> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/csv2> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "POSTGIS to CSV Export"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "3"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/csv2> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/rscript> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/rscript> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "R Script"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "4"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/csv2> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/images> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Bullzip"@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex "0"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "SQL POSTGIS Import"@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex "1"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/images> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/images> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Map Image (PNG)"@en ;
+    dct:title "Map Image (PNG)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "POSTGIS to CSV Export"@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex "2"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/csv> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Python Script"@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex "3"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/csv> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/ttl> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "QGIS Print Composer"@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex "7"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/images> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "RDF4J Import"@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex "4"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/ttl> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "RDF4J SPARQL Endpoint"@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex "5"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "SPARQLing Unicorn QGIS Plugin"@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex "6"^^xsd:int ;
@@ -400,21 +564,27 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "ColdFusion Scripts"@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex "1"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/samianresearch/views> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "POSTGIS to CSV Export"@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex "2"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/samianresearch/views> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/samianresearch/csvs> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/python> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/python> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Python Script"@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex "3"^^xsd:int ;
@@ -422,258 +592,470 @@ wd:Q935809 a lp:FileFormat .
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/samianresearch/csvs> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/samianresearch/lod> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "RDF4J LOSW Repository"@en ;
+    dct:title "RDF4J LOSW Repository"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/samianresearch/lod> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/userinput> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/userinput> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "User Community Input"@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex "0"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/wikidata> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/wikidata> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "WikiProject Linked Open Samian Ware"@en ;
+    dct:title "WikiProject Linked Open Samian Ware"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/samianresearch/qs> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> a dfd:DataStore ;
+wd:Q114409 a lp:FileFormat,
+        crm:E55_Type .
+
+wd:Q16834355 a lp:FileFormat,
+        crm:E55_Type .
+
+<https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat,
+        crm:E55_Type .
+
+<https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Alligator File"@en ;
+    dct:format <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
+    dct:title "Alligator File"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/AAA/alligatorca> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/AAA/statisticaldata> .
 
-<https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Alligator RDF"@en ;
+    dct:title "Alligator RDF"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/AAA/alligator> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/AAA/alligatorfile> .
 
 <https://w3id.org/linkedpipes/pipe/AAA/statisticaldata> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "Statistical data (CSV)"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "Statistical data (CSV)"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv> .
 
-pipe:alligator a lp:LinkedPipe ;
-    rdfs:label "Alligator pipe"@en ;
-    lp:hasInput <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
-    lp:hasOutput <https://w3id.org/linkedpipes/pipe/alligator/chronology> ;
-    lp:members <https://w3id.org/linkedpipes/pipe/alligator/alligator>,
-        <https://w3id.org/linkedpipes/pipe/alligator/alligatorca>,
-        <https://w3id.org/linkedpipes/pipe/alligator/amt> ;
-    rdfs:comment "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."@en ;
-    foaf:page <https://linkedpipes.xyz/pipe/alligator.html> .
-
-<https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Alligator file (.agt)"@en ;
-    dcterms:format <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
+    dct:format <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
+    dct:title "Alligator file (.agt)"@en ;
     rdfs:seeAlso <https://github.com/leiza-rse/alligator> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/alligatorca> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/counts> .
 
 <https://w3id.org/linkedpipes/pipe/alligator/counts> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "Counts and dates (CSV)"@en ;
-    dcterms:format wd:Q935809 ;
+    dct:format wd:Q935809 ;
+    dct:title "Counts and dates (CSV)"@en ;
     rdfs:seeAlso <https://github.com/leiza-rse/alligator-ca> .
 
-<https://w3id.org/linkedpipes/pipe/alligator/relations> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator/relations> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Allen relations (TTL, Cypher, CSV)"@en ;
-    dcterms:format wd:Q114409,
+    dct:format wd:Q114409,
         wd:Q16834355,
         wd:Q935809 ;
+    dct:title "Allen relations (TTL, Cypher, CSV)"@en ;
     rdfs:seeAlso <https://github.com/n4o-rse/alligator-py> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/alligator> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Alligator File"@en ;
+    dct:format <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
+    dct:title "Alligator File"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorca> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Alligator RDF"@en ;
+    dct:title "Alligator RDF"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Cypher Dataset"@en ;
+    dct:format wd:Q16834355 ;
+    dct:title "Cypher Dataset"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/amt> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorrdf> .
 
-<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jdb> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Neo4J Database"@en ;
+    dct:title "Neo4J Database"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator_legacy/cypher> .
 
 <https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "Statistical data (CSV)"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "Statistical data (CSV)"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Annotated Recogito Dataset"@en ;
+    dct:title "Annotated Recogito Dataset"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/recogitods> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/csv> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/julesverne/csv> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Jules_Vernes_Five_Weeks_in_a_balloon.txt"@en ;
+    dct:title "Jules_Vernes_Five_Weeks_in_a_balloon.txt"@en ;
     rdfs:seeAlso <https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/geojson> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/julesverne/geojson> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "GeoJSON"@en ;
+    dct:title "GeoJSON"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/qgislayer> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/julesverne/qgislayer> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "QGIS Vector Layer"@en ;
+    dct:title "QGIS Vector Layer"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/qgistool> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/geojson> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Enriched QGIS Vector Layer"@en ;
+    dct:title "Enriched QGIS Vector Layer"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/qgislayer> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/recogitods> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/julesverne/recogitods> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Recogito Dataset"@en ;
+    dct:title "Recogito Dataset"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/recogito> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/csv> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Annotated Recogito Dataset"@en ;
+    dct:title "Annotated Recogito Dataset"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods> .
 
 <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
-    rdfs:label "csv"@en .
+    rdfs:label "csv"@en ;
+    dct:title "csv"@en .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "geojson"@en ;
+    dct:title "geojson"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "QGIS Vector Layerv"@en ;
+    dct:title "QGIS Vector Layerv"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Enriched QGIS Vector Layer"@en ;
+    dct:title "Enriched QGIS Vector Layer"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer> .
 
-<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "recogitods"@en ;
+    dct:title "recogitods"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/book> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/book> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "CIIC Book by Macalister"@en ;
+    dct:title "CIIC Book by Macalister"@en ;
     owl:sameAs wd:Q70256237 .
 
 <https://w3id.org/linkedpipes/pipe/oghamciic/csv> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "CIIC CSV"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "CIIC CSV"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> .
 
 <https://w3id.org/linkedpipes/pipe/oghamciic/csv2> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "PostGIS CSV"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "PostGIS CSV"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "CIIC Google Spreadsheet"@en ;
+    dct:title "CIIC Google Spreadsheet"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/book> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "PostGIS Ogham Database"@en ;
+    dct:title "PostGIS Ogham Database"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/csv> .
 
 <https://w3id.org/linkedpipes/pipe/oghamcisp/csv> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "Ogham CSV"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "Ogham CSV"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess> a dfd:DataStore ;
-    rdfs:label "CISP MS Access Database"@en .
+<https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "CISP MS Access Database"@en ;
+    dct:title "CISP MS Access Database"@en .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Ogham PostGIS Database"@en ;
+    dct:title "Ogham PostGIS Database"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "QGIS Vector Layer"@en ;
+    dct:title "QGIS Vector Layer"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "RDF4J SPARQL Repository"@en ;
+    dct:title "RDF4J SPARQL Repository"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/ttl> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Ogham SPARQL Result"@en ;
+    dct:title "Ogham SPARQL Result"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "SQL File"@en ;
+    dct:title "SQL File"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess> .
 
-<https://w3id.org/linkedpipes/pipe/oghamcisp/ttl> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamcisp/ttl> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Ogham TTL"@en ;
+    dct:format wd:Q114409 ;
+    dct:title "Ogham TTL"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamcisp/csv> .
 
 <https://w3id.org/linkedpipes/pipe/samianresearch/csvs> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "Samian Research CSVs"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "Samian Research CSVs"@en ;
     rdfs:seeAlso <https://www1.rgzm.de/ips/lod/> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/samianresearch/views> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Samian Research PostGIS"@en ;
+    dct:title "Samian Research PostGIS"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/samianresearch/userinput> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/qs> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/qs> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "QuickStatements 2 (Q29032512)"@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex "6"^^xsd:int ;
     owl:sameAs wd:Q29032512 ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/samianresearch/wikidata> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Samian Research Database"@en ;
+    dct:title "Samian Research Database"@en ;
     rdfs:seeAlso <https://www.rgzm.de/samian> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "RDF4J Import JAVA Maven Tool"@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex "4"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/samianresearch/lod> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/views> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/views> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Samian Research PostGIS Views"@en ;
+    dct:title "Samian Research PostGIS Views"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb> .
 
-pipe:AAA a lp:LinkedPipe ;
+<https://w3id.org/linkedpipes/pipe/samianresearch/lod> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "Linked Open Samian Ware"@en ;
+    dct:title "Linked Open Samian Ware"@en ;
+    rdfs:seeAlso <https://github.com/RGZM/samian-lod/tree/main/data> ;
+    prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/samianresearch/python> ;
+    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/samianresearch/csvs> .
+
+pipe:alligator a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
+    rdfs:label "Alligator pipe"@en ;
+    lp:hasInput <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
+    lp:hasOutput <https://w3id.org/linkedpipes/pipe/alligator/chronology> ;
+    lp:members <https://w3id.org/linkedpipes/pipe/alligator/alligator>,
+        <https://w3id.org/linkedpipes/pipe/alligator/alligatorca>,
+        <https://w3id.org/linkedpipes/pipe/alligator/amt> ;
+    dct:description "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."@en ;
+    dct:identifier "alligator" ;
+    dct:title "Alligator pipe"@en ;
+    rdfs:comment "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."@en ;
+    foaf:page <https://linkedpipes.xyz/pipe/alligator.html> .
+
+pipe:AAA a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "AAA pipe"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/AAA/statisticaldata> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/AAA/amtrdf> ;
@@ -681,16 +1063,16 @@ pipe:AAA a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/AAA/alligatorca>,
         <https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt>,
         <https://w3id.org/linkedpipes/pipe/AAA/amt> ;
+    dct:description "Alligator and the Academic Meta Tool: from statistical data to an RDF chronology."@en ;
+    dct:identifier "AAA" ;
+    dct:title "AAA pipe"@en ;
     rdfs:comment "Alligator and the Academic Meta Tool: from statistical data to an RDF chronology."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/AAA.html> .
 
-<https://w3id.org/linkedpipes/pipe/samianresearch/lod> a dfd:DataStore ;
-    rdfs:label "Linked Open Samian Ware"@en ;
-    rdfs:seeAlso <https://github.com/RGZM/samian-lod/tree/main/data> ;
-    prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/samianresearch/python> ;
-    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/samianresearch/csvs> .
-
-pipe:oghamciic a lp:LinkedPipe ;
+pipe:oghamciic a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "Ogham CIIC"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/oghamciic/book> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/oghamciic/images> ;
@@ -699,10 +1081,16 @@ pipe:oghamciic a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv>,
         <https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv>,
         <https://w3id.org/linkedpipes/pipe/oghamciic/rscript> ;
+    dct:description "From the printed CIIC book through CSV and PostGIS to analyses in R."@en ;
+    dct:identifier "oghamciic" ;
+    dct:title "Ogham CIIC"@en ;
     rdfs:comment "From the printed CIIC book through CSV and PostGIS to analyses in R."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/oghamciic.html> .
 
-pipe:alligator_legacy a lp:LinkedPipe ;
+pipe:alligator_legacy a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "Alligator pipe (legacy)"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/alligator_legacy/statisticaldata> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/alligator_legacy/images> ;
@@ -712,10 +1100,16 @@ pipe:alligator_legacy a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/alligator_legacy/amt>,
         <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jguifrontend>,
         <https://w3id.org/linkedpipes/pipe/alligator_legacy/neo4jimporter> ;
+    dct:description "The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot."@en ;
+    dct:identifier "alligator_legacy" ;
+    dct:title "Alligator pipe (legacy)"@en ;
     rdfs:comment "The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/alligator_legacy.html> .
 
-pipe:julesverne a lp:LinkedPipe ;
+pipe:julesverne a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "Jules Verne example"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/julesverne/csv> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/julesverne/qgismap> ;
@@ -725,10 +1119,16 @@ pipe:julesverne a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator>,
         <https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter>,
         <https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool> ;
+    dct:description "Annotating a text in Recogito, exporting GeoJSON and enriching a QGIS layer through SPARQL."@en ;
+    dct:identifier "julesverne" ;
+    dct:title "Jules Verne example"@en ;
     rdfs:comment "Annotating a text in Recogito, exporting GeoJSON and enriching a QGIS layer through SPARQL."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/julesverne.html> .
 
-pipe:ogham_recogito_qgis a lp:LinkedPipe ;
+pipe:ogham_recogito_qgis a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "Ogham Recogito to QGIS"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book>,
         <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv>,
@@ -756,10 +1156,16 @@ pipe:ogham_recogito_qgis a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator>,
         <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter>,
         <https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool> ;
+    dct:description "The Jules Verne workflow applied to the Ogham inscriptions of the CIIC."@en ;
+    dct:identifier "ogham_recogito_qgis" ;
+    dct:title "Ogham Recogito to QGIS"@en ;
     rdfs:comment "The Jules Verne workflow applied to the Ogham inscriptions of the CIIC."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/ogham_recogito_qgis.html> .
 
-pipe:samianresearch a lp:LinkedPipe ;
+pipe:samianresearch a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "Samian Research"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb>,
@@ -771,10 +1177,19 @@ pipe:samianresearch a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/samianresearch/qs>,
         <https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j>,
         <https://w3id.org/linkedpipes/pipe/samianresearch/userinput> ;
+    dct:description "From the Samian Research database through views and Python to Linked Open Data."@en ;
+    dct:identifier "samianresearch" ;
+    dct:title "Samian Research"@en ;
     rdfs:comment "From the Samian Research database through views and Python to Linked Open Data."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/samianresearch.html> .
 
-pipe:oghamcisp a lp:LinkedPipe ;
+wd:Q935809 a lp:FileFormat,
+        crm:E55_Type .
+
+pipe:oghamcisp a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "Ogham CISP"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/oghamcisp/images> ;
@@ -786,6 +1201,9 @@ pipe:oghamcisp a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport>,
         <https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint>,
         <https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin> ;
+    dct:description "From the CISP MS Access database through PostGIS to Turtle, an RDF4J endpoint and QGIS."@en ;
+    dct:identifier "oghamcisp" ;
+    dct:title "Ogham CISP"@en ;
     rdfs:comment "From the CISP MS Access database through PostGIS to Turtle, an RDF4J endpoint and QGIS."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/oghamcisp.html> .
 

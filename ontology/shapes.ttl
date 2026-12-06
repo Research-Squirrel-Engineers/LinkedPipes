@@ -6,6 +6,10 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rset: <http://rsetools.squirrel.link#> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.ics.forth.gr/isl/CRMdig/> .
 @prefix lps: <http://linkedpipes.xyz/shapes/> .
 
 # SHACL shapes of the Linked Pipes data: the pipes (docs/rdf/all.ttl) together with the tool registry. Checked by py/lp_validate.py.
@@ -34,3 +38,21 @@ lps:FormatOwnerShape a sh:NodeShape ; sh:targetSubjectsOf lp:canRead, lp:canWrit
 
 lps:FormatShape a sh:NodeShape ; sh:targetClass lp:FileFormat ; sh:nodeKind sh:IRI ;
     sh:property [ sh:path rdfs:label ; sh:minCount 1 ; sh:severity sh:Warning ; sh:message "A file format should have a label." ] .
+
+# Top anchors (DCAT / DCAT-AP, PROV-O, CIDOC CRM / CRMdig): what the application profile and the three models ask for, stated on the data itself.
+lps:PipeAnchorShape a sh:NodeShape ; sh:targetClass lp:LinkedPipe ;
+    sh:class prov:Plan , dcat:Resource , crm:E29_Design_or_Procedure ;
+    sh:property [ sh:path dct:title ; sh:minCount 1 ; sh:message "A pipe needs a title (dct:title, DCAT-AP)." ] ;
+    sh:property [ sh:path dct:description ; sh:minCount 1 ; sh:message "A pipe needs a description (dct:description, DCAT-AP)." ] .
+
+lps:StoreAnchorShape a sh:NodeShape ; sh:targetClass dfd:DataStore ;
+    sh:class dcat:Dataset , crmdig:D1_Digital_Object , prov:Entity ;
+    sh:property [ sh:path dct:title ; sh:minCount 1 ; sh:message "A data store needs a title (dct:title, DCAT-AP)." ] .
+
+lps:CatalogueShape a sh:NodeShape ; sh:targetClass lp:PipeCatalogue ;
+    sh:class dcat:Catalog ;
+    sh:property [ sh:path dct:title ; sh:minCount 1 ; sh:message "A catalogue needs a title (dct:title, DCAT-AP)." ] ;
+    sh:property [ sh:path dct:description ; sh:minCount 1 ; sh:message "A catalogue needs a description (dct:description, DCAT-AP)." ] ;
+    sh:property [ sh:path dcat:resource ; sh:minCount 1 ; sh:message "A catalogue lists its pipes (dcat:resource)." ] .
+
+lps:FormatAnchorShape a sh:NodeShape ; sh:targetClass lp:FileFormat ; sh:class crm:E55_Type .

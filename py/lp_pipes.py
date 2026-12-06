@@ -25,6 +25,9 @@ TOOL = Namespace("https://w3id.org/linkedpipes/tool/")
 RSET = Namespace("http://rsetools.squirrel.link#")
 WD = Namespace("http://www.wikidata.org/entity/")
 FOAF = Namespace("http://xmlns.com/foaf/0.1/")
+DCAT = Namespace("http://www.w3.org/ns/dcat#")
+CRM = Namespace("http://www.cidoc-crm.org/cidoc-crm/")
+CRMDIG = Namespace("http://www.ics.forth.gr/isl/CRMdig/")
 SITE = "https://linkedpipes.xyz/"
 FORMATS_SUFFIX = ".formats.csv"
 
@@ -39,6 +42,27 @@ PIPES = {
     "oghamcisp": ("Ogham CISP", "From the CISP MS Access database through PostGIS to Turtle, an RDF4J endpoint and QGIS."),
     "samianresearch": ("Samian Research", "From the Samian Research database through views and Python to Linked Open Data."),
 }
+
+
+def read_meta(text: str) -> tuple[str, str]:
+    """Title and description from comment lines at the top of a pipe text:  # title: ...   # description: ..."""
+    title = desc = ""
+    for raw in text.splitlines():
+        m = re.match(r"^#\s*(title|description)\s*:\s*(.*)$", raw.strip(), re.I)
+        if m:
+            if m.group(1).lower() == "title":
+                title = m.group(2).strip()
+            else:
+                desc = m.group(2).strip()
+    return title, desc
+
+
+def discover() -> None:
+    """Pipes that are in docs/pipes_txt but not in PIPES (for example from the playground) join with their title comment, else their file name."""
+    for f in sorted((ROOT / "docs" / "pipes_txt").glob("*.txt")):
+        if f.stem not in PIPES:
+            title, desc = read_meta(f.read_text(encoding="utf8"))
+            PIPES[f.stem] = (title or f.stem, desc)
 
 
 @dataclass
@@ -64,7 +88,7 @@ def parse(pipe_id: str, text: str) -> Pipe:
     flows = []
     for raw in text.splitlines():
         line = raw.strip()
-        if not line:
+        if not line or line.startswith("#"):
             continue
         m = re.match(r"^(\w+)=>(\w+):?\s*(.*)$", line)
         if m:
@@ -96,6 +120,9 @@ def parse(pipe_id: str, text: str) -> Pipe:
         if nid not in p.order:
             p.order.append(nid)
     return p
+
+
+discover()
 
 
 def load_formats(pipe_id: str) -> list[tuple[str, str]]:
@@ -138,11 +165,15 @@ def match_tools(node: Node, reg: Graph) -> list[URIRef]:
 def to_graph(p: Pipe, reg: Graph | None = None) -> Graph:
     reg = reg if reg is not None else load_registry()
     g = Graph()
-    for pre, ns in (("lp", LP), ("dfd", DFD), ("prov", PROV), ("pipe", PIPE), ("tool", TOOL), ("wd", WD), ("owl", OWL), ("rdfs", RDFS), ("foaf", FOAF), ("dct", DCTERMS)):
+    for pre, ns in (("lp", LP), ("dfd", DFD), ("prov", PROV), ("pipe", PIPE), ("tool", TOOL), ("wd", WD), ("owl", OWL), ("rdfs", RDFS), ("foaf", FOAF), ("dct", DCTERMS), ("dcat", DCAT), ("crm", CRM), ("crmdig", CRMDIG)):
         g.bind(pre, ns)
     uri = PIPE[p.id]
     label, desc = PIPES.get(p.id, (p.id, ""))
     g.add((uri, RDF.type, LP.LinkedPipe)); g.add((uri, RDFS.label, Literal(label, lang="en")))
+    for top in (PROV.Plan, DCAT.Resource, CRM.E29_Design_or_Procedure):       # the top anchors, stated so that consumers need no reasoner
+        g.add((uri, RDF.type, top))
+    g.add((uri, DCTERMS.title, Literal(label, lang="en"))); g.add((uri, DCTERMS.identifier, Literal(p.id)))
+    g.add((uri, DCTERMS.description, Literal(desc or f"Linked Pipe {label}.", lang="en")))
     if desc:
         g.add((uri, RDFS.comment, Literal(desc, lang="en")))
     g.add((uri, FOAF.page, URIRef(f"{SITE}pipe/{p.id}.html")))
@@ -158,10 +189,13 @@ def to_graph(p: Pipe, reg: Graph | None = None) -> Graph:
             g.add((u, RDFS.seeAlso, URIRef(node.url)))
         if node.kind == "store":
             g.add((u, RDF.type, DFD.DataStore))
+            for top in (PROV.Entity, DCAT.Dataset, CRMDIG.D1_Digital_Object):
+                g.add((u, RDF.type, top))
+            g.add((u, DCTERMS.title, Literal(node.label, lang="en")))
             if re.search(r"csv", node.label, re.I) and "," not in node.label:   # a single format
                 g.add((u, RDF.type, LP.CSVDataStore))
         else:
-            g.add((u, RDF.type, LP.Script)); g.add((u, LP.partOf, uri)); g.add((uri, LP.members, u))
+            g.add((u, RDF.type, LP.Script)); g.add((u, RDF.type, PROV.Agent)); g.add((u, RDF.type, CRM.E29_Design_or_Procedure)); g.add((u, LP.partOf, uri)); g.add((uri, LP.members, u))
             g.add((u, LP.pipeindex, Literal(idx, datatype=XSD.int))); idx += 1
             if node.state == "cond" or "condition" in node.state:
                 g.add((u, RDFS.comment, Literal("Decision point of the pipe.", lang="en")))
@@ -172,7 +206,7 @@ def to_graph(p: Pipe, reg: Graph | None = None) -> Graph:
             p.warnings.append(f"file format of '{store}' is given in {p.id}{FORMATS_SUFFIX}, but '{store}' is not a data store of the pipe")
             continue
         g.add((n(store), DCTERMS.format, URIRef(fmt)))
-        g.add((URIRef(fmt), RDF.type, LP.FileFormat))
+        g.add((URIRef(fmt), RDF.type, LP.FileFormat)); g.add((URIRef(fmt), RDF.type, CRM.E55_Type))
     ins, outs = {}, {}
     for a, b in p.edges:
         ka, kb = p.nodes[a].kind, p.nodes[b].kind
@@ -198,6 +232,23 @@ def to_graph(p: Pipe, reg: Graph | None = None) -> Graph:
             g.add((uri, LP.hasInput, u))
         if u not in consumed:
             g.add((uri, LP.hasOutput, u))
+    return g
+
+
+def catalogue(ids: list[str]) -> Graph:
+    """The catalogue of all pipes: one dcat:Catalog (lp:PipeCatalogue) that lists the pipes with dcat:resource."""
+    g = Graph()
+    for pre, ns in (("lp", LP), ("prov", PROV), ("pipe", PIPE), ("dct", DCTERMS), ("dcat", DCAT), ("foaf", FOAF)):
+        g.bind(pre, ns)
+    c = URIRef("https://w3id.org/linkedpipes/")
+    for t in (LP.PipeCatalogue, DCAT.Catalog, PROV.Collection):
+        g.add((c, RDF.type, t))
+    g.add((c, DCTERMS.title, Literal("Linked Pipes", lang="en")))
+    g.add((c, DCTERMS.description, Literal("Research workflows as Linked Data: pipes of tools and data stores, with the file formats that connect them.", lang="en")))
+    g.add((c, FOAF.homepage, URIRef(SITE)))
+    g.add((c, DCTERMS.license, URIRef("https://creativecommons.org/publicdomain/zero/1.0/")))
+    for i in ids:
+        g.add((c, DCAT.resource, PIPE[i])); g.add((c, PROV.hadMember, PIPE[i]))
     return g
 
 

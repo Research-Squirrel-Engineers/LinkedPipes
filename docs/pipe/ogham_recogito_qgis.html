@@ -15,20 +15,74 @@
 <tr><th>Steps / data stores</th><td>6 / 16</td></tr>
 <tr><th>Download</th><td><a href="../rdf/ogham_recogito_qgis.ttl">Turtle</a> &middot; <a href="../rdf/ogham_recogito_qgis.jsonld">JSON-LD</a> &middot; <a href="../svg/ogham_recogito_qgis.svg">graphic (SVG)</a> &middot; <a href="../svg/ogham_recogito_qgis-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/ogham_recogito_qgis.txt">source text</a></td></tr></table></div>
 <div class="card warn"><strong>Notes on the source text</strong><ul><li>node &#x27;csv&#x27; is used in the flow but not defined; treated as a data store</li><li>node &#x27;recogitods&#x27; is used in the flow but not defined; treated as a data store</li><li>node &#x27;geojson&#x27; is used in the flow but not defined; treated as a data store</li></ul></div>
-<h2>The pipe</h2><div class="card scroll"><img src="../svg/ogham_recogito_qgis.svg" alt="Graphic of the pipe Ogham Recogito to QGIS"></div>
-<p class="sub">Download: <a href="../svg/ogham_recogito_qgis.svg" download="ogham_recogito_qgis.svg">SVG</a> &middot; <button class="png" data-svg="../svg/ogham_recogito_qgis.svg" data-name="ogham_recogito_qgis.png" title="PNG of ogham_recogito_qgis">PNG</button></p>
+<h2>The pipe</h2><div class="card fsbox" id="box-ogham_recogito_qgis"><img src="../svg/ogham_recogito_qgis.svg" alt="Graphic of the pipe Ogham Recogito to QGIS"></div>
+<p class="sub">Download: <a href="../svg/ogham_recogito_qgis.svg" download="ogham_recogito_qgis.svg">SVG</a> &middot; <button class="png" data-svg="../svg/ogham_recogito_qgis.svg" data-name="ogham_recogito_qgis.png" title="PNG of ogham_recogito_qgis">PNG</button> <button class="fs" data-target="#box-ogham_recogito_qgis">Fullscreen</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>Recogito (Q74692524)<br><code>pipe:ogham_recogito_qgis/recogito</code></td><td><a href="../tools/index.html#7FGCEY65">Recogito</a> (<a href="http://www.wikidata.org/entity/Q74692524">wd:Q74692524</a>)</td><td>csv</td><td>recogitods</td></tr><tr><td>1</td><td>Recogito Annotation tool<br><code>pipe:ogham_recogito_qgis/recogitoannotator</code></td><td><a href="../tools/index.html#7FGCEY65">Recogito</a> (<a href="http://www.wikidata.org/entity/Q74692524">wd:Q74692524</a>)</td><td>recogitods</td><td>Annotated Recogito Dataset</td></tr><tr><td>2</td><td>Recogito Exporter<br><code>pipe:ogham_recogito_qgis/recogitoexporter</code></td><td><a href="../tools/index.html#7FGCEY65">Recogito</a> (<a href="http://www.wikidata.org/entity/Q74692524">wd:Q74692524</a>)</td><td>Annotated Recogito Dataset</td><td>geojson</td></tr><tr><td>3</td><td>QGIS 3.18 (Q1329181)<br><code>pipe:ogham_recogito_qgis/qgistool</code></td><td>Wikidata <a href="http://www.wikidata.org/entity/Q1329181">wd:Q1329181</a></td><td>geojson</td><td>QGIS Vector Layerv</td></tr><tr><td>4</td><td>SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)<br><code>pipe:ogham_recogito_qgis/sparqlunicorntool</code></td><td><a href="../tools/index.html#IV2WF71Z">SPARQLing Unicorn QGIS Plugin</a> (<a href="http://www.wikidata.org/entity/Q74005133">wd:Q74005133</a>)<br>Wikidata <a href="http://www.wikidata.org/entity/Q71937877">wd:Q71937877</a></td><td>QGIS Vector Layerv</td><td>Enriched QGIS Vector Layer</td></tr><tr><td>5</td><td>QGIS 3.18 Print Composer<br><code>pipe:ogham_recogito_qgis/qgisprintcomposer</code></td><td>&ndash;</td><td>Enriched QGIS Vector Layer</td><td>Map PDF</td></tr></table>
 <h2>Data stores</h2>
 <table><tr><th>Data store</th><th>Role in the pipe</th><th>File formats (dct:format)</th><th>Written by</th><th>Read by</th></tr>
-<tr class="input"><td>csv<br><code>pipe:ogham_recogito_qgis/csv</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>Recogito (Q74692524)</td></tr><tr class="intermediate"><td>recogitods<br><code>pipe:ogham_recogito_qgis/recogitods</code></td><td>intermediate</td><td>&ndash;</td><td>Recogito (Q74692524)</td><td>Recogito Annotation tool</td></tr><tr class="intermediate"><td>Annotated Recogito Dataset<br><code>pipe:ogham_recogito_qgis/annotatedrecogitods</code></td><td>intermediate</td><td>&ndash;</td><td>Recogito Annotation tool</td><td>Recogito Exporter</td></tr><tr class="intermediate"><td>geojson<br><code>pipe:ogham_recogito_qgis/geojson</code></td><td>intermediate</td><td>&ndash;</td><td>Recogito Exporter</td><td>QGIS 3.18 (Q1329181)</td></tr><tr class="intermediate"><td>QGIS Vector Layerv<br><code>pipe:ogham_recogito_qgis/qgislayer</code></td><td>intermediate</td><td>&ndash;</td><td>QGIS 3.18 (Q1329181)</td><td>SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)</td></tr><tr class="intermediate"><td>Enriched QGIS Vector Layer<br><code>pipe:ogham_recogito_qgis/qgislayerenriched</code></td><td>intermediate</td><td>&ndash;</td><td>SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)</td><td>QGIS 3.18 Print Composer</td></tr><tr class="output"><td>Map PDF<br><code>pipe:ogham_recogito_qgis/qgismap</code></td><td>output</td><td>&ndash;</td><td>QGIS 3.18 Print Composer</td><td>&ndash;</td></tr><tr class="input"><td>CIIC 1945 Vol.1<br><code>pipe:ogham_recogito_qgis/book</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>CIIC Scan<br><code>pipe:ogham_recogito_qgis/pdf</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>ciic_82_83.PNG<br><code>pipe:ogham_recogito_qgis/img8283</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>Recogito fcefbnt6ajqg8t<br><code>pipe:ogham_recogito_qgis/recogito8283</code> <a href="https://recogito.pelagios.org/document/fcefbnt6ajqg8t">https://recogito.pelagios.org/document/fcefbnt6ajqg8t</a></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>fcefbnt6ajqg8t.csv<br><code>pipe:ogham_recogito_qgis/csv8283</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>fcefbnt6ajqg8t_edit.csv<br><code>pipe:ogham_recogito_qgis/csv8283edit</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>Ogham SPARQL Resultv<br><code>pipe:ogham_recogito_qgis/sparqlresult</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>QGIS Vector Layerv<br><code>pipe:ogham_recogito_qgis/qgisvectorlayer</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>Map Image (PNG)<br><code>pipe:ogham_recogito_qgis/images</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr></table>
+<tr class="input"><td>csv<br><code>pipe:ogham_recogito_qgis/csv</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>Recogito (Q74692524)</td></tr><tr class="intermediate"><td>recogitods<br><code>pipe:ogham_recogito_qgis/recogitods</code></td><td>intermediate</td><td>&ndash;</td><td>Recogito (Q74692524)</td><td>Recogito Annotation tool</td></tr><tr class="intermediate"><td>Annotated Recogito Dataset<br><code>pipe:ogham_recogito_qgis/annotatedrecogitods</code></td><td>intermediate</td><td>&ndash;</td><td>Recogito Annotation tool</td><td>Recogito Exporter</td></tr><tr class="intermediate"><td>geojson<br><code>pipe:ogham_recogito_qgis/geojson</code></td><td>intermediate</td><td>&ndash;</td><td>Recogito Exporter</td><td>QGIS 3.18 (Q1329181)</td></tr><tr class="intermediate"><td>QGIS Vector Layerv<br><code>pipe:ogham_recogito_qgis/qgislayer</code></td><td>intermediate</td><td>&ndash;</td><td>QGIS 3.18 (Q1329181)</td><td>SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)</td></tr><tr class="intermediate"><td>Enriched QGIS Vector Layer<br><code>pipe:ogham_recogito_qgis/qgislayerenriched</code></td><td>intermediate</td><td>&ndash;</td><td>SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)</td><td>QGIS 3.18 Print Composer</td></tr><tr class="output"><td>Map PDF<br><code>pipe:ogham_recogito_qgis/qgismap</code></td><td>output</td><td>&ndash;</td><td>QGIS 3.18 Print Composer</td><td>&ndash;</td></tr><tr class="input"><td>CIIC 1945 Vol.1<br><code>pipe:ogham_recogito_qgis/book</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>CIIC Scan<br><code>pipe:ogham_recogito_qgis/pdf</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>ciic_82_83.PNG<br><code>pipe:ogham_recogito_qgis/img8283</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>Recogito fcefbnt6ajqg8t<br><code>pipe:ogham_recogito_qgis/recogito8283</code> <a href="https://recogito.pelagios.org/document/fcefbnt6ajqg8t">https://recogito.pelagios.org/document/fcefbnt6ajqg8t</a></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>fcefbnt6ajqg8t.csv<br><code>pipe:ogham_recogito_qgis/csv8283</code></td><td>input</td><td>comma-separated values</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>fcefbnt6ajqg8t_edit.csv<br><code>pipe:ogham_recogito_qgis/csv8283edit</code></td><td>input</td><td>comma-separated values</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>Ogham SPARQL Resultv<br><code>pipe:ogham_recogito_qgis/sparqlresult</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>QGIS Vector Layerv<br><code>pipe:ogham_recogito_qgis/qgisvectorlayer</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr><tr class="input"><td>Map Image (PNG)<br><code>pipe:ogham_recogito_qgis/images</code></td><td>input</td><td>&ndash;</td><td>&ndash;</td><td>&ndash;</td></tr></table>
+<h2>Do the file formats fit?</h2>
+<p>A step fits a data store when its tools can read (<code>lp:canRead</code>) respectively write (<code>lp:canWrite</code>) at least one of the formats of the store (<code>dct:format</code>). &ldquo;unknown&rdquo; means that the store or the tools have no file format yet; steps without a registry tool are not checked. The formats of the tools come from the chublets (<code>py/import_chublets.py</code>). The result below was computed when the page was built with the query underneath; it can be run on <a href="../rdf/all.ttl">all.ttl</a>, <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and <a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a> in any SPARQL engine.</p>
+<table><tr><th>Step</th><th>Direction</th><th>Data store</th><th>Tools</th><th>Verdict</th><th>Shared formats</th></tr><tr class="fmt-unknown"><td>Recogito (Q74692524)</td><td>reads</td><td>csv</td><td>Recogito</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-unknown"><td>Recogito (Q74692524)</td><td>writes</td><td>recogitods</td><td>Recogito</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-unknown"><td>Recogito Annotation tool</td><td>reads</td><td>recogitods</td><td>Recogito</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-unknown"><td>Recogito Annotation tool</td><td>writes</td><td>Annotated Recogito Dataset</td><td>Recogito</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-unknown"><td>Recogito Exporter</td><td>reads</td><td>Annotated Recogito Dataset</td><td>Recogito</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-unknown"><td>Recogito Exporter</td><td>writes</td><td>geojson</td><td>Recogito</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-unknown"><td>SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)</td><td>reads</td><td>QGIS Vector Layerv</td><td>SPARQLing Unicorn QGIS Plugin</td><td><strong>unknown</strong></td><td>&ndash;</td></tr><tr class="fmt-unknown"><td>SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)</td><td>writes</td><td>Enriched QGIS Vector Layer</td><td>SPARQLing Unicorn QGIS Plugin</td><td><strong>unknown</strong></td><td>&ndash;</td></tr></table>
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT ?step ?direction ?store ?tools ?verdict ?shared
+WHERE {
+  {
+    SELECT ?step ?direction ?store
+           (GROUP_CONCAT(DISTINCT ?toolName; separator=&quot;, &quot;) AS ?tools)
+           (COUNT(DISTINCT ?storeFormat) AS ?nStore) (COUNT(DISTINCT ?toolFormat) AS ?nTool) (COUNT(DISTINCT ?both) AS ?nBoth)
+           (GROUP_CONCAT(DISTINCT ?bothLabel; separator=&quot;, &quot;) AS ?shared)
+    WHERE {
+      { ?step dfd:fromEntity ?store . BIND(lp:canRead AS ?cap) BIND(&quot;reads&quot; AS ?direction) }
+      UNION
+      { ?step dfd:toEntity ?store . BIND(lp:canWrite AS ?cap) BIND(&quot;writes&quot; AS ?direction) }
+      ?step lp:usesTool ?tool .
+      OPTIONAL { ?store dct:format ?storeFormat }
+      OPTIONAL { ?tool rdfs:label ?tl }
+      BIND(COALESCE(STR(?tl), STR(?tool)) AS ?toolName)
+      OPTIONAL { ?tool ?cap ?toolFormat }
+      OPTIONAL { ?store dct:format ?both . ?tool ?cap ?both . OPTIONAL { ?both rdfs:label ?label } }
+      BIND(COALESCE(STR(?label), STR(?both), &quot;&quot;) AS ?bothLabel)
+    }
+    GROUP BY ?step ?direction ?store
+  }
+  BIND(IF(?nStore = 0 || ?nTool = 0, &quot;unknown&quot;, IF(?nBoth &gt; 0, &quot;fits&quot;, &quot;does not fit&quot;)) AS ?verdict)
+}
+ORDER BY ?step ?direction ?store</pre></details>
+
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT DISTINCT ?format ?reader ?name
+WHERE {
+  ?writer lp:canWrite ?fmt .
+  ?reader lp:canRead ?fmt ; rset:name ?name .
+  OPTIONAL { ?fmt rdfs:label ?format }
+  FILTER (?reader != ?writer)
+}
+ORDER BY ?format ?name</pre></details>
 
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
-<div class="card scroll"><img src="../svg/ogham_recogito_qgis-rdf.svg" alt="RDF model of the pipe Ogham Recogito to QGIS"></div>
-<p class="sub">Download: <a href="../svg/ogham_recogito_qgis-rdf.svg" download="ogham_recogito_qgis-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/ogham_recogito_qgis-rdf.svg" data-name="ogham_recogito_qgis-rdf.png" title="PNG of ogham_recogito_qgis (RDF model)">PNG</button></p>
-<pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
+<div class="card fsbox" id="box-ogham_recogito_qgis-rdf"><img src="../svg/ogham_recogito_qgis-rdf.svg" alt="RDF model of the pipe Ogham Recogito to QGIS"></div>
+<p class="sub">Download: <a href="../svg/ogham_recogito_qgis-rdf.svg" download="ogham_recogito_qgis-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/ogham_recogito_qgis-rdf.svg" data-name="ogham_recogito_qgis-rdf.png" title="PNG of ogham_recogito_qgis (RDF model)">PNG</button> <button class="fs" data-target="#box-ogham_recogito_qgis-rdf">Fullscreen</button></p>
+<pre class="card scroll">@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/&gt; .
+@prefix crmdig: &lt;http://www.ics.forth.gr/isl/CRMdig/&gt; .
+@prefix dcat: &lt;http://www.w3.org/ns/dcat#&gt; .
+@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
@@ -39,40 +93,77 @@
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book&gt; a dfd:DataStore ;
+wd:Q935809 a lp:FileFormat,
+        crm:E55_Type .
+
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;CIIC 1945 Vol.1&quot;@en ;
+    dct:title &quot;CIIC 1945 Vol.1&quot;@en ;
     owl:sameAs wd:Q70256237 .
 
 &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283&gt; a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
-    rdfs:label &quot;fcefbnt6ajqg8t.csv&quot;@en .
+    rdfs:label &quot;fcefbnt6ajqg8t.csv&quot;@en ;
+    dct:format wd:Q935809 ;
+    dct:title &quot;fcefbnt6ajqg8t.csv&quot;@en .
 
 &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit&gt; a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
-    rdfs:label &quot;fcefbnt6ajqg8t_edit.csv&quot;@en .
+    rdfs:label &quot;fcefbnt6ajqg8t_edit.csv&quot;@en ;
+    dct:format wd:Q935809 ;
+    dct:title &quot;fcefbnt6ajqg8t_edit.csv&quot;@en .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images&gt; a dfd:DataStore ;
-    rdfs:label &quot;Map Image (PNG)&quot;@en .
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label &quot;Map Image (PNG)&quot;@en ;
+    dct:title &quot;Map Image (PNG)&quot;@en .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283&gt; a dfd:DataStore ;
-    rdfs:label &quot;ciic_82_83.PNG&quot;@en .
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label &quot;ciic_82_83.PNG&quot;@en ;
+    dct:title &quot;ciic_82_83.PNG&quot;@en .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf&gt; a dfd:DataStore ;
-    rdfs:label &quot;CIIC Scan&quot;@en .
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label &quot;CIIC Scan&quot;@en ;
+    dct:title &quot;CIIC Scan&quot;@en .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Map PDF&quot;@en ;
+    dct:title &quot;Map PDF&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;QGIS 3.18 Print Composer&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;5&quot;^^xsd:int ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;QGIS 3.18 (Q1329181)&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;3&quot;^^xsd:int ;
@@ -80,10 +171,16 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer&gt; a dfd:DataStore ;
-    rdfs:label &quot;QGIS Vector Layerv&quot;@en .
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label &quot;QGIS Vector Layerv&quot;@en ;
+    dct:title &quot;QGIS Vector Layerv&quot;@en .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Recogito (Q74692524)&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
@@ -92,11 +189,17 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Recogito fcefbnt6ajqg8t&quot;@en ;
+    dct:title &quot;Recogito fcefbnt6ajqg8t&quot;@en ;
     rdfs:seeAlso &lt;https://recogito.pelagios.org/document/fcefbnt6ajqg8t&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Recogito Annotation tool&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
@@ -105,7 +208,9 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;Recogito Exporter&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;2&quot;^^xsd:int ;
@@ -113,10 +218,16 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult&gt; a dfd:DataStore ;
-    rdfs:label &quot;Ogham SPARQL Resultv&quot;@en .
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label &quot;Ogham SPARQL Resultv&quot;@en ;
+    dct:title &quot;Ogham SPARQL Resultv&quot;@en .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label &quot;SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;4&quot;^^xsd:int ;
@@ -125,36 +236,63 @@
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Annotated Recogito Dataset&quot;@en ;
+    dct:title &quot;Annotated Recogito Dataset&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods&gt; .
 
 &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv&gt; a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
-    rdfs:label &quot;csv&quot;@en .
+    rdfs:label &quot;csv&quot;@en ;
+    dct:title &quot;csv&quot;@en .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;geojson&quot;@en ;
+    dct:title &quot;geojson&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;QGIS Vector Layerv&quot;@en ;
+    dct:title &quot;QGIS Vector Layerv&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;Enriched QGIS Vector Layer&quot;@en ;
+    dct:title &quot;Enriched QGIS Vector Layer&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer&gt; .
 
-&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods&gt; a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label &quot;recogitods&quot;@en ;
+    dct:title &quot;recogitods&quot;@en ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv&gt; .
 
-pipe:ogham_recogito_qgis a lp:LinkedPipe ;
+pipe:ogham_recogito_qgis a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label &quot;Ogham Recogito to QGIS&quot;@en ;
     lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv&gt;,
@@ -182,6 +320,9 @@ pipe:ogham_recogito_qgis a lp:LinkedPipe ;
         &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter&gt;,
         &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; ;
+    dct:description &quot;The Jules Verne workflow applied to the Ogham inscriptions of the CIIC.&quot;@en ;
+    dct:identifier &quot;ogham_recogito_qgis&quot; ;
+    dct:title &quot;Ogham Recogito to QGIS&quot;@en ;
     rdfs:comment &quot;The Jules Verne workflow applied to the Ogham inscriptions of the CIIC.&quot;@en ;
     foaf:page &lt;https://linkedpipes.xyz/pipe/ogham_recogito_qgis.html&gt; .
 

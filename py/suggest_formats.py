@@ -1,11 +1,11 @@
 """Suggest file formats for registry tools that have none yet. Suggestions are guesses and are never used until a person confirms them.
 
-For every tool without lp:canRead / lp:canWrite the script looks for names of file formats in its name and description and, for a few
-well-known platforms (QGIS plugin, R package, ...), for the formats these usually work with. It writes data/format_suggestions.csv:
+For every tool the script takes over what the old registry says (rset:inputFormat, rset:outputFormat); for tools without lp:canRead / lp:canWrite it
+also looks for names of file formats (data/formats.csv) in the name and description and, for a few platforms (QGIS plugin, ...), for the formats these usually work with. It writes data/format_suggestions.csv:
 
   tool        registry id        name       tool name          direction  reads | writes | unclear (a guess from the verbs in the same sentence)
-  label       format name        format     IRI of the format  (empty = not looked up yet; py/lookup_format_iris.py proposes candidates)
-  confidence  mention (the format is named in the text) | platform (typical for the platform, not stated)
+  label       format name        format     IRI of the format  (from data/formats.csv; empty = not looked up yet, see py/lookup_format_iris.py)
+  confidence  legacy (the old registry of the group says so; direction is certain) | mention (the format is named in the text) | platform (typical for the platform, not stated)
   evidence    the words the guess rests on
   status      empty = open; yes = confirmed; no = wrong. Edit this column and the direction by hand.
 
@@ -23,45 +23,30 @@ import lp_pipes as L
 ROOT = L.ROOT
 OUT = ROOT / "data" / "format_suggestions.csv"
 FIELDS = ["tool", "name", "direction", "label", "format", "confidence", "evidence", "status"]
-WD = "http://www.wikidata.org/entity/"
-# label -> (regex that names the format in a text, IRI or "")   IRIs only where a person has looked them up on Wikidata
-FORMATS = {
-    "comma-separated values": (r"\bCSV\b|comma[- ]separated", WD + "Q935809"),
-    "Turtle": (r"\bturtle\b|\bTTL\b", WD + "Q114409"),
-    "HTML": (r"\bHTML\b", WD + "Q8811"),
-    "TEI/XML": (r"\bTEI\b", WD + "Q124622467"),
-    "JSON-LD": (r"JSON-LD", WD + "Q6108942"),
-    "RDF/XML": (r"RDF/XML", ""),
-    "GeoJSON": (r"GeoJSON", ""),
-    "JSON": (r"\bJSON\b(?!-)", ""),
-    "XML": (r"\bXML\b(?!\w)", ""),
-    "Shapefile": (r"shapefile", ""),
-    "GeoPackage": (r"geopackage|\bGPKG\b", ""),
-    "KML": (r"\bKML\b", ""),
-    "GPX": (r"\bGPX\b", ""),
-    "GML": (r"\bGML\b", ""),
-    "PDF": (r"\bPDF\b", ""),
-    "DOT (Graphviz)": (r"graphviz|\.dot\b", ""),
-    "Excel workbook": (r"\bexcel\b|\bxlsx?\b", ""),
-    "SVG": (r"\bSVG\b", ""),
-    "PNG": (r"\bPNG\b", ""),
-    "GeoTIFF": (r"geotiff", ""),
-    "LAS point cloud": (r"\bLAS\b|\bLAZ\b|point cloud", ""),
-    "OBJ": (r"\bOBJ\b", ""),
-    "glTF": (r"\bglTF\b|\bGLB\b", ""),
-    "QR code image": (r"qr[- ]code", ""),
-}
+# the vocabulary of file formats: data/formats.csv (label, regular expression that names the format in a text, IRI or empty, note)
+VOCAB = ROOT / "data" / "formats.csv"
+# the short codes of the old hand-kept registry (rset:inputFormat / rset:outputFormat) -> labels of the vocabulary; SPARQL (a query language), commandline and unknownFormat are no file formats
+LEGACY = {"CSV": "comma-separated values", "TTL": "Turtle", "RDF-XML": "RDF/XML", "HTML": "HTML", "CYPHER": "Cypher Query Language", "JSON-LD": "JSON-LD",
+          "GEOJSON": "GeoJSON", "SVG": "SVG", "SHP": "Shapefile", "JSON": "JSON", "XML": "XML", "TIFF": "TIFF", "PNG": "PNG", "PLAIN-TEXT": "plain text", "JPG": "JPEG"}
 # platform -> (regex on name + description, formats it usually works with); a hint only
 PLATFORMS = {
     "QGIS": (r"\bQGIS\b", ["Shapefile", "GeoPackage", "GeoJSON"]),
     "Recogito": (r"\bRecogito\b", ["TEI/XML", "GeoJSON"]),
     "Graphviz": (r"graphviz", ["DOT (Graphviz)"]),
 }
+
+
+def vocabulary() -> dict[str, tuple[str, str]]:
+    """label -> (regular expression, IRI or "") from data/formats.csv."""
+    with VOCAB.open(encoding="utf8", newline="") as fh:
+        return {r["label"]: (r["pattern"], r["iri"].strip()) for r in csv.DictReader(fh) if r["label"]}
+
+
 READ = r"\b(read|reads|import|imports|load|loads|open|opens|parse|parses|input|from)\b"
 WRITE = r"\b(write|writes|export|exports|save|saves|output|outputs|produce|produces|generate|generates|create|creates|convert|converts|to)\b"
 
 
-def direction(sentence: str, m: re.Match) -> str:
+def direction_of(sentence: str, m: re.Match) -> str:
     before = sentence[:m.start()].lower()[-60:]
     r, w = [x.end() for x in re.finditer(READ, before)], [x.end() for x in re.finditer(WRITE, before)]
     if r and (not w or r[-1] > w[-1]):
@@ -72,27 +57,35 @@ def direction(sentence: str, m: re.Match) -> str:
 
 
 def suggestions(reg) -> list[dict]:
-    rows = []
+    rows, vocab = [], vocabulary()
+    has = lambda tid, label: any(r["tool"] == tid and r["label"] == label for r in rows)
     known = set(reg.subjects(L.LP.canRead, None)) | set(reg.subjects(L.LP.canWrite, None))
     for t in sorted(reg.subjects(L.RDF.type, L.RSET.Tool), key=str):
-        if t in known:
-            continue
         tid = str(t).rsplit("/", 1)[-1]
         name = str(next(reg.objects(t, L.RSET.name), tid))
+        for pred, direction in ((L.RSET.inputFormat, "reads"), (L.RSET.outputFormat, "writes")):       # what the group wrote down in the old registry
+            for code in sorted(str(o).rsplit("#", 1)[-1] for o in reg.objects(t, pred)):
+                label = LEGACY.get(code)
+                if label and label in vocab:
+                    rows.append({"tool": tid, "name": name, "direction": direction, "label": label, "format": vocab[label][1],
+                                 "confidence": "legacy", "evidence": f"old registry: {pred.rsplit('#', 1)[-1]} {code}", "status": ""})
+        if t in known:
+            continue
         desc = str(next(reg.objects(t, L.RSET.description), ""))
         text = f"{name}. {desc}"
-        for label, (rx, iri) in FORMATS.items():
+        for label, (rx, iri) in vocab.items():
             for s in re.split(r"(?<=[.;])\s+", text):
-                m = re.search(rx, s, re.I if label in ("Excel workbook", "Shapefile", "GeoPackage", "DOT (Graphviz)", "GeoTIFF", "QR code image", "LAS point cloud", "Turtle") else 0)
+                m = re.search(rx, s)
                 if m:
-                    rows.append({"tool": tid, "name": name, "direction": direction(s, m), "label": label, "format": iri,
-                                 "confidence": "mention", "evidence": s.strip()[:120], "status": ""})
+                    if not has(tid, label):
+                        rows.append({"tool": tid, "name": name, "direction": direction_of(s, m), "label": label, "format": iri,
+                                     "confidence": "mention", "evidence": s.strip()[:120], "status": ""})
                     break
         for plat, (rx, labels) in PLATFORMS.items():
             if re.search(rx, text, re.I):
                 for label in labels:
-                    if not any(r["tool"] == tid and r["label"] == label for r in rows):
-                        rows.append({"tool": tid, "name": name, "direction": "unclear", "label": label, "format": FORMATS[label][1],
+                    if label in vocab and not has(tid, label):
+                        rows.append({"tool": tid, "name": name, "direction": "unclear", "label": label, "format": vocab[label][1],
                                      "confidence": "platform", "evidence": plat, "status": ""})
     return rows
 

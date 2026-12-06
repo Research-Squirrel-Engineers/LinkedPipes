@@ -41,7 +41,13 @@
         ' <input data-add-tool="' + i + '" list="toollist" size="18" placeholder="add a tool"> <button class="light" data-del-step="' + i + '">Remove</button>' +
         '<br><span class="small">reads from</span> ' + rd + '<br><span class="small">writes to</span> ' + wr + '</div>';
     }).join('') || '<p class="small">No steps yet. Pick a tool below, or find a route in step 1.</p>';
-    result(); exportsOut();
+    preview(); result(); exportsOut();
+  }
+
+  function preview() {
+    var p = lpParse(model.id, LPCheck.toText(model, TOOLS)), box = $('preview');
+    box.innerHTML = p.order.length ? lpPipeSvg(p, model.label || model.id) : '<p class="small">The pipe is drawn here as soon as it has a data store or a step.</p>';
+    var svg = box.querySelector('svg'); if (svg) svg.style.maxWidth = svg.getAttribute('width') + 'px';
   }
 
   function result() {
@@ -131,6 +137,10 @@
     var opts = used().map(function (f) { return '<option value="' + esc(f) + '">' + esc(fl(f)) + '</option>'; }).join('');
     var f = $('from').value, t = $('to').value; $('from').innerHTML = opts; $('to').innerHTML = opts; if (f) $('from').value = f; if (t) $('to').value = t;
   }
+  $('dlsvgp').onclick = function () {
+    var svg = $('preview').querySelector('svg'); if (!svg) return; var c = svg.cloneNode(true); c.removeAttribute('style');
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([c.outerHTML], { type: 'image/svg+xml' })); a.download = model.id + '.svg'; document.body.appendChild(a); a.click(); a.remove();
+  };
   $('dl').onclick = function () {
     function save(name, text) { var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([text], { type: 'text/plain' })); a.download = name; document.body.appendChild(a); a.click(); a.remove(); }
     save(model.id + '.txt', $('txt').value); setTimeout(function () { save(model.id + '.formats.csv', $('csv').value); }, 300);

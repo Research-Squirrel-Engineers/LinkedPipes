@@ -199,7 +199,8 @@ def format_section(p: L.Pipe, g: Graph, reg: Graph) -> str:
 def downloads(name: str, what: str) -> str:
     """Download links under a graphic: SVG as it is, PNG drawn in the browser (docs/svgdownload.js)."""
     return (f'<p class="sub">Download: <a href="../svg/{name}.svg" download="{name}.svg">SVG</a> &middot; '
-            f'<button class="png" data-svg="../svg/{name}.svg" data-name="{name}.png" title="PNG of {esc(what)}">PNG</button></p>')
+            f'<button class="png" data-svg="../svg/{name}.svg" data-name="{name}.png" title="PNG of {esc(what)}">PNG</button> '
+            f'<button class="fs" data-target="#box-{name}">Fullscreen</button></p>')
 
 
 def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
@@ -256,7 +257,7 @@ def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
 <tr><th>Steps / data stores</th><td>{sum(1 for x in p.nodes.values() if x.kind == 'script')} / {sum(1 for x in p.nodes.values() if x.kind == 'store')}</td></tr>
 <tr><th>Download</th><td><a href="../rdf/{p.id}.ttl">Turtle</a> &middot; <a href="../rdf/{p.id}.jsonld">JSON-LD</a> &middot; <a href="../svg/{p.id}.svg">graphic (SVG)</a> &middot; <a href="../svg/{p.id}-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/{p.id}.txt">source text</a></td></tr></table></div>
 {warnblock}
-<h2>The pipe</h2><div class="card scroll"><img src="../svg/{p.id}.svg" alt="Graphic of the pipe {esc(label)}"></div>
+<h2>The pipe</h2><div class="card fsbox" id="box-{p.id}"><img src="../svg/{p.id}.svg" alt="Graphic of the pipe {esc(label)}"></div>
 {downloads(p.id, p.id)}
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
@@ -267,7 +268,7 @@ def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
 {format_section(p, g, reg)}
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
-<div class="card scroll"><img src="../svg/{p.id}-rdf.svg" alt="RDF model of the pipe {esc(label)}"></div>
+<div class="card fsbox" id="box-{p.id}-rdf"><img src="../svg/{p.id}-rdf.svg" alt="RDF model of the pipe {esc(label)}"></div>
 {downloads(p.id + '-rdf', p.id + ' (RDF model)')}
 <pre class="card scroll">{esc(ttl)}</pre>
 <p class="sub">Other pipes: {nav}</p>
@@ -358,7 +359,8 @@ def main() -> None:
         (docs / "pipe" / f"{pid}.html").write_text(page(p, g, reg, ttl, ids), encoding="utf8")
         allg += g
         print(f"{pid}: {len(g)} triples" + (f", {len(p.warnings)} note(s)" if p.warnings else ""))
-    for pre, ns in (("lp", L.LP), ("dfd", L.DFD), ("prov", L.PROV), ("pipe", L.PIPE), ("tool", L.TOOL), ("wd", L.WD), ("foaf", L.FOAF)):
+    allg += L.catalogue(ids)
+    for pre, ns in (("lp", L.LP), ("dfd", L.DFD), ("prov", L.PROV), ("pipe", L.PIPE), ("tool", L.TOOL), ("wd", L.WD), ("foaf", L.FOAF), ("dct", L.DCTERMS), ("dcat", L.DCAT), ("crm", L.CRM), ("crmdig", L.CRMDIG)):
         allg.bind(pre, ns)
     # data for the browser conversion (docs/pipetordf.js): tool registry and pipe labels
     import json

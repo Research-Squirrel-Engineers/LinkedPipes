@@ -2,37 +2,45 @@
   {
     "@id": "http://www.wikidata.org/entity/Q114409",
     "@type": [
-      "http://linkedpipes.xyz/ontology/FileFormat"
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
     ]
   },
   {
     "@id": "http://www.wikidata.org/entity/Q16834355",
     "@type": [
-      "http://linkedpipes.xyz/ontology/FileFormat"
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
     ]
   },
   {
     "@id": "http://www.wikidata.org/entity/Q8811",
     "@type": [
-      "http://linkedpipes.xyz/ontology/FileFormat"
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
     ]
   },
   {
     "@id": "http://www.wikidata.org/entity/Q935809",
     "@type": [
-      "http://linkedpipes.xyz/ontology/FileFormat"
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
     ]
   },
   {
     "@id": "https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940",
     "@type": [
-      "http://linkedpipes.xyz/ontology/FileFormat"
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
     ]
   },
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/LinkedPipe",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/dcat#Resource",
+      "http://www.w3.org/ns/prov#Plan"
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [
       {
@@ -53,6 +61,23 @@
       },
       {
         "@id": "https://w3id.org/linkedpipes/pipe/alligator/amt"
+      }
+    ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."
+      }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "alligator"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Alligator pipe"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
@@ -76,7 +101,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligator",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -122,7 +149,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorca",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -165,11 +194,20 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://purl.org/dc/terms/format": [
       {
         "@id": "https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Alligator file (.agt)"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -197,7 +235,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator/amt",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -243,6 +283,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator/chronology",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://purl.org/dc/terms/format": [
@@ -254,6 +297,12 @@
       },
       {
         "@id": "http://www.wikidata.org/entity/Q8811"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Chronology (TTL, Cypher, HTML)"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -277,11 +326,20 @@
     "@id": "https://w3id.org/linkedpipes/pipe/alligator/counts",
     "@type": [
       "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://purl.org/dc/terms/format": [
       {
         "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Counts and dates (CSV)"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -299,6 +357,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://purl.org/dc/terms/format": [
@@ -310,6 +371,12 @@
       },
       {
         "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Allen relations (TTL, Cypher, CSV)"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [

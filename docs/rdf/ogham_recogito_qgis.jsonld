@@ -1,8 +1,18 @@
 [
   {
+    "@id": "http://www.wikidata.org/entity/Q935809",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/FileFormat",
+      "http://www.cidoc-crm.org/cidoc-crm/E55_Type"
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/LinkedPipe",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/dcat#Resource",
+      "http://www.w3.org/ns/prov#Plan"
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [
       {
@@ -88,6 +98,23 @@
         "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool"
       }
     ],
+    "http://purl.org/dc/terms/description": [
+      {
+        "@language": "en",
+        "@value": "The Jules Verne workflow applied to the Ogham inscriptions of the CIIC."
+      }
+    ],
+    "http://purl.org/dc/terms/identifier": [
+      {
+        "@value": "ogham_recogito_qgis"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Ogham Recogito to QGIS"
+      }
+    ],
     "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
         "@language": "en",
@@ -109,7 +136,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Annotated Recogito Dataset"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -131,7 +167,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "CIIC 1945 Vol.1"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -149,7 +194,16 @@
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv",
     "@type": [
       "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "csv"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -162,7 +216,21 @@
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283",
     "@type": [
       "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "fcefbnt6ajqg8t.csv"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -175,7 +243,21 @@
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit",
     "@type": [
       "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "fcefbnt6ajqg8t_edit.csv"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -187,7 +269,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "geojson"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -209,7 +300,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Map Image (PNG)"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -221,7 +321,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "ciic_82_83.PNG"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -233,7 +342,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "CIIC Scan"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -245,7 +363,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "QGIS Vector Layerv"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -267,7 +394,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Enriched QGIS Vector Layer"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -289,7 +425,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Map PDF"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -311,7 +456,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -344,7 +491,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -382,7 +531,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "QGIS Vector Layerv"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -394,7 +552,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -437,7 +597,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Recogito fcefbnt6ajqg8t"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -454,7 +623,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -497,7 +668,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "recogitods"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -519,7 +699,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
@@ -557,7 +739,16 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult",
     "@type": [
+      "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
+      "http://www.w3.org/ns/dcat#Dataset",
+      "http://www.w3.org/ns/prov#Entity",
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/title": [
+      {
+        "@language": "en",
+        "@value": "Ogham SPARQL Resultv"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -569,7 +760,9 @@
   {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/Script",
+      "http://www.cidoc-crm.org/cidoc-crm/E29_Design_or_Procedure",
+      "http://www.w3.org/ns/prov#Agent"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {

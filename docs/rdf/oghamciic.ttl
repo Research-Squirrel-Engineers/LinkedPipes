@@ -1,3 +1,7 @@
+@prefix crm: <http://www.cidoc-crm.org/cidoc-crm/> .
+@prefix crmdig: <http://www.ics.forth.gr/isl/CRMdig/> .
+@prefix dcat: <http://www.w3.org/ns/dcat#> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix dfd: <https://w3id.org/dfd/1.0.0/> .
 @prefix foaf: <http://xmlns.com/foaf/0.1/> .
 @prefix lp: <http://linkedpipes.xyz/ontology/> .
@@ -8,73 +12,115 @@
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv> a lp:Script ;
+wd:Q935809 a lp:FileFormat,
+        crm:E55_Type .
+
+<https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Manual digitization process"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "0"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/book> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "CSV to POSTGIS Import (for Enrichment and Data Cleaning)"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "2"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/csv> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "Google Spreadsheet to CSV Export"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "1"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/csv> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/images> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/images> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "Density Map Images (PNG)"@en ;
+    dct:title "Density Map Images (PNG)"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/rscript> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/csv2> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "POSTGIS to CSV Export"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "3"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/csv2> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/rscript> a lp:Script ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/rscript> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
     rdfs:label "R Script"@en ;
     lp:partOf pipe:oghamciic ;
     lp:pipeindex "4"^^xsd:int ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/oghamciic/csv2> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/oghamciic/images> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/book> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/book> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "CIIC Book by Macalister"@en ;
+    dct:title "CIIC Book by Macalister"@en ;
     owl:sameAs wd:Q70256237 .
 
 <https://w3id.org/linkedpipes/pipe/oghamciic/csv> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "CIIC CSV"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "CIIC CSV"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> .
 
 <https://w3id.org/linkedpipes/pipe/oghamciic/csv2> a lp:CSVDataStore,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
         dfd:DataStore ;
     rdfs:label "PostGIS CSV"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "PostGIS CSV"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/gcsv> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "CIIC Google Spreadsheet"@en ;
+    dct:title "CIIC Google Spreadsheet"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/book> .
 
-<https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> a dfd:DataStore ;
+<https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
     rdfs:label "PostGIS Ogham Database"@en ;
+    dct:title "PostGIS Ogham Database"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/oghamciic/csv> .
 
-pipe:oghamciic a lp:LinkedPipe ;
+pipe:oghamciic a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        dcat:Resource,
+        prov:Plan ;
     rdfs:label "Ogham CIIC"@en ;
     lp:hasInput <https://w3id.org/linkedpipes/pipe/oghamciic/book> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/oghamciic/images> ;
@@ -83,6 +129,9 @@ pipe:oghamciic a lp:LinkedPipe ;
         <https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv>,
         <https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv>,
         <https://w3id.org/linkedpipes/pipe/oghamciic/rscript> ;
+    dct:description "From the printed CIIC book through CSV and PostGIS to analyses in R."@en ;
+    dct:identifier "oghamciic" ;
+    dct:title "Ogham CIIC"@en ;
     rdfs:comment "From the printed CIIC book through CSV and PostGIS to analyses in R."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/oghamciic.html> .
 
