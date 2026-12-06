@@ -1,117 +1,45 @@
 [
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorca",
+    "@id": "https://w3id.org/linkedpipes/pipe/alligator",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
+      "http://linkedpipes.xyz/ontology/LinkedPipe"
     ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "0"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/usesTool": [
-      {
-        "@id": "https://w3id.org/linkedpipes/tool/K3M9QX7A"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "alligator-ca (R)"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://github.com/leiza-rse/alligator-ca"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
+    "http://linkedpipes.xyz/ontology/hasInput": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/alligator/counts"
       }
     ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/alligator/amt",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "2"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/usesTool": [
-      {
-        "@id": "https://w3id.org/linkedpipes/tool/E6N4HV2B"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/tool/H9ASQQT5"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Academic Meta Tool, amt-engine (Q74003194)"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#sameAs": [
-      {
-        "@id": "http://www.wikidata.org/entity/Q74003194"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
+    "http://linkedpipes.xyz/ontology/hasOutput": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/alligator/chronology"
       }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://linkedpipes.xyz/ontology/members": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligator"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorca"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/amt"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Allen relations (TTL, Cypher, CSV)"
+        "@value": "Alligator pipe"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+    "http://xmlns.com/foaf/0.1/page": [
       {
-        "@id": "https://github.com/n4o-rse/alligator-py"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligator"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile"
+        "@id": "https://linkedpipes.xyz/pipe/alligator.html"
       }
     ]
   },
@@ -162,42 +90,45 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/alligator/chronology",
+    "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorca",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "0"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "https://w3id.org/linkedpipes/tool/K3M9QX7A"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Chronology (TTL, Cypher, HTML)"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/amt"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/alligator/counts",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore",
-      "http://linkedpipes.xyz/ontology/CSVDataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Counts and dates (CSV)"
+        "@value": "alligator-ca (R)"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
         "@id": "https://github.com/leiza-rse/alligator-ca"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/counts"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile"
       }
     ]
   },
@@ -205,6 +136,11 @@
     "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -229,46 +165,142 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/alligator",
+    "@id": "https://w3id.org/linkedpipes/pipe/alligator/amt",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/Script"
     ],
-    "http://linkedpipes.xyz/ontology/hasInput": [
+    "http://linkedpipes.xyz/ontology/partOf": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/counts"
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator"
       }
     ],
-    "http://linkedpipes.xyz/ontology/hasOutput": [
+    "http://linkedpipes.xyz/ontology/pipeindex": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/chronology"
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "2"
       }
     ],
-    "http://linkedpipes.xyz/ontology/members": [
+    "http://linkedpipes.xyz/ontology/usesTool": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorca"
+        "@id": "https://w3id.org/linkedpipes/tool/E6N4HV2B"
       },
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligator"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/alligator/amt"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."
+        "@id": "https://w3id.org/linkedpipes/tool/H9ASQQT5"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Alligator pipe"
+        "@value": "Academic Meta Tool, amt-engine (Q74003194)"
       }
     ],
-    "http://xmlns.com/foaf/0.1/page": [
+    "http://www.w3.org/2002/07/owl#sameAs": [
       {
-        "@id": "https://linkedpipes.xyz/pipe/alligator.html"
+        "@id": "http://www.wikidata.org/entity/Q74003194"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/chronology"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/alligator/chronology",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q114409"
+      },
+      {
+        "@id": "http://www.wikidata.org/entity/Q16834355"
+      },
+      {
+        "@id": "http://www.wikidata.org/entity/Q8811"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Chronology (TTL, Cypher, HTML)"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/amt"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/alligator/counts",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Counts and dates (CSV)"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/leiza-rse/alligator-ca"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://purl.org/dc/terms/format": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q114409"
+      },
+      {
+        "@id": "http://www.wikidata.org/entity/Q16834355"
+      },
+      {
+        "@id": "http://www.wikidata.org/entity/Q935809"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Allen relations (TTL, Cypher, CSV)"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/n4o-rse/alligator-py"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligator"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile"
       }
     ]
   }

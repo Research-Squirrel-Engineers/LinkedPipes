@@ -1,14 +1,208 @@
 [
   {
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/LinkedPipe"
+    ],
+    "http://linkedpipes.xyz/ontology/hasInput": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/hasOutput": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/members": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "The Jules Verne workflow applied to the Ogham inscriptions of the CIIC."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Ogham Recogito to QGIS"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/page": [
+      {
+        "@id": "https://linkedpipes.xyz/pipe/ogham_recogito_qgis.html"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Annotated Recogito Dataset"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "CIIC 1945 Vol.1"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#sameAs": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q70256237"
+      }
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore",
-      "http://linkedpipes.xyz/ontology/CSVDataStore"
+      "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
         "@value": "csv"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "fcefbnt6ajqg8t.csv"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "fcefbnt6ajqg8t_edit.csv"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "geojson"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods"
       }
     ]
   },
@@ -25,53 +219,70 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283",
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore",
-      "http://linkedpipes.xyz/ontology/CSVDataStore"
+      "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "fcefbnt6ajqg8t.csv"
+        "@value": "ciic_82_83.PNG"
       }
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter",
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf",
     "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "2"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/usesTool": [
-      {
-        "@id": "https://w3id.org/linkedpipes/tool/7FGCEY65"
-      }
+      "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Recogito Exporter"
+        "@value": "CIIC Scan"
       }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
     ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
+    "http://www.w3.org/2000/01/rdf-schema#label": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods"
+        "@language": "en",
+        "@value": "QGIS Vector Layerv"
       }
     ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Enriched QGIS Vector Layer"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer"
       }
     ]
   },
@@ -98,19 +309,35 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book",
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "5"
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "CIIC 1945 Vol.1"
+        "@value": "QGIS 3.18 Print Composer"
       }
     ],
-    "http://www.w3.org/2002/07/owl#sameAs": [
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
       {
-        "@id": "http://www.wikidata.org/entity/Q70256237"
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap"
       }
     ]
   },
@@ -153,14 +380,14 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283",
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "ciic_82_83.PNG"
+        "@value": "QGIS Vector Layerv"
       }
     ]
   },
@@ -208,58 +435,19 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer",
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "QGIS Vector Layerv"
+        "@value": "Recogito fcefbnt6ajqg8t"
       }
     ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "recogitods"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "QGIS Vector Layerv"
+        "@id": "https://recogito.pelagios.org/document/fcefbnt6ajqg8t"
       }
     ]
   },
@@ -307,143 +495,62 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson",
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "geojson"
+        "@value": "recogitods"
       }
     ],
     "http://www.w3.org/ns/prov#wasAttributedTo": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter"
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito"
       }
     ],
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "2"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "https://w3id.org/linkedpipes/tool/7FGCEY65"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Recogito Exporter"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
         "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods"
       }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
     ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
+    "https://w3id.org/dfd/1.0.0/toEntity": [
       {
-        "@language": "en",
-        "@value": "CIIC Scan"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
-    ],
-    "http://linkedpipes.xyz/ontology/hasInput": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/hasOutput": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/members": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "The Jules Verne workflow applied to the Ogham inscriptions of the CIIC."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Ogham Recogito to QGIS"
-      }
-    ],
-    "http://xmlns.com/foaf/0.1/page": [
-      {
-        "@id": "https://linkedpipes.xyz/pipe/ogham_recogito_qgis.html"
+        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson"
       }
     ]
   },
@@ -456,28 +563,6 @@
       {
         "@language": "en",
         "@value": "Ogham SPARQL Resultv"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Enriched QGIS Vector Layer"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer"
       }
     ]
   },
@@ -521,91 +606,6 @@
     "https://w3id.org/dfd/1.0.0/toEntity": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore",
-      "http://linkedpipes.xyz/ontology/CSVDataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "fcefbnt6ajqg8t_edit.csv"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Recogito fcefbnt6ajqg8t"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://recogito.pelagios.org/document/fcefbnt6ajqg8t"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Annotated Recogito Dataset"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "5"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "QGIS 3.18 Print Composer"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap"
       }
     ]
   }

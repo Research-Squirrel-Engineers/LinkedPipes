@@ -20,12 +20,64 @@
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>alligator-ca (R)<br><code>pipe:alligator/alligatorca</code></td><td><a href="../tools/index.html#K3M9QX7A">alligator-ca</a></td><td>Counts and dates (CSV)</td><td>Alligator file (.agt)</td></tr><tr><td>1</td><td>Alligator, alligator-py (Q74004218)<br><code>pipe:alligator/alligator</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)<br><a href="../tools/index.html#P8T2WD5C">alligator-py</a></td><td>Alligator file (.agt)</td><td>Allen relations (TTL, Cypher, CSV)</td></tr><tr><td>2</td><td>Academic Meta Tool, amt-engine (Q74003194)<br><code>pipe:alligator/amt</code></td><td><a href="../tools/index.html#E6N4HV2B">amt-engine</a><br><a href="../tools/index.html#H9ASQQT5">Academic Meta Tool</a> (<a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a>)</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Chronology (TTL, Cypher, HTML)</td></tr></table>
 <h2>Data stores</h2>
-<table><tr><th>Data store</th><th>Role in the pipe</th><th>Written by</th><th>Read by</th></tr>
-<tr class="input"><td>Counts and dates (CSV)<br><code>pipe:alligator/counts</code> <a href="https://github.com/leiza-rse/alligator-ca">https://github.com/leiza-rse/alligator-ca</a></td><td>input</td><td>&ndash;</td><td>alligator-ca (R)</td></tr><tr class="intermediate"><td>Alligator file (.agt)<br><code>pipe:alligator/alligatorfile</code> <a href="https://github.com/leiza-rse/alligator">https://github.com/leiza-rse/alligator</a></td><td>intermediate</td><td>alligator-ca (R)</td><td>Alligator, alligator-py (Q74004218)</td></tr><tr class="intermediate"><td>Allen relations (TTL, Cypher, CSV)<br><code>pipe:alligator/relations</code> <a href="https://github.com/n4o-rse/alligator-py">https://github.com/n4o-rse/alligator-py</a></td><td>intermediate</td><td>Alligator, alligator-py (Q74004218)</td><td>Academic Meta Tool, amt-engine (Q74003194)</td></tr><tr class="output"><td>Chronology (TTL, Cypher, HTML)<br><code>pipe:alligator/chronology</code></td><td>output</td><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>&ndash;</td></tr></table>
+<table><tr><th>Data store</th><th>Role in the pipe</th><th>File formats (dct:format)</th><th>Written by</th><th>Read by</th></tr>
+<tr class="input"><td>Counts and dates (CSV)<br><code>pipe:alligator/counts</code> <a href="https://github.com/leiza-rse/alligator-ca">https://github.com/leiza-rse/alligator-ca</a></td><td>input</td><td>comma-separated values</td><td>&ndash;</td><td>alligator-ca (R)</td></tr><tr class="intermediate"><td>Alligator file (.agt)<br><code>pipe:alligator/alligatorfile</code> <a href="https://github.com/leiza-rse/alligator">https://github.com/leiza-rse/alligator</a></td><td>intermediate</td><td>Alligator file</td><td>alligator-ca (R)</td><td>Alligator, alligator-py (Q74004218)</td></tr><tr class="intermediate"><td>Allen relations (TTL, Cypher, CSV)<br><code>pipe:alligator/relations</code> <a href="https://github.com/n4o-rse/alligator-py">https://github.com/n4o-rse/alligator-py</a></td><td>intermediate</td><td>Cypher Query Language, Turtle, comma-separated values</td><td>Alligator, alligator-py (Q74004218)</td><td>Academic Meta Tool, amt-engine (Q74003194)</td></tr><tr class="output"><td>Chronology (TTL, Cypher, HTML)<br><code>pipe:alligator/chronology</code></td><td>output</td><td>Cypher Query Language, HTML, Turtle</td><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>&ndash;</td></tr></table>
+<h2>Do the file formats fit?</h2>
+<p>A step fits a data store when its tools can read (<code>lp:canRead</code>) respectively write (<code>lp:canWrite</code>) at least one of the formats of the store (<code>dct:format</code>). &ldquo;unknown&rdquo; means that the store or the tools have no file format yet; steps without a registry tool are not checked. The formats of the tools come from the chublets (<code>py/import_chublets.py</code>). The result below was computed when the page was built with the query underneath; it can be run on <a href="../rdf/all.ttl">all.ttl</a>, <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and <a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a> in any SPARQL engine.</p>
+<table><tr><th>Step</th><th>Direction</th><th>Data store</th><th>Tools</th><th>Verdict</th><th>Shared formats</th></tr><tr class="fmt-fits"><td>Alligator, alligator-py (Q74004218)</td><td>reads</td><td>Alligator file (.agt)</td><td>Alligator, alligator-py</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-fits"><td>Alligator, alligator-py (Q74004218)</td><td>writes</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Alligator, alligator-py</td><td><strong>fits</strong></td><td>Cypher Query Language, Turtle, comma-separated values</td></tr><tr class="fmt-fits"><td>alligator-ca (R)</td><td>reads</td><td>Counts and dates (CSV)</td><td>alligator-ca</td><td><strong>fits</strong></td><td>comma-separated values</td></tr><tr class="fmt-fits"><td>alligator-ca (R)</td><td>writes</td><td>Alligator file (.agt)</td><td>alligator-ca</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-fits"><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>reads</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Academic Meta Tool, amt-engine</td><td><strong>fits</strong></td><td>Turtle</td></tr><tr class="fmt-fits"><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>writes</td><td>Chronology (TTL, Cypher, HTML)</td><td>Academic Meta Tool, amt-engine</td><td><strong>fits</strong></td><td>Cypher Query Language, HTML, Turtle</td></tr></table>
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT ?step ?direction ?store ?tools ?verdict ?shared
+WHERE {
+  {
+    SELECT ?step ?direction ?store
+           (GROUP_CONCAT(DISTINCT ?toolName; separator=&quot;, &quot;) AS ?tools)
+           (COUNT(DISTINCT ?storeFormat) AS ?nStore) (COUNT(DISTINCT ?toolFormat) AS ?nTool) (COUNT(DISTINCT ?both) AS ?nBoth)
+           (GROUP_CONCAT(DISTINCT ?bothLabel; separator=&quot;, &quot;) AS ?shared)
+    WHERE {
+      { ?step dfd:fromEntity ?store . BIND(lp:canRead AS ?cap) BIND(&quot;reads&quot; AS ?direction) }
+      UNION
+      { ?step dfd:toEntity ?store . BIND(lp:canWrite AS ?cap) BIND(&quot;writes&quot; AS ?direction) }
+      ?step lp:usesTool ?tool .
+      OPTIONAL { ?store dct:format ?storeFormat }
+      OPTIONAL { ?tool rdfs:label ?tl }
+      BIND(COALESCE(STR(?tl), STR(?tool)) AS ?toolName)
+      OPTIONAL { ?tool ?cap ?toolFormat }
+      OPTIONAL { ?store dct:format ?both . ?tool ?cap ?both . OPTIONAL { ?both rdfs:label ?label } }
+      BIND(COALESCE(STR(?label), STR(?both), &quot;&quot;) AS ?bothLabel)
+    }
+    GROUP BY ?step ?direction ?store
+  }
+  BIND(IF(?nStore = 0 || ?nTool = 0, &quot;unknown&quot;, IF(?nBoth &gt; 0, &quot;fits&quot;, &quot;does not fit&quot;)) AS ?verdict)
+}
+ORDER BY ?step ?direction ?store</pre></details>
+<h3>Which tools can read what a step writes?</h3><table><tr><th>Tool of the pipe</th><th>Format it writes</th><th>Tool that reads it</th></tr><tr><td>Alligator</td><td>Turtle</td><td><a href="https://w3id.org/linkedpipes/tool/H9ASQQT5">Academic Meta Tool</a></td></tr><tr><td>Alligator</td><td>comma-separated values</td><td><a href="https://w3id.org/linkedpipes/tool/K3M9QX7A">alligator-ca</a></td></tr><tr><td>alligator-ca</td><td>Alligator file</td><td><a href="https://w3id.org/linkedpipes/tool/JDAH36PP">Alligator</a></td></tr></table>
+<details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
+PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
+PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
+PREFIX rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt;
+PREFIX rset: &lt;http://rsetools.squirrel.link#&gt;
+PREFIX tool: &lt;https://w3id.org/linkedpipes/tool/&gt;
+
+SELECT DISTINCT ?format ?reader ?name
+WHERE {
+  ?writer lp:canWrite ?fmt .
+  ?reader lp:canRead ?fmt ; rset:name ?name .
+  OPTIONAL { ?fmt rdfs:label ?format }
+  FILTER (?reader != ?writer)
+}
+ORDER BY ?format ?name</pre></details>
+
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card scroll"><img src="../svg/alligator-rdf.svg" alt="RDF model of the pipe Alligator pipe"></div>
-<pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
+<pre class="card scroll">@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
@@ -67,6 +119,9 @@
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/chronology&gt; a dfd:DataStore ;
     rdfs:label &quot;Chronology (TTL, Cypher, HTML)&quot;@en ;
+    dct:format wd:Q114409,
+        wd:Q16834355,
+        wd:Q8811 ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/amt&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; .
 
@@ -82,6 +137,7 @@ pipe:alligator a lp:LinkedPipe ;
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; a dfd:DataStore ;
     rdfs:label &quot;Alligator file (.agt)&quot;@en ;
+    dct:format &lt;https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940&gt; ;
     rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorca&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; .
@@ -89,10 +145,14 @@ pipe:alligator a lp:LinkedPipe ;
 &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; a lp:CSVDataStore,
         dfd:DataStore ;
     rdfs:label &quot;Counts and dates (CSV)&quot;@en ;
+    dct:format wd:Q935809 ;
     rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator-ca&gt; .
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; a dfd:DataStore ;
     rdfs:label &quot;Allen relations (TTL, Cypher, CSV)&quot;@en ;
+    dct:format wd:Q114409,
+        wd:Q16834355,
+        wd:Q935809 ;
     rdfs:seeAlso &lt;https://github.com/n4o-rse/alligator-py&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; .

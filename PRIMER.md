@@ -70,6 +70,8 @@ Eigenschaften, die das Ergebnis haben muss:
 | Wie werden Formate in der Demo angelegt? | Als Items, Instanzen von Q3, mit Wikidata-Twin (P4) wo es einen gibt; Cypher mit dem Twin der Abfragesprache Q16834355, die Alligator-Datei (.agt) ohne Twin. Der Media-Type steht in der Beschreibung | 2026-12-06 |
 | Hat alligator-ca ein chublet? | Ja, Q941, von Hand angelegt (kein Wikidata-Item, kein open-archaeo-Eintrag) | 2026-12-06 |
 | Was liest AMT? | Turtle (RDF), Aussage der Flo | 2026-12-06 |
+| Wie bekommen die Datenspeicher einer Pipe ihre Formate? | Über eine Begleitdatei `docs/pipes_txt/<id>.formats.csv` (Spalten store, format); der Flowchart-Text bleibt unverändert, weil die Website ihn einliest | 2026-12-06 |
+| Wann passt ein Schritt zu einem Datenspeicher? | Wenn die Tools des Schritts zusammen mindestens ein Format des Speichers lesen (lp:canRead) bzw. schreiben (lp:canWrite) können. Ohne Formate an Speicher oder Tools: „unknown“, kein Fehler. Mehrere Tools eines Schritts zählen zusammen (Software und Repository-Eintrag) | 2026-12-06 |
 | Neue Eigenschaften der Ontologie | `lp:canRead` und `lp:canWrite` am Tool, `dct:format` am Datenspeicher; Version 0.5.0 | Vorschlag |
 | Werden Tools ausgeführt? | Nein. „Machine-actionable“ heißt hier beschreiben, finden und prüfen, keine Workflow-Engine | Vorschlag |
 
@@ -100,12 +102,12 @@ Offen: eigener Pfad für die Formatliste ist nicht nötig, solange Formate auf W
 | ID | Schritt | Repo | hängt ab von | Status |
 |---|---|---|---|---|
 | S0 | Festlegungen: Formate, Prüfung, Papers | – | – | erledigt 2026-12-06 |
-| S1 | Inventar: Tools und Datenspeicher aller Pipes mit Formatbedarf | LinkedPipes | – | offen |
+| S1 | Inventar: Tools und Datenspeicher aller Pipes mit Formatbedarf | LinkedPipes | – | offen (S2 bis S6 wurden ohne S1 gemacht, nur für die Alligator-Pipe) |
 | S2 | Formate und Abhängigkeiten der Alligator-Pipe in den chublets eintragen | chublets-wikibase-demo | S1 | erledigt 2026-12-06 |
-| S3 | Ontologie 0.5.0: `lp:canRead`, `lp:canWrite`, `dct:format` am Datenspeicher | LinkedPipes | S0 | offen |
-| S4 | Import erweitern: Formate, Sprache, Lizenz, Abhängigkeiten in die Registry | LinkedPipes | S2, S3 | offen |
-| S5 | Pipe `alligator` annotieren: `dct:format` an den vier Datenspeichern | LinkedPipes | S3 | offen |
-| S6 | Prüfung auf der Pipe-Seite: SPARQL für Kanten und „Wer kann lesen, was X schreibt?“ | LinkedPipes | S4, S5 | offen |
+| S3 | Ontologie 0.5.0: `lp:canRead`, `lp:canWrite`, `dct:format` am Datenspeicher | LinkedPipes | S0 | erledigt 2026-12-06 |
+| S4 | Import erweitern: Formate, Sprache, Lizenz, Abhängigkeiten in die Registry | LinkedPipes | S2, S3 | Formate erledigt 2026-12-06; Sprache, Lizenz, Abhängigkeiten offen |
+| S5 | Pipe `alligator` annotieren: `dct:format` an den vier Datenspeichern | LinkedPipes | S3 | erledigt 2026-12-06 |
+| S6 | Prüfung auf der Pipe-Seite: SPARQL für Kanten und „Wer kann lesen, was X schreibt?“ | LinkedPipes | S4, S5 | erledigt 2026-12-06 (läuft beim Bauen, nicht im Browser) |
 | S7 | Papers: CAA-Ausblick, deRSE26-Abschnitt | CAA, deRSE | S6 | offen |
 | S8 | Läufe als PROV-O-Aktivitäten festhalten (optional) | LinkedPipes | S6 | offen |
 
@@ -160,6 +162,10 @@ Additiv, `lp:CSVDataStore` bleibt. Danach `CHANGELOG.md`, `CITATION.cff` und Ver
 
 **Abnahme:** Ontologie lädt in rdflib ohne Fehler; die Ontologie-Seite (`py/build_ontology_page.py`) zeigt die neuen Eigenschaften; `CHANGELOG.md` nennt sie.
 
+### Erledigt 2026-12-06
+
+`ontology/dfd_lp_ext.ttl`: Klasse `lp:FileFormat`, Eigenschaften `lp:canRead` und `lp:canWrite` (Domain `rset:Tool`), `owl:versionInfo "0.5.0"`; `dct:format` am Datenspeicher ist als Kommentar festgehalten (kein eigenes Axiom, `dct:format` wird nicht neu definiert). Die Registry kennt schon die gröberen Eigenschaften `rset:inputFormat`/`rset:outputFormat` mit Kurzcodes (`rset:CSV`, `rset:TTL`, 53 Aussagen in `linkedpipes.ttl`); sie bleiben, die Ontologie verweist darauf. CHANGELOG nennt 0.5.0 als „unreleased“, `CITATION.cff` und Tag `v0.5.0` kommen erst mit dem Release.
+
 ## S4 — Import erweitern
 
 **Ziel:** `linkedpipes-chublets.ttl` enthält pro Tool `lp:canRead` und `lp:canWrite` aus P145 und P154, dazu Programmiersprache, Lizenz und Abhängigkeiten, wenn vorhanden.
@@ -167,6 +173,10 @@ Additiv, `lp:CSVDataStore` bleibt. Danach `CHANGELOG.md`, `CITATION.cff` und Ver
 `py/import_chublets.py` bekommt die zusätzlichen Properties; Einträge ohne Formate bleiben wie bisher.
 
 **Abnahme:** Zwei Läufe hintereinander ohne Änderung; die Zahl der Tools bleibt 417; mindestens die Tools aus S2 tragen Formate.
+
+### Erledigt 2026-12-06
+
+`py/import_chublets.py` schreibt `lp:canRead`/`lp:canWrite` (zehn Aussagen) und fünf `lp:FileFormat`-Knoten, Wikidata-IRI wenn das Format-Item einen Twin hat (P4), sonst das Item der Demo. Neu: Ein Chublet ohne Wikidata-Item wird einem handgepflegten Tool zugeordnet, wenn dessen Repository dort schon als Link steht; so wird `alligator-ca` (Q941) dem Eintrag `K3M9QX7A` zugeordnet und nicht doppelt angelegt. Die Zahl der neuen Tools bleibt 417, verknüpfte vorhandene Tools sind 4 statt 3. Nur Formate; Sprache, Lizenz und Abhängigkeiten (P109) sind noch nicht übernommen.
 
 ## S5 — Pipe annotieren
 
@@ -176,6 +186,10 @@ Quelle ist `docs/pipes_txt/*.txt` (daraus erzeugt `py/build_pipes.py` die RDF); 
 
 **Abnahme:** `python py/build_pipes.py` zweimal, `git status` sauber; die Turtle-Datei der Pipe zeigt `dct:format` an allen vier Speichern.
 
+### Erledigt 2026-12-06
+
+`docs/pipes_txt/alligator.formats.csv` mit acht Zeilen (counts: CSV; alligatorfile: Alligator-Datei; relations: Turtle, Cypher, CSV; chronology: Turtle, Cypher, HTML). `py/lp_pipes.py` liest die Datei und schreibt `dct:format` an die Speicher. Die JSON-LD-Dateien aller Pipes waren schon vorher nicht reproduzierbar (rdflib sortiert nach Hash); `build_pipes.py` schreibt sie jetzt in fester Reihenfolge, deshalb ändern sich einmalig alle acht Dateien.
+
 ## S6 — Prüfung auf der Pipe-Seite
 
 **Ziel:** Auf der Seite der Pipe erscheinen zwei Abfragen: „Passt jede Kante?“ und „Welche Tools können lesen, was dieser Schritt schreibt?“.
@@ -183,6 +197,10 @@ Quelle ist `docs/pipes_txt/*.txt` (daraus erzeugt `py/build_pipes.py` die RDF); 
 SPARQL im Browser, wie auf der Demo-Seite, ohne Server. Eine Kante ist gültig, wenn das Format des Speichers in `lp:canRead` des nächsten und in `lp:canWrite` des vorigen Tools liegt.
 
 **Abnahme:** Für `alligator` ergeben beide Abfragen die erwartete Antwort; eine absichtlich falsch annotierte Kopie der Pipe wird als Verstoß gemeldet.
+
+### Erledigt 2026-12-06
+
+`py/lp_formats.py` enthält die beiden SPARQL-Abfragen (Kanten, Leser) und läuft mit `python py/lp_formats.py`; Ergebnis für die Alligator-Pipe: 6 von 6 Kanten passen. `python py/lp_formats.py --self-test` meldet die absichtlich falsche Kopie (Allen-Relationen nur als HTML) an den zwei betroffenen Kanten. Die Pipe-Seite zeigt Ergebnis und Abfrage, Leser-Tabelle (Alligator → AMT für Turtle, Alligator → alligator-ca für CSV, alligator-ca → Alligator für die Alligator-Datei) und die Formate in der Tabelle der Speicher. **Abweichung vom Beschluss „im Browser“:** Die Abfragen laufen beim Bauen der Seite mit rdflib, nicht im Browser des Besuchers; die Abfrage steht auf der Seite und lässt sich auf `all.ttl` und den Registry-Dateien in jeder SPARQL-Engine ausführen. Eine Ausführung im Browser (Pyodide wie auf der Demo-Seite) ist nicht gemacht.
 
 ## S7 — Papers
 
@@ -202,6 +220,9 @@ Erst nach S6 entscheiden, ob das für die Papers gebraucht wird.
 
 ## Teil D — Offene Punkte
 
+- Abfragen im Browser ausführbar machen (Pyodide wie bei den Seiten der Demo), oder beim Bau lassen?
+- Alligator wird als Software (Q74004218) und als Repository-Eintrag (alligator-py) geführt, ebenso AMT (amt-engine); die Formate hängen am Chublet und gelten nur für den Software-Eintrag. Die Prüfung zählt beide Einträge eines Schritts zusammen.
+- Die übrigen Pipes (AAA, Ogham, Samian Research …) haben keine Formate; S1 (Inventar) würde zeigen, welche Tools und Speicher dafür fehlen.
 - Gibt es für die vorkommenden Formate (CSV, Turtle, JSON-LD, GeoPackage, TEI/XML …) schon Wikidata-Items mit IANA-Media-Type, oder müssen Items ergänzt werden?
 - Tools ohne chublet (CRAN-Pakete, Web-Dienste): Reicht ein Registry-Eintrag mit Formaten ohne chublet, oder muss zuerst ein chublet angelegt werden?
 - Versionen: Formate können sich je Version eines Tools ändern. Wie bilden wir das ab, ohne das Modell zu überladen?

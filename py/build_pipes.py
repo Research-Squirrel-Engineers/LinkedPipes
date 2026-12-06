@@ -14,12 +14,27 @@ from pathlib import Path
 
 from rdflib import Graph, URIRef, RDF, RDFS, OWL, DCTERMS
 
+import lp_formats as F
 import lp_pipes as L
 
 ROOT = L.ROOT
 PURPLE, GOLD, TEAL, AMBER, INK, MUTED = "#3B1F4A", "#B8862E", "#0f766e", "#fbbf24", "#2b2b2b", "#6b6478"
 FONT = "Fira Sans, Helvetica, Arial, sans-serif"
 NW, NH, GAPX, GAPY, PER_ROW = 150, 96, 34, 70, 8
+
+
+def jsonld(g: Graph) -> str:
+    """JSON-LD in a fixed order (rdflib orders nodes and values by hash, so two runs differ): nodes by @id, keys and values sorted.
+    The order of values in a JSON-LD array carries no meaning, so the graph is the same."""
+    import json
+    data = json.loads(g.serialize(format="json-ld"))
+    nodes = data if isinstance(data, list) else data.get("@graph", [])
+    for node in nodes:
+        for key, val in node.items():
+            if isinstance(val, list):
+                node[key] = sorted(val, key=lambda v: json.dumps(v, sort_keys=True))
+    nodes.sort(key=lambda n: str(n.get("@id", "")))
+    return json.dumps(data, indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
 def esc(s) -> str:
@@ -154,6 +169,31 @@ def local(g: Graph, u) -> str:
     return str(next(g.objects(u, RDFS.label), short(u)))
 
 
+def format_section(p: L.Pipe, g: Graph, reg: Graph) -> str:
+    """Do the file formats fit? Result of the SPARQL query in lp_formats.py, run when the page is built."""
+    if not F.has_formats(p.id):
+        return ""
+    full = g + reg
+    rows = []
+    for r in F.edges(full):
+        verdict = {"fits": "fits", "unknown": "unknown", "does not fit": "does not fit"}[r["verdict"]]
+        label = lambda u: esc(str(next(full.objects(URIRef(u), RDFS.label), u.split("/")[-1])))
+        rows.append(f'<tr class="fmt-{verdict.replace(" ", "-")}"><td>{label(r["step"])}</td><td>{r["direction"]}</td><td>{label(r["store"])}</td><td>{esc(r["tools"])}</td>'
+                    f'<td><strong>{verdict}</strong></td><td>{esc(r["shared"]) or "&ndash;"}</td></tr>')
+    reads = []
+    for t in sorted(set(full.objects(None, L.LP.usesTool)) & set(full.subjects(L.LP.canWrite, None)), key=str):
+        for r in F.readers(full, t):
+            reads.append(f"<tr><td>{esc(str(next(reg.objects(t, L.RSET.name), short(t))))}</td><td>{esc(r['format'])}</td><td>{a(r['reader'], r['name'])}</td></tr>")
+    reads_block = (f'<h3>Which tools can read what a step writes?</h3><table><tr><th>Tool of the pipe</th><th>Format it writes</th><th>Tool that reads it</th></tr>{"".join(reads)}</table>' if reads else "")
+    return f"""<h2>Do the file formats fit?</h2>
+<p>A step fits a data store when its tools can read (<code>lp:canRead</code>) respectively write (<code>lp:canWrite</code>) at least one of the formats of the store (<code>dct:format</code>). &ldquo;unknown&rdquo; means that the store or the tools have no file format yet; steps without a registry tool are not checked. The formats of the tools come from the chublets (<code>py/import_chublets.py</code>). The result below was computed when the page was built with the query underneath; it can be run on <a href="../rdf/all.ttl">all.ttl</a>, <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and <a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a> in any SPARQL engine.</p>
+<table><tr><th>Step</th><th>Direction</th><th>Data store</th><th>Tools</th><th>Verdict</th><th>Shared formats</th></tr>{"".join(rows)}</table>
+<details><summary>SPARQL query</summary><pre class="card scroll">{esc(F.EDGES.strip())}</pre></details>
+{reads_block}
+<details><summary>SPARQL query</summary><pre class="card scroll">{esc(F.READERS.strip())}</pre></details>
+"""
+
+
 def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
     uri = L.PIPE[p.id]
     label, desc = L.PIPES.get(p.id, (p.id, ""))
@@ -184,7 +224,8 @@ def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
         made = ", ".join(esc(local(g, s)) for s in g.subjects(L.DFD.toEntity, u)) or "&ndash;"
         used = ", ".join(esc(local(g, s)) for s in g.subjects(L.DFD.fromEntity, u)) or "&ndash;"
         extra = "".join(f" {a(o)}" for o in g.objects(u, RDFS.seeAlso))
-        srows.append(f'<tr class="{role[nid]}"><td>{esc(local(g, u))}<br><code>{esc(short(u))}</code>{extra}</td><td>{role[nid]}</td><td>{made}</td><td>{used}</td></tr>')
+        fmts = ", ".join(sorted(esc(str(next(reg.objects(f, RDFS.label), short(f)))) for f in g.objects(u, L.DCTERMS.format))) or "&ndash;"
+        srows.append(f'<tr class="{role[nid]}"><td>{esc(local(g, u))}<br><code>{esc(short(u))}</code>{extra}</td><td>{role[nid]}</td><td>{fmts}</td><td>{made}</td><td>{used}</td></tr>')
     ins = ", ".join(esc(local(g, o)) for o in g.objects(uri, L.LP.hasInput))
     outs = ", ".join(esc(local(g, o)) for o in g.objects(uri, L.LP.hasOutput))
     warn = "".join(f"<li>{esc(w)}</li>" for w in p.warnings)
@@ -212,8 +253,9 @@ def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 {''.join(rows)}</table>
 <h2>Data stores</h2>
-<table><tr><th>Data store</th><th>Role in the pipe</th><th>Written by</th><th>Read by</th></tr>
+<table><tr><th>Data store</th><th>Role in the pipe</th><th>File formats (dct:format)</th><th>Written by</th><th>Read by</th></tr>
 {''.join(srows)}</table>
+{format_section(p, g, reg)}
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card scroll"><img src="../svg/{p.id}-rdf.svg" alt="RDF model of the pipe {esc(label)}"></div>
@@ -252,10 +294,14 @@ def tools_page(reg: Graph, graphs: dict[str, Graph]) -> str:
         links = " &middot; ".join(a(u, re.sub(r"^https?://(www\.)?", "", u)[:48]) for u in get(L.RSET.link))
         see = " &middot; ".join(a(u, short(u) if str(u).startswith(str(L.TOOL)) else re.sub(r"^https?://(www\.)?", "", str(u))[:40]) for u in reg.objects(t, RDFS.seeAlso))
         fmt = lambda p: ", ".join(sorted(x.split("#")[-1] for x in get(p))) or "&ndash;"
+        lab = lambda f: str(next(reg.objects(f, RDFS.label), short(f)))
+        reads_w = ", ".join(sorted(lab(f) for f in reg.objects(t, L.LP.canRead)))
+        writes_w = ", ".join(sorted(lab(f) for f in reg.objects(t, L.LP.canWrite)))
+        chb = (f"<br>reads (chublet): {esc(reads_w)}" if reads_w else "") + (f"<br>writes (chublet): {esc(writes_w)}" if writes_w else "")
         pipes = " &middot; ".join(f'<a href="../pipe/{p}.html">{esc(L.PIPES.get(p, (p,))[0])}</a>' for p in sorted(set(used.get(t, [])))) or "&ndash;"
         items.append(f'''<tr id="{tid}"><td><strong>{esc(name)}</strong><br><code>tool:{tid}</code></td><td>{esc((get(L.RSET.description) or [""])[0])}</td>
 <td>{" ".join(wd) or "&ndash;"}</td><td>{links or "&ndash;"}{("<br>see also: " + see) if see else ""}</td>
-<td>in: {fmt(L.RSET.inputFormat)}<br>out: {fmt(L.RSET.outputFormat)}</td><td>{pipes}</td></tr>''')
+<td>in: {fmt(L.RSET.inputFormat)}<br>out: {fmt(L.RSET.outputFormat)}{chb}</td><td>{pipes}</td></tr>''')
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linked Pipes: tool registry</title>
 <link rel="stylesheet" href="../style.css"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
@@ -295,7 +341,7 @@ def main() -> None:
         g = L.to_graph(p, reg); graphs[pid] = g
         ttl = g.serialize(format="turtle")
         (docs / "rdf" / f"{pid}.ttl").write_text(ttl, encoding="utf8")
-        (docs / "rdf" / f"{pid}.jsonld").write_text(g.serialize(format="json-ld", indent=2), encoding="utf8")
+        (docs / "rdf" / f"{pid}.jsonld").write_text(jsonld(g), encoding="utf8")
         (docs / "svg" / f"{pid}.svg").write_text(pipe_svg(p, g), encoding="utf8")
         (docs / "svg" / f"{pid}-rdf.svg").write_text(rdf_svg(p, g), encoding="utf8")
         (docs / "pipe" / f"{pid}.html").write_text(page(p, g, reg, ttl, ids), encoding="utf8")

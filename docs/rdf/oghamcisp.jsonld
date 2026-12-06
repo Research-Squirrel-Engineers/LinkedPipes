@@ -1,105 +1,65 @@
 [
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb",
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
+      "http://linkedpipes.xyz/ontology/LinkedPipe"
     ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
+    "http://linkedpipes.xyz/ontology/hasInput": [
       {
-        "@language": "en",
-        "@value": "RDF4J SPARQL Repository"
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess"
       }
     ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
+    "http://linkedpipes.xyz/ontology/hasOutput": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/images"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/members": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer"
+      },
       {
         "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      },
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/ttl"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "4"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "RDF4J Import"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/ttl"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "QGIS Vector Layer"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint"
+      },
       {
         "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin"
       }
     ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult"
+        "@language": "en",
+        "@value": "From the CISP MS Access database through PostGIS to Turtle, an RDF4J endpoint and QGIS."
       }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/ttl",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Ogham TTL"
+        "@value": "Ogham CISP"
       }
     ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
+    "http://xmlns.com/foaf/0.1/page": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csv"
+        "@id": "https://linkedpipes.xyz/pipe/oghamcisp.html"
       }
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint",
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip",
     "@type": [
       "http://linkedpipes.xyz/ontology/Script"
     ],
@@ -111,95 +71,46 @@
     "http://linkedpipes.xyz/ontology/pipeindex": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "5"
+        "@value": "0"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "RDF4J SPARQL Endpoint"
+        "@value": "Bullzip"
       }
     ],
     "https://w3id.org/dfd/1.0.0/fromEntity": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb"
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess"
       }
     ],
     "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "CISP MS Access Database"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "6"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/usesTool": [
-      {
-        "@id": "https://w3id.org/linkedpipes/tool/IV2WF71Z"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "SPARQLing Unicorn QGIS Plugin"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Ogham PostGIS Database"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csv",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Ogham CSV"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb"
       }
     ]
   },
@@ -237,87 +148,6 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "SQL File"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
-    ],
-    "http://linkedpipes.xyz/ontology/hasInput": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/hasOutput": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/images"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/members": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "From the CISP MS Access database through PostGIS to Turtle, an RDF4J endpoint and QGIS."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Ogham CISP"
-      }
-    ],
-    "http://xmlns.com/foaf/0.1/page": [
-      {
-        "@id": "https://linkedpipes.xyz/pipe/oghamcisp.html"
-      }
-    ]
-  },
-  {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/images",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
@@ -340,25 +170,36 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csv",
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore",
-      "http://linkedpipes.xyz/ontology/CSVDataStore"
+      "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Ogham CSV"
+        "@value": "CISP MS Access Database"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Ogham PostGIS Database"
       }
     ],
     "http://www.w3.org/ns/prov#wasAttributedTo": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv"
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis"
       }
     ],
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb"
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile"
       }
     ]
   },
@@ -462,7 +303,51 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip",
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "QGIS Vector Layer"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "RDF4J SPARQL Repository"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/ttl"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport",
     "@type": [
       "http://linkedpipes.xyz/ontology/Script"
     ],
@@ -474,23 +359,56 @@
     "http://linkedpipes.xyz/ontology/pipeindex": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "0"
+        "@value": "4"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Bullzip"
+        "@value": "RDF4J Import"
       }
     ],
     "https://w3id.org/dfd/1.0.0/fromEntity": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess"
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/ttl"
       }
     ],
     "https://w3id.org/dfd/1.0.0/toEntity": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile"
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "5"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "RDF4J SPARQL Endpoint"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult"
       }
     ]
   },
@@ -513,6 +431,88 @@
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "6"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "https://w3id.org/linkedpipes/tool/IV2WF71Z"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "SPARQLing Unicorn QGIS Plugin"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "SQL File"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/ttl",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Ogham TTL"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamcisp/csv"
       }
     ]
   }

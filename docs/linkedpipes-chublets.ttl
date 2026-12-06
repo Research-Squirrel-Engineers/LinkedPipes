@@ -2,9 +2,11 @@
 # https://n4o-rse.github.io/chublets-wikibase-demo/; do not edit by hand. Licence: CC0 1.0.
 
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix lp: <http://linkedpipes.xyz/ontology/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rset: <http://rsetools.squirrel.link#> .
 @prefix tool: <https://w3id.org/linkedpipes/tool/> .
+@prefix wd: <http://www.wikidata.org/entity/> .
 
 tool:01B4QI48 a rset:Tool ;
     rdfs:label "ArkGrid" ;
@@ -2056,7 +2058,11 @@ tool:H8Y2JE4L a rset:Tool ;
     rset:name "Archaeological_Catalogue_from_CSV_Spreadsheet" ;
     rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q888> .
 
-tool:H9ASQQT5 rset:link <https://n4o-rse.github.io/chublets-wikibase-demo/Q358.html> ;
+tool:H9ASQQT5 lp:canRead wd:Q114409 ;
+    lp:canWrite wd:Q114409,
+        wd:Q16834355,
+        wd:Q8811 ;
+    rset:link <https://n4o-rse.github.io/chublets-wikibase-demo/Q358.html> ;
     rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q358> .
 
 tool:HB09HMHB a rset:Tool ;
@@ -2336,7 +2342,11 @@ tool:JCZJQQEI a rset:Tool ;
     rset:name "Seriation" ;
     rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q189> .
 
-tool:JDAH36PP rset:link <https://n4o-rse.github.io/chublets-wikibase-demo/Q359.html> ;
+tool:JDAH36PP lp:canRead <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
+    lp:canWrite wd:Q114409,
+        wd:Q16834355,
+        wd:Q935809 ;
+    rset:link <https://n4o-rse.github.io/chublets-wikibase-demo/Q359.html> ;
     rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q359> .
 
 tool:JDCKJGMZ a rset:Tool ;
@@ -2441,6 +2451,11 @@ tool:K0FQQSL9 a rset:Tool ;
         <https://open-archaeo.info/post/quantum-archeo/> ;
     rset:name "quantum-archeo" ;
     rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q925> .
+
+tool:K3M9QX7A lp:canRead wd:Q935809 ;
+    lp:canWrite <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
+    rset:link <https://n4o-rse.github.io/chublets-wikibase-demo/Q941.html> ;
+    rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q941> .
 
 tool:K5ZVJYU1 a rset:Tool ;
     rdfs:label "chronochrt" ;
@@ -4280,4 +4295,23 @@ tool:ZYC7SKDM a rset:Tool ;
         <https://open-archaeo.info/post/chartool/> ;
     rset:name "CharTool" ;
     rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q617> .
+
+wd:Q8811 a lp:FileFormat ;
+    rdfs:label "HTML"@en ;
+    rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q938> .
+
+wd:Q16834355 a lp:FileFormat ;
+    rdfs:label "Cypher Query Language"@en ;
+    rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q939> .
+
+wd:Q935809 a lp:FileFormat ;
+    rdfs:label "comma-separated values"@en ;
+    rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q936> .
+
+<https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat ;
+    rdfs:label "Alligator file"@en .
+
+wd:Q114409 a lp:FileFormat ;
+    rdfs:label "Turtle"@en ;
+    rdfs:seeAlso <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q937> .
 

@@ -1,9 +1,132 @@
 [
   {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/LinkedPipe"
+    ],
+    "http://linkedpipes.xyz/ontology/hasInput": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/book"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/hasOutput": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/images"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/members": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/rscript"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "From the printed CIIC book through CSV and PostGIS to analyses in R."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Ogham CIIC"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/page": [
+      {
+        "@id": "https://linkedpipes.xyz/pipe/oghamciic.html"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/book",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "CIIC Book by Macalister"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#sameAs": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q70256237"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "0"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Manual digitization process"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/book"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsv"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csv",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "CIIC CSV"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsv"
+      }
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csv2",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore",
-      "http://linkedpipes.xyz/ontology/CSVDataStore"
+      "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
@@ -19,28 +142,6 @@
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "PostGIS Ogham Database"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csv"
       }
     ]
   },
@@ -78,6 +179,61 @@
     ]
   },
   {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsv",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "CIIC Google Spreadsheet"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/book"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "1"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Google Spreadsheet to CSV Export"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsv"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csv"
+      }
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/images",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
@@ -100,25 +256,24 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csv",
+    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/postgisogham",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore",
-      "http://linkedpipes.xyz/ontology/CSVDataStore"
+      "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "CIIC CSV"
+        "@value": "PostGIS Ogham Database"
       }
     ],
     "http://www.w3.org/ns/prov#wasAttributedTo": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv"
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis"
       }
     ],
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsv"
+        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csv"
       }
     ]
   },
@@ -185,161 +340,6 @@
     "https://w3id.org/dfd/1.0.0/toEntity": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/images"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "0"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Manual digitization process"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/book"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsv"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "1"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Google Spreadsheet to CSV Export"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsv"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csv"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsv",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "CIIC Google Spreadsheet"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/book"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/book",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "CIIC Book by Macalister"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#sameAs": [
-      {
-        "@id": "http://www.wikidata.org/entity/Q70256237"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/oghamciic",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
-    ],
-    "http://linkedpipes.xyz/ontology/hasInput": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/book"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/hasOutput": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/images"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/members": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/booktocsv"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/gcsvtocsv"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/csvtopostgis"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/postgistocsv"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/oghamciic/rscript"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "From the printed CIIC book through CSV and PostGIS to analyses in R."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Ogham CIIC"
-      }
-    ],
-    "http://xmlns.com/foaf/0.1/page": [
-      {
-        "@id": "https://linkedpipes.xyz/pipe/oghamciic.html"
       }
     ]
   }

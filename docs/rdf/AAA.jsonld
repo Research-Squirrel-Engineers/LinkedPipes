@@ -1,19 +1,48 @@
 [
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/AAA/statisticaldata",
+    "@id": "https://w3id.org/linkedpipes/pipe/AAA",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore",
-      "http://linkedpipes.xyz/ontology/CSVDataStore"
+      "http://linkedpipes.xyz/ontology/LinkedPipe"
+    ],
+    "http://linkedpipes.xyz/ontology/hasInput": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/statisticaldata"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/hasOutput": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/amtrdf"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/members": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligator"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorca"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/amt"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Alligator and the Academic Meta Tool: from statistical data to an RDF chronology."
+      }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Statistical data (CSV)"
+        "@value": "AAA pipe"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+    "http://xmlns.com/foaf/0.1/page": [
       {
-        "@id": "https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv"
+        "@id": "https://linkedpipes.xyz/pipe/AAA.html"
       }
     ]
   },
@@ -61,76 +90,45 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/AAA",
+    "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorca",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/Script"
     ],
-    "http://linkedpipes.xyz/ontology/hasInput": [
+    "http://linkedpipes.xyz/ontology/partOf": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/statisticaldata"
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA"
       }
     ],
-    "http://linkedpipes.xyz/ontology/hasOutput": [
+    "http://linkedpipes.xyz/ontology/pipeindex": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/amtrdf"
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "0"
       }
     ],
-    "http://linkedpipes.xyz/ontology/members": [
+    "http://linkedpipes.xyz/ontology/usesTool": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorca"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligator"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/amt"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatortoamt"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Alligator and the Academic Meta Tool: from statistical data to an RDF chronology."
+        "@id": "https://w3id.org/linkedpipes/tool/K3M9QX7A"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "AAA pipe"
-      }
-    ],
-    "http://xmlns.com/foaf/0.1/page": [
-      {
-        "@id": "https://linkedpipes.xyz/pipe/AAA.html"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/AAA/amtrdf",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "AMT RDF"
+        "@value": "Alligator-CA Tool"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl"
+        "@id": "https://github.com/RGZM/alligator-ca"
       }
     ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/amt"
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/statisticaldata"
       }
     ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+    "https://w3id.org/dfd/1.0.0/toEntity": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf"
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorfile"
       }
     ]
   },
@@ -158,6 +156,33 @@
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/AAA/statisticaldata"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Alligator RDF"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligator"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorfile"
       }
     ]
   },
@@ -233,57 +258,14 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorca",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "0"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/usesTool": [
-      {
-        "@id": "https://w3id.org/linkedpipes/tool/K3M9QX7A"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Alligator-CA Tool"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://github.com/RGZM/alligator-ca"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/statisticaldata"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorfile"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf",
+    "@id": "https://w3id.org/linkedpipes/pipe/AAA/amtrdf",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Alligator RDF"
+        "@value": "AMT RDF"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
@@ -293,12 +275,30 @@
     ],
     "http://www.w3.org/ns/prov#wasAttributedTo": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligator"
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/amt"
       }
     ],
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorfile"
+        "@id": "https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/AAA/statisticaldata",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Statistical data (CSV)"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv"
       }
     ]
   }

@@ -12,9 +12,12 @@ A <span class="cls">lp:LinkedPipe</span> is a workflow whose steps (<span class=
 Ontology files: <a href="ontology/dfd_lp_ext.ttl">dfd_lp_ext.ttl</a> (header), the first version <a href="ontologydraft.ttl">ontologydraft.ttl</a>.</p></div>
 <h2>Classes</h2><table><tr><th>Class</th><th>Subclass of</th></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/CSVDataStore">lp:CSVDataStore</a></td><td><a href="https://w3id.org/dfd/1.0.0/DataStore">dfd:DataStore</a></td></tr>
+<tr><td><a href="http://linkedpipes.xyz/ontology/FileFormat">lp:FileFormat</a></td><td>&ndash;</td></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/LinkedPipe">lp:LinkedPipe</a></td><td>&ndash;</td></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/Script">lp:Script</a></td><td><a href="http://www.w3.org/ns/prov#Agent">prov:Agent</a></td></tr></table>
 <h2>Object properties</h2><table><tr><th>Property</th><th>Domain</th><th>Range</th></tr>
+<tr><td><a href="http://linkedpipes.xyz/ontology/canRead">lp:canRead</a></td><td><a href="http://rsetools.squirrel.link#Tool">http://rsetools.squirrel.link#Tool</a></td><td><a href="http://linkedpipes.xyz/ontology/FileFormat">lp:FileFormat</a></td></tr>
+<tr><td><a href="http://linkedpipes.xyz/ontology/canWrite">lp:canWrite</a></td><td><a href="http://rsetools.squirrel.link#Tool">http://rsetools.squirrel.link#Tool</a></td><td><a href="http://linkedpipes.xyz/ontology/FileFormat">lp:FileFormat</a></td></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/hasInput">lp:hasInput</a></td><td><a href="http://linkedpipes.xyz/ontology/LinkedPipe">lp:LinkedPipe</a></td><td><a href="https://w3id.org/dfd/1.0.0/DataStore">dfd:DataStore</a></td></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/hasOutput">lp:hasOutput</a></td><td><a href="http://linkedpipes.xyz/ontology/LinkedPipe">lp:LinkedPipe</a></td><td><a href="https://w3id.org/dfd/1.0.0/DataStore">dfd:DataStore</a></td></tr>
 <tr><td><a href="http://linkedpipes.xyz/ontology/members">lp:members</a></td><td><a href="http://linkedpipes.xyz/ontology/LinkedPipe">lp:LinkedPipe</a></td><td><a href="http://linkedpipes.xyz/ontology/Script">lp:Script</a></td></tr>
@@ -29,7 +32,8 @@ Ontology files: <a href="ontology/dfd_lp_ext.ttl">dfd_lp_ext.ttl</a> (header), t
 <tr><td>0</td><td>alligator-ca (R)</td><td>Counts and dates (CSV)</td><td>Alligator file (.agt)</td><td>&ndash;</td></tr>
 <tr><td>1</td><td>Alligator, alligator-py (Q74004218)</td><td>Alligator file (.agt)</td><td>Allen relations (TTL, Cypher, CSV)</td><td><a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a></td></tr>
 <tr><td>2</td><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Chronology (TTL, Cypher, HTML)</td><td><a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a></td></tr></table>
-<pre class="card" style="overflow-x:auto">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
+<pre class="card" style="overflow-x:auto">@prefix dct: &lt;http://purl.org/dc/terms/&gt; .
+@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
@@ -71,6 +75,9 @@ Ontology files: <a href="ontology/dfd_lp_ext.ttl">dfd_lp_ext.ttl</a> (header), t
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/chronology&gt; a dfd:DataStore ;
     rdfs:label &quot;Chronology (TTL, Cypher, HTML)&quot;@en ;
+    dct:format wd:Q114409,
+        wd:Q16834355,
+        wd:Q8811 ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/amt&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; .
 
@@ -86,6 +93,7 @@ pipe:alligator a lp:LinkedPipe ;
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; a dfd:DataStore ;
     rdfs:label &quot;Alligator file (.agt)&quot;@en ;
+    dct:format &lt;https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940&gt; ;
     rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorca&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; .
@@ -93,10 +101,14 @@ pipe:alligator a lp:LinkedPipe ;
 &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; a lp:CSVDataStore,
         dfd:DataStore ;
     rdfs:label &quot;Counts and dates (CSV)&quot;@en ;
+    dct:format wd:Q935809 ;
     rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator-ca&gt; .
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; a dfd:DataStore ;
     rdfs:label &quot;Allen relations (TTL, Cypher, CSV)&quot;@en ;
+    dct:format wd:Q114409,
+        wd:Q16834355,
+        wd:Q935809 ;
     rdfs:seeAlso &lt;https://github.com/n4o-rse/alligator-py&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; .

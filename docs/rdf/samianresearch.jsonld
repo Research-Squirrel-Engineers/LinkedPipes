@@ -1,35 +1,60 @@
 [
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch",
+    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch",
     "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
+      "http://linkedpipes.xyz/ontology/LinkedPipe"
     ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
+    "http://linkedpipes.xyz/ontology/hasInput": [
       {
-        "@language": "en",
-        "@value": "Samian Research Database"
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch"
       }
     ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+    "http://linkedpipes.xyz/ontology/hasOutput": [
       {
-        "@id": "https://www.rgzm.de/samian"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/wikidata",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb"
+      },
       {
-        "@language": "en",
-        "@value": "WikiProject Linked Open Samian Ware"
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/wikidata"
       }
     ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
+    "http://linkedpipes.xyz/ontology/members": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/cond"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/python"
+      },
       {
         "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/qs"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/userinput"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "From the Samian Research database through views and Python to Linked Open Data."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Samian Research"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/page": [
+      {
+        "@id": "https://linkedpipes.xyz/pipe/samianresearch.html"
       }
     ]
   },
@@ -73,10 +98,10 @@
     ],
     "http://linkedpipes.xyz/ontology/next": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j"
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/qs"
       },
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/qs"
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j"
       }
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
@@ -109,6 +134,61 @@
     ]
   },
   {
+    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/csvs",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/CSVDataStore",
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Samian Research CSVs"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://www1.rgzm.de/ips/lod/"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/views"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/lod",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Linked Open Samian Ware"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/RGZM/samian-lod/tree/main/data"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/python"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/csvs"
+      }
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
@@ -131,61 +211,35 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch",
+    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv",
     "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
+      "http://linkedpipes.xyz/ontology/Script"
     ],
-    "http://linkedpipes.xyz/ontology/hasInput": [
+    "http://linkedpipes.xyz/ontology/partOf": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch"
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch"
       }
     ],
-    "http://linkedpipes.xyz/ontology/hasOutput": [
+    "http://linkedpipes.xyz/ontology/pipeindex": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/wikidata"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/members": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/userinput"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/python"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/cond"
-      },
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/qs"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "From the Samian Research database through views and Python to Linked Open Data."
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "2"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Samian Research"
+        "@value": "POSTGIS to CSV Export"
       }
     ],
-    "http://xmlns.com/foaf/0.1/page": [
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
       {
-        "@id": "https://linkedpipes.xyz/pipe/samianresearch.html"
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/views"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/csvs"
       }
     ]
   },
@@ -228,6 +282,39 @@
     ]
   },
   {
+    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/qs",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "6"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "QuickStatements 2 (Q29032512)"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#sameAs": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q29032512"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/wikidata"
+      }
+    ]
+  },
+  {
     "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
@@ -250,90 +337,19 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/lod",
+    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Linked Open Samian Ware"
+        "@value": "Samian Research Database"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "https://github.com/RGZM/samian-lod/tree/main/data"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/python"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/csvs"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/csvs",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore",
-      "http://linkedpipes.xyz/ontology/CSVDataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Samian Research CSVs"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://www1.rgzm.de/ips/lod/"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/views"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/userinput",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "0"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "User Community Input"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb"
+        "@id": "https://www.rgzm.de/samian"
       }
     ]
   },
@@ -371,7 +387,7 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv",
+    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/userinput",
     "@type": [
       "http://linkedpipes.xyz/ontology/Script"
     ],
@@ -383,56 +399,23 @@
     "http://linkedpipes.xyz/ontology/pipeindex": [
       {
         "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "2"
+        "@value": "0"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "POSTGIS to CSV Export"
+        "@value": "User Community Input"
       }
     ],
     "https://w3id.org/dfd/1.0.0/fromEntity": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/views"
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch"
       }
     ],
     "https://w3id.org/dfd/1.0.0/toEntity": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/csvs"
-      }
-    ]
-  },
-  {
-    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/qs",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "6"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "QuickStatements 2 (Q29032512)"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#sameAs": [
-      {
-        "@id": "http://www.wikidata.org/entity/Q29032512"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/wikidata"
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb"
       }
     ]
   },
@@ -455,6 +438,23 @@
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
         "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/wikidata",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "WikiProject Linked Open Samian Ware"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/samianresearch/qs"
       }
     ]
   }

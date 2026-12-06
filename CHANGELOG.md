@@ -4,6 +4,19 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 (tags `v0.1.0` to `v0.3.0` point to the last commit of each phase); the format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.0] - unreleased
+
+### Added
+- Machine-actionable pipes: the ontology knows file formats (`lp:FileFormat`), the formats a tool can read and write (`lp:canRead`, `lp:canWrite`) and the formats of a data store (`dct:format`).
+- `py/import_chublets.py` takes the readable and writable file formats from the chublets (properties P145 and P154) into the registry; a chublet without a Wikidata item is assigned to a hand-kept tool by its source code repository (alligator-ca).
+- `docs/pipes_txt/<id>.formats.csv` gives the data stores of a pipe their file formats (first for the Alligator pipe).
+- `py/lp_formats.py` checks every step against the stores it reads and writes (SPARQL query over the pipe and the registry); the pipe pages show the result and the query, and answer which tools can read what a step writes. `python py/lp_formats.py --self-test` shows that a wrong copy of the pipe is reported.
+- The tool registry page shows the formats taken from the chublets.
+
+### Changed
+- The JSON-LD files of the pipes are written in a fixed order (nodes by `@id`, values sorted): two builds give the same files. The graph is the same.
+- The redirects of `https://w3id.org/linkedpipes/` are active (pull request merged, tested 2026-12-06).
+
 ## [0.4.0] - 2026-12-06
 
 ### Added

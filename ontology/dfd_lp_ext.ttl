@@ -7,11 +7,13 @@
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix prov: <http://www.w3.org/ns/prov#> .
 @prefix dfd: <https://w3id.org/dfd/1.0.0/> .
+@prefix dct: <http://purl.org/dc/terms/> .
 @prefix rset: <http://rsetools.squirrel.link#> .
 @base <http://linkedpipes.xyz/ontology/> .
 
 <http://linkedpipes.xyz/ontology/> rdf:type owl:Ontology ;
     owl:versionIRI <http://linkedpipes.xyz/ontology/> ;
+    owl:versionInfo "0.5.0" ;
     owl:imports <http://www.w3.org/ns/prov-o-20130430> , <https://w3id.org/dfd/1.0.0> ;
     <http://purl.org/dc/elements/1.1/description> "The Linked Pipes Ontology is based on the DFD Ontology"@en ;
     rdfs:comment "Extension of the Data Flow Diagram (DFD) ontology and PROV-O for research workflows: a pipe is made of steps that read from and write to data stores, and every step can point to the tool it uses."@en ;
@@ -35,9 +37,22 @@
     rdfs:label "CSV data store"@en ;
     rdfs:comment "A data store that holds tabular data in CSV."@en .
 
+
+:FileFormat rdf:type owl:Class ;
+    rdfs:label "File format"@en ;
+    rdfs:comment "A file format that a tool can read or write and that a data store can hold. It is identified by its Wikidata item (for example wd:Q114409, Turtle); a format without a Wikidata item is identified by its item in the chublets static copy (https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q<n>)."@en .
+
 #################################################################
 #    Object Properties
 #################################################################
+
+:canRead rdf:type owl:ObjectProperty ;
+    rdfs:domain rset:Tool ; rdfs:range :FileFormat ;
+    rdfs:label "can read"@en ; rdfs:comment "A file format the tool reads. Taken from the chublet (readable file format) by py/import_chublets.py. Finer than the older rset:inputFormat, which names formats by a short code (rset:CSV)."@en .
+
+:canWrite rdf:type owl:ObjectProperty ;
+    rdfs:domain rset:Tool ; rdfs:range :FileFormat ;
+    rdfs:label "can write"@en ; rdfs:comment "A file format the tool writes. Taken from the chublet (writable file format) by py/import_chublets.py. Finer than the older rset:outputFormat."@en .
 
 :partOf rdf:type owl:ObjectProperty ;
     rdfs:domain :Script ; rdfs:range :LinkedPipe ; owl:inverseOf :members ;
@@ -62,6 +77,13 @@
 :hasOutput rdf:type owl:ObjectProperty ;
     rdfs:domain :LinkedPipe ; rdfs:range dfd:DataStore ;
     rdfs:label "has output"@en ; rdfs:comment "A data store that comes out of the pipe: no step of the pipe reads from it."@en .
+
+#################################################################
+#    Annotation use of Dublin Core terms
+#################################################################
+# dct:format on a dfd:DataStore: the file formats (lp:FileFormat) in which the store is held. Several values mean that the store is available in
+# each of them. A step reading from or writing to the store fits the store when the tool it uses can read (lp:canRead) respectively write
+# (lp:canWrite) at least one of these formats; py/lp_formats.py and the pipe pages check this.
 
 #################################################################
 #    Data properties
