@@ -16,7 +16,7 @@
 <tr><th>Download</th><td><a href="../rdf/alligator.ttl">Turtle</a> &middot; <a href="../rdf/alligator.jsonld">JSON-LD</a> &middot; <a href="../svg/alligator.svg">graphic (SVG)</a> &middot; <a href="../svg/alligator-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/alligator.txt">source text</a></td></tr></table></div>
 
 <h2>The pipe</h2><div class="card fsbox" id="box-alligator"><img src="../svg/alligator.svg" alt="Graphic of the pipe Alligator pipe"></div>
-<p class="sub">Download: <a href="../svg/alligator.svg" download="alligator.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator.svg" data-name="alligator.png" title="PNG of alligator">PNG</button> <button class="fs" data-target="#box-alligator">Fullscreen</button></p>
+<p class="sub">Download: <a class="btn" href="../svg/alligator.svg" download="alligator.svg">SVG</a> <button class="png" data-svg="../svg/alligator.svg" data-name="alligator.png" title="PNG of alligator">PNG</button> <button class="fs" data-target="#box-alligator">Fullscreen</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>alligator-ca (R)<br><code>pipe:alligator/alligatorca</code></td><td><a href="../tools/index.html#K3M9QX7A">alligator-ca</a></td><td>Counts and dates (CSV)</td><td>Alligator file (.agt)</td></tr><tr><td>1</td><td>Alligator, alligator-py (Q74004218)<br><code>pipe:alligator/alligator</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)<br><a href="../tools/index.html#P8T2WD5C">alligator-py</a></td><td>Alligator file (.agt)</td><td>Allen relations (TTL, Cypher, CSV)</td></tr><tr><td>2</td><td>Academic Meta Tool, amt-engine (Q74003194)<br><code>pipe:alligator/amt</code></td><td><a href="../tools/index.html#E6N4HV2B">amt-engine</a><br><a href="../tools/index.html#H9ASQQT5">Academic Meta Tool</a> (<a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a>)</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Chronology (TTL, Cypher, HTML)</td></tr></table>
@@ -77,7 +77,7 @@ ORDER BY ?format ?name</pre></details>
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card fsbox" id="box-alligator-rdf"><img src="../svg/alligator-rdf.svg" alt="RDF model of the pipe Alligator pipe"></div>
-<p class="sub">Download: <a href="../svg/alligator-rdf.svg" download="alligator-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/alligator-rdf.svg" data-name="alligator-rdf.png" title="PNG of alligator (RDF model)">PNG</button> <button class="fs" data-target="#box-alligator-rdf">Fullscreen</button></p>
+<p class="sub">Download: <a class="btn" href="../svg/alligator-rdf.svg" download="alligator-rdf.svg">SVG</a> <button class="png" data-svg="../svg/alligator-rdf.svg" data-name="alligator-rdf.png" title="PNG of alligator (RDF model)">PNG</button> <button class="fs" data-target="#box-alligator-rdf">Fullscreen</button></p>
 <pre class="card scroll">@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/&gt; .
 @prefix crmdig: &lt;http://www.ics.forth.gr/isl/CRMdig/&gt; .
 @prefix dcat: &lt;http://www.w3.org/ns/dcat#&gt; .

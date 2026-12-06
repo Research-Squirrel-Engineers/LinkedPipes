@@ -209,7 +209,7 @@ def format_section(p: L.Pipe, g: Graph, reg: Graph) -> str:
 
 def downloads(name: str, what: str) -> str:
     """Download links under a graphic: SVG as it is, PNG drawn in the browser (docs/svgdownload.js)."""
-    return (f'<p class="sub">Download: <a href="../svg/{name}.svg" download="{name}.svg">SVG</a> &middot; '
+    return (f'<p class="sub">Download: <a class="btn" href="../svg/{name}.svg" download="{name}.svg">SVG</a> '
             f'<button class="png" data-svg="../svg/{name}.svg" data-name="{name}.png" title="PNG of {esc(what)}">PNG</button> '
             f'<button class="fs" data-target="#box-{name}">Fullscreen</button></p>')
 

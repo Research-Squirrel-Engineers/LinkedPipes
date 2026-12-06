@@ -16,7 +16,7 @@
 <tr><th>Download</th><td><a href="../rdf/oghamciic.ttl">Turtle</a> &middot; <a href="../rdf/oghamciic.jsonld">JSON-LD</a> &middot; <a href="../svg/oghamciic.svg">graphic (SVG)</a> &middot; <a href="../svg/oghamciic-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/oghamciic.txt">source text</a></td></tr></table></div>
 
 <h2>The pipe</h2><div class="card fsbox" id="box-oghamciic"><img src="../svg/oghamciic.svg" alt="Graphic of the pipe Ogham CIIC"></div>
-<p class="sub">Download: <a href="../svg/oghamciic.svg" download="oghamciic.svg">SVG</a> &middot; <button class="png" data-svg="../svg/oghamciic.svg" data-name="oghamciic.png" title="PNG of oghamciic">PNG</button> <button class="fs" data-target="#box-oghamciic">Fullscreen</button></p>
+<p class="sub">Download: <a class="btn" href="../svg/oghamciic.svg" download="oghamciic.svg">SVG</a> <button class="png" data-svg="../svg/oghamciic.svg" data-name="oghamciic.png" title="PNG of oghamciic">PNG</button> <button class="fs" data-target="#box-oghamciic">Fullscreen</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
 <tr><td>0</td><td>Manual digitization process<br><code>pipe:oghamciic/booktocsv</code></td><td>&ndash;</td><td>CIIC Book by Macalister</td><td>CIIC Google Spreadsheet</td></tr><tr><td>1</td><td>Google Spreadsheet to CSV Export<br><code>pipe:oghamciic/gcsvtocsv</code></td><td>&ndash;</td><td>CIIC Google Spreadsheet</td><td>CIIC CSV</td></tr><tr><td>2</td><td>CSV to POSTGIS Import (for Enrichment and Data Cleaning)<br><code>pipe:oghamciic/csvtopostgis</code></td><td>&ndash;</td><td>CIIC CSV</td><td>PostGIS Ogham Database</td></tr><tr><td>3</td><td>POSTGIS to CSV Export<br><code>pipe:oghamciic/postgistocsv</code></td><td>&ndash;</td><td>PostGIS Ogham Database</td><td>PostGIS CSV</td></tr><tr><td>4</td><td>R Script<br><code>pipe:oghamciic/rscript</code></td><td>&ndash;</td><td>PostGIS CSV</td><td>Density Map Images (PNG)</td></tr></table>
@@ -77,7 +77,7 @@ ORDER BY ?format ?name</pre></details>
 <h2>The pipe as RDF</h2>
 <p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
 <div class="card fsbox" id="box-oghamciic-rdf"><img src="../svg/oghamciic-rdf.svg" alt="RDF model of the pipe Ogham CIIC"></div>
-<p class="sub">Download: <a href="../svg/oghamciic-rdf.svg" download="oghamciic-rdf.svg">SVG</a> &middot; <button class="png" data-svg="../svg/oghamciic-rdf.svg" data-name="oghamciic-rdf.png" title="PNG of oghamciic (RDF model)">PNG</button> <button class="fs" data-target="#box-oghamciic-rdf">Fullscreen</button></p>
+<p class="sub">Download: <a class="btn" href="../svg/oghamciic-rdf.svg" download="oghamciic-rdf.svg">SVG</a> <button class="png" data-svg="../svg/oghamciic-rdf.svg" data-name="oghamciic-rdf.png" title="PNG of oghamciic (RDF model)">PNG</button> <button class="fs" data-target="#box-oghamciic-rdf">Fullscreen</button></p>
 <pre class="card scroll">@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/&gt; .
 @prefix crmdig: &lt;http://www.ics.forth.gr/isl/CRMdig/&gt; .
 @prefix dcat: &lt;http://www.w3.org/ns/dcat#&gt; .

@@ -7,6 +7,7 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 ## [0.5.0] - 2026-12-06
 
 ### Fixed
+- On the pipe pages the SVG download is a button like PNG and Fullscreen (it was a plain link).
 - The SVG downloads carry Fira Sans (regular, Latin subset, SIL OFL) as a data URI and a white ground, so SVG and PNG look the same in every viewer (`docs/fonts/`, `docs/fontface.js`).
 - The store of the Jules Verne pipe is called `booktext` instead of `csv` (it holds the plain text of the book).
 - SVG files have a white ground like the PNG download (before, the SVG was transparent and looked different on dark viewers or in slides).

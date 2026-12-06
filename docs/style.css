@@ -11,6 +11,8 @@ header .sub { color:var(--muted); margin-top:-.6rem; }
 textarea,select,button { font-family:inherit; }
 button { background:var(--purple); color:#fff; border:0; border-radius:6px; padding:.4rem .9rem; margin:.4rem .4rem .4rem 0; cursor:pointer; }
 button:hover { background:var(--gold); }
+a.btn { display:inline-block; background:var(--purple); color:#fff; border-radius:6px; padding:.4rem .9rem; margin:.4rem .4rem .4rem 0; font-size:13.333px; line-height:normal; text-decoration:none; }
+a.btn:hover { background:var(--gold); color:#fff; }
 #code { border:1px solid #d9d1c0; border-radius:8px; padding:.5rem; background:#fff; }
 #canvas { background:#fff; border:1px solid #e5dcc9; border-radius:10px; padding:.6rem; overflow-x:auto; }
 .card { background:#fff; border:1px solid #e5dcc9; border-radius:10px; padding:1rem 1.2rem; margin:1rem 0; }
