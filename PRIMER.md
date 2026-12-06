@@ -21,7 +21,7 @@ Gekoppelt an: CAA-2026-Paper (`florianthiery/CAA_2026_Chublets-Software`, privat
 | w3id | `w3id/linkedpipes/` (PR perma-id/w3id.org #7425) | `https://w3id.org/linkedpipes/{pipe,tool,ontology}/…` |
 | Datenbasis | `chublets-wikibase-demo` (wikibase-static 0.32.0) | 422 chublets (P2 = Q106), 158 Properties, 10 Klassen, geprüft 2026-12-06 in `data/csv/entities.csv` und `statements.csv` |
 
-**Befunde (geprüft 2026-12-06):**
+**Befunde (geprüft 2026-12-06, vor S2; Befund 4 und 5 sind nach S2 überholt, siehe dort):**
 
 1. Die Pipe `alligator` hat drei Schritte (`alligatorca`, `alligator`, `amt`) und vier Datenspeicher (`counts`, `alligatorfile`, `relations`, `chronology`). Jeder Schritt zeigt per `lp:usesTool` auf einen Registry-Eintrag.
 2. Ein Datenspeicher kennt sein Format nur über die Klasse: `counts` ist ein `lp:CSVDataStore`, alle anderen sind `dfd:DataStore` ohne Formatangabe. Eine Kante lässt sich deshalb nicht prüfen.
@@ -67,6 +67,9 @@ Eigenschaften, die das Ergebnis haben muss:
 | Gehört die Erweiterung ins CAA- und ins deRSE-Paper? | Ja, in beide; im CAA-Paper wegen des Wortlimits (Stand 4.820 von 5.000) nur ein kurzer Ausblick, die Endfassung des deRSE26-Papers bekommt den ganzen Abschnitt | 2026-12-06 |
 | Wo steht, was ein Tool kann? | Am chublet (P145, P154, P109); der Registry-Eintrag übernimmt es beim Import | Vorschlag |
 | Wo steht, was in einer Pipe fließt? | Am Datenspeicher der Pipe mit `dct:format` (Wikidata-IRI) | Vorschlag |
+| Wie werden Formate in der Demo angelegt? | Als Items, Instanzen von Q3, mit Wikidata-Twin (P4) wo es einen gibt; Cypher mit dem Twin der Abfragesprache Q16834355, die Alligator-Datei (.agt) ohne Twin. Der Media-Type steht in der Beschreibung | 2026-12-06 |
+| Hat alligator-ca ein chublet? | Ja, Q941, von Hand angelegt (kein Wikidata-Item, kein open-archaeo-Eintrag) | 2026-12-06 |
+| Was liest AMT? | Turtle (RDF), Aussage der Flo | 2026-12-06 |
 | Neue Eigenschaften der Ontologie | `lp:canRead` und `lp:canWrite` am Tool, `dct:format` am Datenspeicher; Version 0.5.0 | Vorschlag |
 | Werden Tools ausgeführt? | Nein. „Machine-actionable“ heißt hier beschreiben, finden und prüfen, keine Workflow-Engine | Vorschlag |
 
@@ -84,9 +87,9 @@ Für Schritte, die die Demo betreffen (S2): zusätzlich `data/csv/statements.csv
 
 | Pfad | Inhalt | Ziel des Redirects | Status |
 |---|---|---|---|
-| `https://w3id.org/linkedpipes/pipe/<id>` | Pipe als Linked Data (HTML, Turtle, JSON-LD) | GitHub Pages `docs/pipe/` und `docs/rdf/` | beschlossen (PR #7425 offen) |
-| `https://w3id.org/linkedpipes/tool/<id>` | Registry-Tool | `docs/tools/` | beschlossen (PR #7425 offen) |
-| `https://w3id.org/linkedpipes/ontology` | Ontologie, 303 je nach Accept-Header | `docs/ontology.html`, `docs/ontologydraft.ttl` | beschlossen (PR #7425 offen) |
+| `https://w3id.org/linkedpipes/pipe/<id>` | Pipe als Linked Data (HTML, Turtle, JSON-LD) | GitHub Pages `docs/pipe/` und `docs/rdf/` | aktiv, getestet 2026-12-06 |
+| `https://w3id.org/linkedpipes/tool/<id>` | Registry-Tool | `docs/tools/` | aktiv, getestet 2026-12-06 |
+| `https://w3id.org/linkedpipes/ontology` | Ontologie, 303 je nach Accept-Header | `docs/ontology.html`, `docs/ontology/dfd_lp_ext.ttl` | aktiv, getestet 2026-12-06 |
 
 Offen: eigener Pfad für die Formatliste ist nicht nötig, solange Formate auf Wikidata verweisen.
 
@@ -98,7 +101,7 @@ Offen: eigener Pfad für die Formatliste ist nicht nötig, solange Formate auf W
 |---|---|---|---|---|
 | S0 | Festlegungen: Formate, Prüfung, Papers | – | – | erledigt 2026-12-06 |
 | S1 | Inventar: Tools und Datenspeicher aller Pipes mit Formatbedarf | LinkedPipes | – | offen |
-| S2 | Formate und Abhängigkeiten der Alligator-Pipe in den chublets eintragen | chublets-wikibase-demo | S1 | offen |
+| S2 | Formate und Abhängigkeiten der Alligator-Pipe in den chublets eintragen | chublets-wikibase-demo | S1 | erledigt 2026-12-06 |
 | S3 | Ontologie 0.5.0: `lp:canRead`, `lp:canWrite`, `dct:format` am Datenspeicher | LinkedPipes | S0 | offen |
 | S4 | Import erweitern: Formate, Sprache, Lizenz, Abhängigkeiten in die Registry | LinkedPipes | S2, S3 | offen |
 | S5 | Pipe `alligator` annotieren: `dct:format` an den vier Datenspeichern | LinkedPipes | S3 | offen |
@@ -131,6 +134,23 @@ Ein Skript `py/inventory.py` liest `docs/rdf/*.ttl` und schreibt `dist/inventory
 Eine `.qs`-Datei in `data/edits/` mit Statements aus dem Wikidata-Dateiformat-Vokabular. Jedes Statement trägt die Quelle (Repository oder Dokumentation). Zeige Flo die Zeilen, bevor sie angewandt werden.
 
 **Abnahme:** `python main.py apply-qs <Datei> --dry-run` läuft; danach `--strict` ohne Warnung; CI der Demo grün; für Alligator liefert eine Abfrage mindestens ein lesbares und ein schreibbares Format.
+
+### Erledigt 2026-12-06
+
+Commit `ac734444` in `n4o-rse/chublets-wikibase-demo`, 85 Tests grün, Arbeitsbaum sauber. Drei `.qs`-Dateien in `data/edits/`:
+
+| Datei | Inhalt |
+|---|---|
+| `2026-12-06-file-formats.qs` | fünf Format-Items: Q936 comma-separated values (Twin Q935809), Q937 Turtle (Q114409), Q938 HTML (Q8811), Q939 Cypher Query Language (Q16834355), Q940 Alligator file (ohne Twin) |
+| `2026-12-06-pipe-formats.qs` | P145/P154 für Alligator (Q359) und AMT (Q358), neues chublet alligator-ca (Q941) mit Repository leiza-rse/alligator-ca, R, liest CSV, schreibt die Alligator-Datei |
+| `2026-12-06-amt-reads.qs` | AMT liest Turtle (Q937) |
+
+Zehn Statements mit P145/P154, alle mit der Pipe-Seite auf w3id als Referenz. Was sich beim Anlegen zeigte:
+
+- `apply-qs` legt jedes neue Item als `item` an, eine Klasse „file format" ist damit nicht möglich. Die Prüfung der Demo verlangt P2 für Items und lässt Q3 als Klasse zu.
+- P212 (media type) darf wegen des Definitionsbereichs nur an Software stehen. Der Media-Type steht deshalb in der Beschreibung der Format-Items.
+- Die Demo hat jetzt 1006 Entitäten und 421 chublets (vorher 420). Das Skript `tools/s2_adjust_demo.py` hat `tests/test_demo.py` und die README angepasst; es kann gelöscht werden.
+- Die Zahl der Format-Statements in der Demo ist klein (zehn). Die Prüfung der Pipe wird deshalb nur für die Alligator-Pipe aussagekräftig sein, nicht für die 417 importierten Tools.
 
 ## S3 — Ontologie 0.5.0
 
@@ -187,4 +207,7 @@ Erst nach S6 entscheiden, ob das für die Papers gebraucht wird.
 - Versionen: Formate können sich je Version eines Tools ändern. Wie bilden wir das ab, ohne das Modell zu überladen?
 - Aufrufhilfe (Kommandozeile, API): sinnvoll als Aussage im chublet oder zu viel für diese Runde?
 - LinkedPipes-DOI: Release `v0.4.0` mit Zenodo-Integration, Homburgs ORCID und Affiliation in `CITATION.cff` (Stand: offen, unabhängig von diesem Plan).
-- w3id-PR #7425: Merge abwarten, danach die Weiterleitungen testen.
+- Klasse „file format" in der Demo: `apply-qs` legt nur Items an, keine Klassen. Eine Klasse kommt nur über den Importer oder das Pack. Bis dahin sind die Formate Instanzen von Q3 und über P145/P154 auffindbar.
+- Media-Type als Statement: P212 hat in der Demo den Definitionsbereich Software (Q100). Soll er an Format-Items stehen, muss der Definitionsbereich erweitert werden (Änderung am Modell der Demo).
+- Demo-Tests prüfen feste Zahlen (421 chublets, 1006 Entitäten). Jeder weitere Eintrag verschiebt sie; dann `tests/test_demo.py` anpassen.
+- Prüfen, ob die Zahl 420 chublets im CAA- oder deRSE-Text, in Abbildungen oder in `paper_numbers.py` steht (jetzt 421).
