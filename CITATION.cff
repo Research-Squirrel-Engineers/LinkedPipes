@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use Linked Pipes, please cite it as below."
 title: "Linked Pipes: ontology, registry and viewers for semantically modelled workflows"
 type: software
+version: "0.4.0"
+date-released: 2026-12-06
 authors:
   - family-names: Thiery
     given-names: Florian
@@ -9,14 +11,15 @@ authors:
     affiliation: "Leibniz-Zentrum für Archäologie (LEIZA)"
   - family-names: Homburg
     given-names: Timo
-    # TODO: ORCID and affiliation
+    # TODO: ORCID and affiliation of Timo Homburg
 repository-code: "https://github.com/Research-Squirrel-Engineers/LinkedPipes"
 url: "https://linkedpipes.xyz"
 license: MIT
-# TODO: version, date-released and DOI after the next release (Zenodo)
+abstract: "Linked Pipes models research workflows as Linked Data: an extension of the Data Flow Diagram ontology and PROV-O describes a pipe, its steps, the tools they use and what goes in and out. A registry of tools links to Wikidata, and every pipe has a URI and a page with its RDF."
 keywords:
   - Linked Data
   - research workflows
   - PROV-O
   - DFD
   - Wikidata
+# TODO: doi: add the Zenodo DOI after the release of v0.4.0 (GitHub release with Zenodo integration)
