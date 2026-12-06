@@ -100,7 +100,7 @@ def pipe_svg(p: L.Pipe, g: Graph) -> str:
     legend = (f'<rect x="30" y="{leg_y - 12}" width="26" height="16" rx="4" fill="#fff" stroke="{PURPLE}" stroke-width="2"/><text x="64" y="{leg_y}" font-size="12.5" font-family="{FONT}" fill="{INK}">data store</text>'
               f'<path d="M154,{leg_y + 4} L188,{leg_y + 4} L182,{leg_y - 12} L148,{leg_y - 12} z" fill="#f6ebcf" stroke="{GOLD}" stroke-width="2"/><text x="196" y="{leg_y}" font-size="12.5" font-family="{FONT}" fill="{INK}">step with a tool</text>'
               f'<path d="M330,{leg_y + 4} L364,{leg_y + 4} L358,{leg_y - 12} L324,{leg_y - 12} z" fill="#d6efe9" stroke="{TEAL}" stroke-width="2"/><text x="372" y="{leg_y}" font-size="12.5" font-family="{FONT}" fill="{INK}">step with a tool linked to Wikidata</text>')
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(L.PIPES.get(p.id, (p.id,))[0])}">{"".join(out)}{legend}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(L.PIPES.get(p.id, (p.id,))[0])}"><rect width="{W}" height="{H}" fill="#ffffff"/>{"".join(out)}{legend}</svg>'
 
 
 def chip(x, y, text) -> str:
@@ -152,7 +152,7 @@ def rdf_svg(p: L.Pipe, g: Graph) -> str:
         out.append(shape(p.nodes[nid], sx[nid], ty, False))
     for nid in steps:
         out.append(shape(p.nodes[nid], stx[nid], by, nid in desc))
-    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="RDF model of {esc(p.id)}">{"".join(out)}</svg>'
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="RDF model of {esc(p.id)}"><rect width="{W}" height="{H}" fill="#ffffff"/>{"".join(out)}</svg>'
 
 
 def short(u) -> str:
