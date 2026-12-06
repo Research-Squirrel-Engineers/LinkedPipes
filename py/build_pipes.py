@@ -169,7 +169,7 @@ def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
         for t in g.objects(u, L.LP.usesTool):
             nm = str(next(reg.objects(t, L.RSET.name), short(t)))
             wd = next(reg.objects(t, OWL.sameAs), None)
-            tools.append(a(t, nm) + (f" ({a(wd)})" if wd else ""))
+            tools.append(a("../tools/index.html#" + str(t).split("/")[-1], nm) + (f" ({a(wd)})" if wd else ""))
         for w in g.objects(u, OWL.sameAs):
             if not any(str(w) in x for x in tools):
                 tools.append("Wikidata " + a(w))
@@ -200,7 +200,7 @@ def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
 <header><h1>{esc(label)}</h1>
-<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../../tools/index.htm">Tool registry</a></p></header>
+<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
 <div class="card"><p>{esc(desc)}</p>
 <table class="kv"><tr><th>Pipe URI</th><td><code>{esc(uri)}</code></td></tr>
 <tr><th>Goes in</th><td>{ins or '&ndash;'}</td></tr><tr><th>Comes out</th><td>{outs or '&ndash;'}</td></tr>
@@ -230,9 +230,38 @@ def index_page(ids: list[str], graphs: dict[str, Graph]) -> str:
     return f"""<!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linked Pipes: pipes</title>
 <link rel="stylesheet" href="../style.css"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
-<body><header><h1>Linked Pipes: all pipes</h1><p class="sub"><a href="../index.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../rdf/all.ttl">all pipes as Turtle</a></p></header>
+<body><header><h1>Linked Pipes: all pipes</h1><p class="sub"><a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a> &middot; <a href="../rdf/all.ttl">all pipes as Turtle</a></p></header>
 <p>Every pipe has a URI under <code>http://lod.linkedpipes.xyz/data/pipe/</code> and a page that shows which tools it uses and what goes in and out.</p>
 <table><tr><th>Pipe</th><th>URI</th><th>About</th><th>RDF and graphic</th></tr>{rows}</table></body></html>
+"""
+
+
+def tools_page(reg: Graph, graphs: dict[str, Graph]) -> str:
+    """Static tool registry from linkedpipes.ttl (the old viewer needs a SPARQL endpoint)."""
+    used: dict = {}
+    for pid, g in graphs.items():
+        for _, _, t in g.triples((None, L.LP.usesTool, None)):
+            used.setdefault(t, []).append(pid)
+    items = []
+    for t in sorted(reg.subjects(RDF.type, L.RSET.Tool), key=lambda x: str(next(reg.objects(x, L.RSET.name), "")).lower()):
+        tid = str(t).split("/")[-1]
+        get = lambda p: [str(o) for o in reg.objects(t, p)]
+        name = (get(L.RSET.name) or [tid])[0]
+        wd = [a(o) for o in reg.objects(t, L.RSET.wikidataid)] if False else [a(L.WD[q], q) for q in get(L.RSET.wikidataid)]
+        links = " &middot; ".join(a(u, re.sub(r"^https?://(www\.)?", "", u)[:48]) for u in get(L.RSET.link))
+        see = " &middot; ".join(a(u, short(u) if str(u).startswith(str(L.TOOL)) else re.sub(r"^https?://(www\.)?", "", str(u))[:40]) for u in reg.objects(t, RDFS.seeAlso))
+        fmt = lambda p: ", ".join(sorted(x.split("#")[-1] for x in get(p))) or "&ndash;"
+        pipes = " &middot; ".join(f'<a href="../pipe/{p}.html">{esc(L.PIPES.get(p, (p,))[0])}</a>' for p in sorted(set(used.get(t, [])))) or "&ndash;"
+        items.append(f'''<tr id="{tid}"><td><strong>{esc(name)}</strong><br><code>tool:{tid}</code></td><td>{esc((get(L.RSET.description) or [""])[0])}</td>
+<td>{" ".join(wd) or "&ndash;"}</td><td>{links or "&ndash;"}{("<br>see also: " + see) if see else ""}</td>
+<td>in: {fmt(L.RSET.inputFormat)}<br>out: {fmt(L.RSET.outputFormat)}</td><td>{pipes}</td></tr>''')
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linked Pipes: tool registry</title>
+<link rel="stylesheet" href="../style.css"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
+<body><header><h1>Linked Pipes: tool registry</h1><p class="sub"><a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../pipe/index.html">All pipes</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../linkedpipes.ttl">linkedpipes.ttl</a></p></header>
+<p>{len(items)} tools, described in <code>linkedpipes.ttl</code> and linked to Wikidata where possible. Each tool has a URI of the form <code>http://lod.linkedpipes.xyz/data/tool/&lt;id&gt;</code>.</p>
+<table><tr><th>Tool</th><th>Description</th><th>Wikidata</th><th>Links</th><th>Formats</th><th>Used in pipes</th></tr>
+{"".join(items)}</table></body></html>
 """
 
 
@@ -265,6 +294,11 @@ def main() -> None:
     (docs / "pipemeta.js").write_text("/* generated by py/build_pipes.py */\nvar PIPE_META = " + json.dumps(meta, indent=1) + ";\n", encoding="utf8")
     (docs / "rdf" / "all.ttl").write_text(allg.serialize(format="turtle"), encoding="utf8")
     (docs / "pipe" / "index.html").write_text(index_page(ids, graphs), encoding="utf8")
+    (docs / "tools").mkdir(exist_ok=True)
+    (docs / "tools" / "index.html").write_text(tools_page(reg, graphs), encoding="utf8")
+    (docs / "ontology").mkdir(exist_ok=True)
+    (docs / "ontology" / "dfd_lp_ext.ttl").write_text((ROOT / "ontology/dfd_lp_ext.ttl").read_text(encoding="utf8"), encoding="utf8")
+    (docs / "linkedpipes.ttl").write_text((ROOT / "linkedpipes.ttl").read_text(encoding="utf8"), encoding="utf8")
     import build_ontology_page
     build_ontology_page.main()
 

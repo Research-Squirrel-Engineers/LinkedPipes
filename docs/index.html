@@ -1,82 +1,63 @@
-<html>
-
+<!DOCTYPE html>
+<html lang="en">
 <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:title" content="Linked Pipes">
-    <meta property="og:locale" content="en_US">
-    <link rel="canonical" href="http://linkedpipes.xyz/">
-    <meta property="og:url" content="http://linkedpipes.xyz/">
-    <meta property="og:site_name" content="Linked Pipes">
-    <title>Linked Pipes Viewer</title>
-    <link rel="stylesheet" href="style.css">
-    <script type="application/ld+json">
-        {
-            "@type": "WebSite",
-            "url": "http://linkedpipes.xyz/",
-            "headline": "Linked Pipes",
-            "name": "Linked Pipes",
-            "@context": "http://schema.org"
-        }
-    </script>
-</head>
-
-<body>
-    <header><h1>Linked Pipes Viewer</h1>
-    <p class="sub">based on <a href="https://flowchart.js.org/" target="_blank">flowchart.js</a> &middot; <a href="ontology.html">Ontology</a> &middot; <a href="../tools/index.htm">Tool registry</a> &middot; <a href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></p>
-    <p class="legend"><span class="k data"></span> data <span class="k tool"></span> tool <span class="k toolwd"></span> tool described in Wikidata</p></header>
-    <div><textarea id="code" style="width: 100%;" rows="11">
-csv=>subroutine: Jules_Vernes_Five_Weeks_in_a_balloon.txt|data:>https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001
-recogitods=>subroutine: Recogito Dataset|data
-geojson=>subroutine: GeoJSON|data
-qgislayer=>subroutine: QGIS Vector Layer|data
-qgismap=>subroutine: Map PDF|data
-qgislayerenriched=>subroutine: Enriched QGIS Vector Layer|data
-annotatedrecogitods=>subroutine: Annotated Recogito Dataset|data
-recogito=>inputoutput: Recogito (Q74692524)|toolwd:>https://www.wikidata.org/entity/Q74692524
-recogitoannotator=>inputoutput: Recogito Annotation tool|tool:>https://github.com/recogito/recogito-js
-recogitoexporter=>inputoutput: Recogito Exporter|tool
-qgistool=>inputoutput: QGIS 3.18 (Q1329181)|toolwd:>https://www.wikidata.org/entity/Q1329181
-qgisprintcomposer=>inputoutput: QGIS 3.18 Print Composer|tool
-sparqlunicorntool=>inputoutput: SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)|toolwd:>https://www.wikidata.org/entity/Q71937877
-
-csv->recogito(right)->recogitods->recogitoannotator(left)->annotatedrecogitods->recogitoexporter(right)->geojson(right)->qgistool->qgislayer(left)->sparqlunicorntool->qgislayerenriched(right)->qgisprintcomposer(right)->qgismap
-</textarea></div>
-    <div>
-        Select example:<select id="pipeselect">
-            <option value="julesverne" selected="selected">Jules Verne Example</option>
-            <option value="alligator">Alligator (Alligator Research Framework, 2026)</option>
-            <option value="alligator_legacy">Alligator (legacy: Java, v1/v2, Neo4j)</option>
-            <option value="oghamciic">Ogham CIIC</option>
-            <option value="oghamcisp">Ogham CISP</option>
-            <option value="cuneiform_3d">Cuneiform 3D</option>
-            <option value="samianresearch">Samian Research</option>
-			<option value="ciicrecogito">Ogham Recogito</option>
-        </select><br />
-        <span id="pipelinks"></span><br />
-        <button id="run" type="button">Run</button><button download="linkedpipe.jpg" onclick="downloadSVG()">Download graphic as SVG</button></div>
-    <div id="canvas" style="width:100%"></div>
-    <h2>This pipe as RDF</h2>
-    <div class="card">
-        <p>The text above is turned into RDF (Linked Pipes Ontology: DFD and PROV-O) when you press <em>Run</em>. Edit the text, give the pipe an id, and take the Turtle with you.</p>
-        <p><label>Pipe id <input id="pipeid" value="custom" size="22"></label> <label>Label <input id="pipelabel" value="" size="34"></label></p>
-        <p id="rdfsummary"></p>
-        <button id="dlttl" type="button">Download Turtle</button><button id="cpttl" type="button">Copy Turtle</button>
-        <pre id="rdfout" class="scroll"></pre>
-    </div>
-    <div id="diagram" style="width:100%"></div>
-</body>
-<script src="https://cdn.jsdelivr.net/npm/rdflib@2.2.12/dist/rdflib.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.3.0/raphael.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
-<script src="https://flowchart.js.org/flowchart-latest.js"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linked Pipes</title>
+<link rel="canonical" href="http://linkedpipes.xyz/">
+<meta property="og:title" content="Linked Pipes">
+<meta property="og:url" content="http://linkedpipes.xyz/">
+<link rel="stylesheet" href="style.css">
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="files.js"></script>
-<script src="registry.js"></script>
-<script src="pipemeta.js"></script>
-<script src="pipetordf.js"></script>
-<script src="rdfaction.js"></script>
-<script src="chartaction.js"></script>
+<script type="application/ld+json">{"@context":"http://schema.org","@type":"WebSite","url":"http://linkedpipes.xyz/","name":"Linked Pipes","headline":"Linked Pipes: Linked Data Tools and Workflows"}</script>
+</head>
+<body>
+<header>
+  <div class="hero"><img src="img/linkedpipes_logo.png" alt="Linked Pipes logo"></div>
+  <h1>Linked Pipes: Linked Data Tools and Workflows</h1>
+  <p class="sub">A Linked Pasts working group &middot; pipes, tools and an ontology for research workflows as Linked Data</p>
+</header>
 
+<div class="grid">
+  <a class="tile" href="pipe/index.html"><strong>All pipes</strong>One URI and one page per pipe: tools, what goes in, what comes out, and the RDF.</a>
+  <a class="tile" href="viewer.html"><strong>Viewer</strong>Draw a pipe from text and turn it into RDF (Turtle) in the browser.</a>
+  <a class="tile" href="tools/index.html"><strong>Tool registry</strong>Tools with descriptions, formats and links to Wikidata.</a>
+  <a class="tile" href="ontology.html"><strong>Ontology</strong>The Linked Pipes Ontology: an extension of DFD and PROV-O.</a>
+</div>
+
+<h2>The idea</h2>
+<div class="card">
+<p>At Linked Pasts IV in Mainz in 2018, the Linked Pasts Network held a session on &ldquo;Linked Data Tools and Pipelines&rdquo;. The Linked Pipes Working Group came out of it and was developed further at Linked Pasts V in Bordeaux. Its main goal is to model pipelines for workflows with Linked Open Data semantically. Linked Pipes rests on an ontology that assumes a tool is linked into the Linked Open Data cloud through Wikidata.</p>
+<p>A pipe is a chain of steps and data stores. Every step names the tool it uses, and every tool has an entry in the registry. A pipe has a URI and a page that show which tools it uses and what goes in and out, so a workflow can be cited, queried and reused.</p>
+</div>
+
+<h2>Pipes to start with</h2>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(420px,1fr))">
+  <div class="card pipecard"><h3><a href="pipe/alligator.html">Alligator pipe</a></h3>
+    <p>From counts and dates to a chronology, with the Alligator Research Framework (2026).</p>
+    <a href="pipe/alligator.html"><img src="svg/alligator.svg" alt="The Alligator pipe"></a></div>
+  <div class="card pipecard"><h3><a href="pipe/samianresearch.html">Samian Research</a></h3>
+    <p>From the Samian Research database through views and Python to Linked Open Data.</p>
+    <a href="pipe/samianresearch.html"><img src="svg/samianresearch.svg" alt="The Samian Research pipe"></a></div>
+</div>
+<p><a href="pipe/index.html">All pipes &rarr;</a> (Alligator legacy, AAA, Jules Verne, three Ogham pipes) &middot; the same workflow can be drawn in the <a href="viewer.html">viewer</a>.</p>
+
+<h2>Links</h2>
+<ol style="list-style:upper-roman">
+  <li><a href="https://doi.org/10.5281/zenodo.5781274">Introduction slides @ LinkedPasts7</a></li>
+  <li><a href="https://doi.org/10.5281/zenodo.5795628">Summary slides @ LinkedPasts7</a></li>
+  <li><a href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">Source code and data on GitHub</a></li>
+  <li><a href="https://groups.google.com/g/linkedpipes/about">Linked Pipes mailing list (Google Group)</a></li>
+</ol>
+
+<h2>Credits</h2>
+<p><a href="http://fthiery.de">Florian Thiery</a>, Linked Pasts Network, mainzed, RGZM (now LEIZA), Mainz, Germany<br>
+<a href="https://i3mainz.hs-mainz.de/en/team/timohomburg/">Timo Homburg</a>, Linked Pasts Network, mainzed, i3mainz, Mainz, Germany</p>
+
+<footer>
+  Linked Pipes &middot; <a href="mailto:info@linkedpipes.xyz">info@linkedpipes.xyz</a> &middot;
+  <a href="https://linkedpasts.hcommons.org/lp-network/">Linked Pasts Network</a> &middot;
+  <a href="https://www.ghentcdh.ugent.be/linked-pasts-vii-symposium">Linked Pasts 7, Ghent</a>
+</footer>
+</body>
 </html>

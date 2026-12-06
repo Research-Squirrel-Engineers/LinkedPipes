@@ -494,7 +494,7 @@ pipe:alligator a lp:LinkedPipe ;
 <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/statisticaldata> a lp:CSVDataStore,
         dfd:DataStore ;
     rdfs:label "Statistical data (CSV)"@en ;
-    rdfs:seeAlso <:https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv> .
+    rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv> .
 
 <http://lod.linkedpipes.xyz/data/pipe/julesverne/annotatedrecogitods> a dfd:DataStore ;
     rdfs:label "Annotated Recogito Dataset"@en ;

@@ -22,7 +22,7 @@
         if (!tail && label.indexOf(':>') >= 0) { var k = label.indexOf(':>'); tail = ':>' + label.slice(k + 2); label = label.slice(0, k); }
         var k2 = tail.indexOf(':>'), state = k2 >= 0 ? tail.slice(0, k2) : tail, url = k2 >= 0 ? tail.slice(k2 + 2) : '';
         p.nodes[m[1]] = { id: m[1], kind: m[2] === 'subroutine' ? 'store' : 'script', label: label.trim(),
-          state: state.trim().replace('[blank]', ''), url: url.replace('[blank]', '').trim() };
+          state: state.trim().replace('[blank]', ''), url: url.replace('[blank]', '').trim().replace(/^:+/, '') };
       } else if (line.indexOf('->') >= 0) flows.push(line);
     });
     flows.forEach(function (line) {

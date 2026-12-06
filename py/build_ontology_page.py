@@ -61,11 +61,11 @@ def main():
 <link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body>
 <header><h1>{html.escape(str(label))}</h1>
-<p class="sub"><a href="index.html">Viewer</a> &middot; <a href="../tools/index.htm">Tool registry</a> &middot; namespace <code>{LP}</code></p></header>
+<p class="sub"><a href="index.html">Start</a> &middot; <a href="viewer.html">Viewer</a> &middot; <a href="pipe/index.html">All pipes</a> &middot; <a href="tools/index.html">Tool registry</a> &middot; namespace <code>{LP}</code></p></header>
 <div class="card"><p>The Linked Pipes Ontology extends the Data Flow Diagram ontology (<a href="https://w3id.org/dfd/1.0.0">DFD</a>) and builds on PROV-O.
 A <span class="cls">lp:LinkedPipe</span> is a workflow whose steps (<span class="cls">lp:Script</span>, a <span class="prov">prov:Agent</span>) read from and write to data stores
 (<span class="cls">dfd:DataStore</span>, a <span class="prov">prov:Entity</span>). Tools are linked to the registry and, where possible, to Wikidata.
-Ontology files: <a href="../ontology/dfd_lp_ext.ttl">ontology/dfd_lp_ext.ttl</a> (header), <a href="ontologydraft.ttl">docs/ontologydraft.ttl</a> (classes and properties).</p></div>
+Ontology files: <a href="ontology/dfd_lp_ext.ttl">dfd_lp_ext.ttl</a> (header), the first version <a href="ontologydraft.ttl">ontologydraft.ttl</a>.</p></div>
 <h2>Classes</h2><table><tr><th>Class</th><th>Subclass of</th></tr>
 {classes}</table>
 <h2>Object properties</h2><table><tr><th>Property</th><th>Domain</th><th>Range</th></tr>
@@ -73,7 +73,7 @@ Ontology files: <a href="../ontology/dfd_lp_ext.ttl">ontology/dfd_lp_ext.ttl</a>
 <h2>Datatype properties</h2><table><tr><th>Property</th><th>Domain</th><th>Range</th></tr>
 {dprops}</table>
 <h2>Example: the Alligator pipe</h2>
-<p>Alligator, the first little minion of chublets.software, as a Linked Pipe (counts and dates to a chronology). Download: <a href="rdf/alligator.ttl">rdf/alligator.ttl</a>; graphic in the <a href="index.html">viewer</a>.</p>
+<p>Alligator, the first little minion of chublets.software, as a Linked Pipe (counts and dates to a chronology). Download: <a href="rdf/alligator.ttl">rdf/alligator.ttl</a>; graphic and page in <a href="pipe/alligator.html">the Alligator pipe page</a>.</p>
 <table><tr><th>#</th><th>Step</th><th>From</th><th>To</th><th>Wikidata</th></tr>
 {chr(10).join(steps)}</table>
 <pre class="card" style="overflow-x:auto">{ttl}</pre>

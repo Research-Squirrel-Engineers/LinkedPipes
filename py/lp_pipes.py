@@ -70,7 +70,7 @@ def parse(pipe_id: str, text: str) -> Pipe:
                 label, _, url0 = label.partition(":>")
                 tail = ":>" + url0
             state, _, url = tail.partition(":>")
-            url = url.replace("[blank]", "").strip()
+            url = url.replace("[blank]", "").strip().lstrip(":")
             kind = "store" if typ == "subroutine" else "script"
             p.nodes[nid] = Node(nid, kind, label.strip(), state.strip().replace("[blank]", ""), url)
         elif "->" in line:

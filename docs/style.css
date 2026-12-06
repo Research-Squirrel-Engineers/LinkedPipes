@@ -21,3 +21,11 @@ th { background:#f1e8d3; color:var(--purple); } code { background:#f1e8d3; paddi
 .scroll { overflow-x:auto; } pre { font-size:.8rem; line-height:1.35; } table.kv th { width:11rem; }
 input { font-family:inherit; border:1px solid #d9d1c0; border-radius:6px; padding:.2rem .4rem; background:#fff; }
 .card.warn { border-color:var(--gold); } tr.input td:nth-child(2) { color:var(--teal); font-weight:600; } tr.output td:nth-child(2) { color:var(--gold); font-weight:600; }
+
+.scroll img { max-width:100%; height:auto; }
+.hero { text-align:center; margin:1rem 0 .5rem; } .hero img { max-width:300px; width:60%; }
+.grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); gap:1rem; margin:1rem 0; }
+.grid a.tile { display:block; background:#fff; border:1px solid #e5dcc9; border-top:4px solid var(--gold); border-radius:10px; padding:1rem 1.1rem; text-decoration:none; color:var(--ink); }
+.grid a.tile:hover { border-top-color:var(--purple); box-shadow:0 2px 8px rgba(59,31,74,.15); } .grid a.tile strong { color:var(--purple); display:block; font-size:1.1rem; } 
+.pipecard img { width:100%; height:auto; } .pipecard h3 { margin-top:0; }
+footer { margin-top:2.5rem; padding-top:1rem; border-top:2px solid var(--gold); color:var(--muted); font-size:.9rem; }

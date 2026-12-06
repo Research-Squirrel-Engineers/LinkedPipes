@@ -2,9 +2,10 @@
 
 Linked Pipes describes research workflows as Linked Data: data stores and tools, the steps between them, and links from every tool to Wikidata and, where it exists, to its record in [chublets.software](https://n4o-rse.github.io/chublets-wikibase-demo/). The idea came from the LinkedPasts working group (Linked Pasts IV, Mainz 2018) and is described by Thiery and Homburg (Linked Pasts 7 summary, [10.5281/zenodo.5795629](https://doi.org/10.5281/zenodo.5795629)).
 
-- **Viewer** (`docs/`, [linkedpipes.xyz](https://linkedpipes.xyz)): draws a pipe from a text file in flowchart.js format (`docs/pipes_txt/*.txt`).
+- **Site** (`docs/` is the GitHub Pages root, [linkedpipes.xyz](https://linkedpipes.xyz)): start page (`index.html`), the pipe pages (`pipe/`), a static tool registry (`tools/index.html`, generated from `linkedpipes.ttl`), the ontology page and the viewer.
+- **Viewer** (`docs/viewer.html`): draws a pipe from text in flowchart.js format (`docs/pipes_txt/*.txt`) and turns it into RDF (Turtle) in the browser.
 - **Ontology** (`ontology/`, page `docs/ontology.html`): the Linked Pipes Ontology extends the DFD ontology and PROV-O. Rebuild the page with `python py/build_ontology_page.py` (needs `rdflib`).
-- **Tool registry** (`linkedpipes.ttl`, viewer in `tools/`): tools with description, formats, links and `owl:sameAs` to Wikidata.
+- **Tool registry** (`linkedpipes.ttl`): tools with description, formats, links and `owl:sameAs` to Wikidata. The old viewer in `tools/` still queries an external SPARQL endpoint and is not part of the site.
 
 ## One URI and one page per pipe
 

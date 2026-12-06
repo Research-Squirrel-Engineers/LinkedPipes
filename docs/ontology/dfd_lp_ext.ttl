@@ -1,0 +1,72 @@
+@prefix : <http://linkedpipes.xyz/ontology/> .
+@prefix lp: <http://linkedpipes.xyz/ontology/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xml: <http://www.w3.org/XML/1998/namespace> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dfd: <https://w3id.org/dfd/1.0.0/> .
+@prefix rset: <http://rsetools.squirrel.link#> .
+@base <http://linkedpipes.xyz/ontology/> .
+
+<http://linkedpipes.xyz/ontology/> rdf:type owl:Ontology ;
+    owl:versionIRI <http://linkedpipes.xyz/ontology/> ;
+    owl:imports <http://www.w3.org/ns/prov-o-20130430> , <https://w3id.org/dfd/1.0.0> ;
+    <http://purl.org/dc/elements/1.1/description> "The Linked Pipes Ontology is based on the DFD Ontology"@en ;
+    rdfs:comment "Extension of the Data Flow Diagram (DFD) ontology and PROV-O for research workflows: a pipe is made of steps that read from and write to data stores, and every step can point to the tool it uses."@en ;
+    rdfs:label "Linked Pipes Ontology"@en .
+
+#################################################################
+#    Classes
+#################################################################
+
+:LinkedPipe rdf:type owl:Class ;
+    rdfs:label "Linked Pipe"@en ;
+    rdfs:comment "A research workflow made of steps (lp:Script) that are connected by data stores. Has a URI of the form http://lod.linkedpipes.xyz/data/pipe/<id>."@en .
+
+:Script rdf:type owl:Class ;
+    rdfs:subClassOf prov:Agent ;
+    rdfs:label "Script (step)"@en ;
+    rdfs:comment "A step of a pipe. It reads from data stores (dfd:fromEntity), writes to data stores (dfd:toEntity) and is carried out with a tool (lp:usesTool)."@en .
+
+:CSVDataStore rdf:type owl:Class ;
+    rdfs:subClassOf dfd:DataStore ;
+    rdfs:label "CSV data store"@en ;
+    rdfs:comment "A data store that holds tabular data in CSV."@en .
+
+#################################################################
+#    Object Properties
+#################################################################
+
+:partOf rdf:type owl:ObjectProperty ;
+    rdfs:domain :Script ; rdfs:range :LinkedPipe ; owl:inverseOf :members ;
+    rdfs:label "part of"@en ; rdfs:comment "The pipe a step belongs to."@en .
+
+:members rdf:type owl:ObjectProperty ;
+    rdfs:domain :LinkedPipe ; rdfs:range :Script ;
+    rdfs:label "members"@en ; rdfs:comment "The steps of a pipe."@en .
+
+:usesTool rdf:type owl:ObjectProperty ;
+    rdfs:domain :Script ; rdfs:range rset:Tool ;
+    rdfs:label "uses tool"@en ; rdfs:comment "The registry entry (linkedpipes.ttl) of the tool that carries out the step. The registry entry links to Wikidata."@en .
+
+:next rdf:type owl:ObjectProperty ;
+    rdfs:domain :Script ; rdfs:range :Script ;
+    rdfs:label "next"@en ; rdfs:comment "Order between two steps that are not connected by a data store."@en .
+
+:hasInput rdf:type owl:ObjectProperty ;
+    rdfs:domain :LinkedPipe ; rdfs:range dfd:DataStore ;
+    rdfs:label "has input"@en ; rdfs:comment "A data store that goes into the pipe: no step of the pipe writes to it."@en .
+
+:hasOutput rdf:type owl:ObjectProperty ;
+    rdfs:domain :LinkedPipe ; rdfs:range dfd:DataStore ;
+    rdfs:label "has output"@en ; rdfs:comment "A data store that comes out of the pipe: no step of the pipe reads from it."@en .
+
+#################################################################
+#    Data properties
+#################################################################
+
+:pipeindex rdf:type owl:DatatypeProperty ;
+    rdfs:domain :Script ; rdfs:range xsd:int ;
+    rdfs:label "pipe index"@en ; rdfs:comment "Position of the step in the pipe, counted from 0 in the order of the flow."@en .
