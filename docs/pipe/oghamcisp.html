@@ -10,7 +10,7 @@
 <header><h1>Ogham CISP</h1>
 <p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
 <div class="card"><p>From the CISP MS Access database through PostGIS to Turtle, an RDF4J endpoint and QGIS.</p>
-<table class="kv"><tr><th>Pipe URI</th><td><code>http://lod.linkedpipes.xyz/data/pipe/oghamcisp</code></td></tr>
+<table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/oghamcisp</code></td></tr>
 <tr><th>Goes in</th><td>CISP MS Access Database</td></tr><tr><th>Comes out</th><td>Map Image (PNG)</td></tr>
 <tr><th>Steps / data stores</th><td>8 / 9</td></tr>
 <tr><th>Download</th><td><a href="../rdf/oghamcisp.ttl">Turtle</a> &middot; <a href="../rdf/oghamcisp.jsonld">JSON-LD</a> &middot; <a href="../svg/oghamcisp.svg">graphic (SVG)</a> &middot; <a href="../svg/oghamcisp-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/oghamcisp.txt">source text</a></td></tr></table></div>
@@ -28,125 +28,125 @@
 <pre class="card scroll">@prefix dfd: &lt;https://w3id.org/dfd/1.0.0/&gt; .
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
-@prefix pipe: &lt;http://lod.linkedpipes.xyz/data/pipe/&gt; .
+@prefix pipe: &lt;https://w3id.org/linkedpipes/pipe/&gt; .
 @prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix tool: &lt;http://lod.linkedpipes.xyz/data/tool/&gt; .
+@prefix tool: &lt;https://w3id.org/linkedpipes/tool/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/bullzip&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip&gt; a lp:Script ;
     rdfs:label &quot;Bullzip&quot;@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/msaccess&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sqlfile&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/csvtopostgis&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis&gt; a lp:Script ;
     rdfs:label &quot;SQL POSTGIS Import&quot;@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sqlfile&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/postgisdb&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/images&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/images&gt; a dfd:DataStore ;
     rdfs:label &quot;Map Image (PNG)&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/qgisprintcomposer&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/qgisvectorlayer&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/postgistocsv&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv&gt; a lp:Script ;
     rdfs:label &quot;POSTGIS to CSV Export&quot;@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex &quot;2&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/postgisdb&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/csv&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/csv&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/pythonscript&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript&gt; a lp:Script ;
     rdfs:label &quot;Python Script&quot;@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex &quot;3&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/csv&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/ttl&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/csv&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/ttl&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/qgisprintcomposer&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer&gt; a lp:Script ;
     rdfs:label &quot;QGIS Print Composer&quot;@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex &quot;7&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/qgisvectorlayer&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/images&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/images&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jimport&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport&gt; a lp:Script ;
     rdfs:label &quot;RDF4J Import&quot;@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex &quot;4&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/ttl&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jdb&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/ttl&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jsparqlendpoint&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint&gt; a lp:Script ;
     rdfs:label &quot;RDF4J SPARQL Endpoint&quot;@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex &quot;5&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jdb&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sparqlresult&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sparqlunicornqgisplugin&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin&gt; a lp:Script ;
     rdfs:label &quot;SPARQLing Unicorn QGIS Plugin&quot;@en ;
     lp:partOf pipe:oghamcisp ;
     lp:pipeindex &quot;6&quot;^^xsd:int ;
     lp:usesTool tool:IV2WF71Z ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sparqlresult&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/qgisvectorlayer&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/csv&gt; a lp:CSVDataStore,
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/csv&gt; a lp:CSVDataStore,
         dfd:DataStore ;
     rdfs:label &quot;Ogham CSV&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/postgistocsv&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/postgisdb&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/msaccess&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess&gt; a dfd:DataStore ;
     rdfs:label &quot;CISP MS Access Database&quot;@en .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/postgisdb&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/postgisdb&gt; a dfd:DataStore ;
     rdfs:label &quot;Ogham PostGIS Database&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/csvtopostgis&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sqlfile&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/qgisvectorlayer&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/qgisvectorlayer&gt; a dfd:DataStore ;
     rdfs:label &quot;QGIS Vector Layer&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sparqlunicornqgisplugin&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sparqlresult&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jdb&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb&gt; a dfd:DataStore ;
     rdfs:label &quot;RDF4J SPARQL Repository&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jimport&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/ttl&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/ttl&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sparqlresult&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlresult&gt; a dfd:DataStore ;
     rdfs:label &quot;Ogham SPARQL Result&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jsparqlendpoint&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jdb&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jdb&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sqlfile&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sqlfile&gt; a dfd:DataStore ;
     rdfs:label &quot;SQL File&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/bullzip&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/msaccess&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/ttl&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/oghamcisp/ttl&gt; a dfd:DataStore ;
     rdfs:label &quot;Ogham TTL&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/pythonscript&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/csv&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/csv&gt; .
 
 pipe:oghamcisp a lp:LinkedPipe ;
     rdfs:label &quot;Ogham CISP&quot;@en ;
-    lp:hasInput &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/msaccess&gt; ;
-    lp:hasOutput &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/images&gt; ;
-    lp:members &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/bullzip&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/csvtopostgis&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/postgistocsv&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/pythonscript&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/qgisprintcomposer&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jimport&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/rdf4jsparqlendpoint&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/oghamcisp/sparqlunicornqgisplugin&gt; ;
+    lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/msaccess&gt; ;
+    lp:hasOutput &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/images&gt; ;
+    lp:members &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/bullzip&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/csvtopostgis&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/postgistocsv&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/pythonscript&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/qgisprintcomposer&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jimport&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/rdf4jsparqlendpoint&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/oghamcisp/sparqlunicornqgisplugin&gt; ;
     rdfs:comment &quot;From the CISP MS Access database through PostGIS to Turtle, an RDF4J endpoint and QGIS.&quot;@en ;
     foaf:page &lt;https://linkedpipes.xyz/pipe/oghamcisp.html&gt; .
 

@@ -23,7 +23,7 @@
 
 :LinkedPipe rdf:type owl:Class ;
     rdfs:label "Linked Pipe"@en ;
-    rdfs:comment "A research workflow made of steps (lp:Script) that are connected by data stores. Has a URI of the form http://lod.linkedpipes.xyz/data/pipe/<id>."@en .
+    rdfs:comment "A research workflow made of steps (lp:Script) that are connected by data stores. Has a URI of the form https://w3id.org/linkedpipes/pipe/<id>."@en .
 
 :Script rdf:type owl:Class ;
     rdfs:subClassOf prov:Agent ;

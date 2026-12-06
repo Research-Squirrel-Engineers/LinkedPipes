@@ -10,7 +10,7 @@ LP = "http://linkedpipes.xyz/ontology/"
 NS = {LP: "lp:", "https://w3id.org/dfd/1.0.0/": "dfd:", "http://www.w3.org/ns/prov#": "prov:",
       "http://www.w3.org/2001/XMLSchema#": "xsd:", "http://www.w3.org/2000/01/rdf-schema#": "rdfs:",
       "http://www.w3.org/2002/07/owl#": "owl:", "http://www.wikidata.org/entity/": "wd:",
-      "http://lod.linkedpipes.xyz/data/tool/": "tool:"}
+      "https://w3id.org/linkedpipes/tool/": "tool:"}
 
 
 def short(u) -> str:

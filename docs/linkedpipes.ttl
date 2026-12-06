@@ -3,8 +3,8 @@
 # Credits: Linked Pasts Community
 
 @prefix rset: <http://rsetools.squirrel.link#> .
-@prefix tool: <http://lod.linkedpipes.xyz/data/tool/> .
-@prefix pipe: <http://lod.linkedpipes.xyz/data/pipe/> .
+@prefix tool: <https://w3id.org/linkedpipes/tool/> .
+@prefix pipe: <https://w3id.org/linkedpipes/pipe/> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix wdt: <http://www.wikidata.org/prop/direct/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
@@ -261,8 +261,8 @@ tool:TDTMH4I3 rset:outputFormat rset:CSV.
 
 #
 @prefix rset: <http://rsetools.squirrel.link#> .
-@prefix tool: <http://lod.linkedpipes.xyz/data/tool/> .
-@prefix pipe: <http://lod.linkedpipes.xyz/data/pipe/> .
+@prefix tool: <https://w3id.org/linkedpipes/tool/> .
+@prefix pipe: <https://w3id.org/linkedpipes/pipe/> .
 @prefix wd: <http://www.wikidata.org/entity/> .
 @prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .

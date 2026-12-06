@@ -10,7 +10,7 @@
 <header><h1>Samian Research</h1>
 <p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
 <div class="card"><p>From the Samian Research database through views and Python to Linked Open Data.</p>
-<table class="kv"><tr><th>Pipe URI</th><td><code>http://lod.linkedpipes.xyz/data/pipe/samianresearch</code></td></tr>
+<table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/samianresearch</code></td></tr>
 <tr><th>Goes in</th><td>Samian Research Database</td></tr><tr><th>Comes out</th><td>RDF4J LOSW Repository, WikiProject Linked Open Samian Ware</td></tr>
 <tr><th>Steps / data stores</th><td>7 / 7</td></tr>
 <tr><th>Download</th><td><a href="../rdf/samianresearch.ttl">Turtle</a> &middot; <a href="../rdf/samianresearch.jsonld">JSON-LD</a> &middot; <a href="../svg/samianresearch.svg">graphic (SVG)</a> &middot; <a href="../svg/samianresearch-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/samianresearch.txt">source text</a></td></tr></table></div>
@@ -29,112 +29,112 @@
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
-@prefix pipe: &lt;http://lod.linkedpipes.xyz/data/pipe/&gt; .
+@prefix pipe: &lt;https://w3id.org/linkedpipes/pipe/&gt; .
 @prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/cond&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/cond&gt; a lp:Script ;
     rdfs:label &quot;Wikidata or own triplestore&quot;@en ;
-    lp:next &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/qs&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/ttltordf4j&gt; ;
+    lp:next &lt;https://w3id.org/linkedpipes/pipe/samianresearch/qs&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j&gt; ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;5&quot;^^xsd:int ;
     rdfs:comment &quot;Decision point of the pipe.&quot;@en ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/lod&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/cfscripts&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts&gt; a lp:Script ;
     rdfs:label &quot;ColdFusion Scripts&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/postgisdb&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/views&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/views&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/postgistocsv&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv&gt; a lp:Script ;
     rdfs:label &quot;POSTGIS to CSV Export&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;2&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/views&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/csvs&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/views&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/csvs&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/python&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/python&gt; a lp:Script ;
     rdfs:label &quot;Python Script&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;3&quot;^^xsd:int ;
     rdfs:seeAlso &lt;https://github.com/RGZM/samian-lod/blob/main/py/_run_py3.py&gt; ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/csvs&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/lod&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/csvs&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/rdf4jdb&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb&gt; a dfd:DataStore ;
     rdfs:label &quot;RDF4J LOSW Repository&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/ttltordf4j&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/lod&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/userinput&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/userinput&gt; a lp:Script ;
     rdfs:label &quot;User Community Input&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/samianresearch&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/postgisdb&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/wikidata&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/wikidata&gt; a dfd:DataStore ;
     rdfs:label &quot;WikiProject Linked Open Samian Ware&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/qs&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/qs&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/csvs&gt; a lp:CSVDataStore,
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/csvs&gt; a lp:CSVDataStore,
         dfd:DataStore ;
     rdfs:label &quot;Samian Research CSVs&quot;@en ;
     rdfs:seeAlso &lt;https://www1.rgzm.de/ips/lod/&gt; ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/postgistocsv&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/views&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/views&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/postgisdb&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb&gt; a dfd:DataStore ;
     rdfs:label &quot;Samian Research PostGIS&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/userinput&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/samianresearch&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/userinput&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/qs&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/qs&gt; a lp:Script ;
     rdfs:label &quot;QuickStatements 2 (Q29032512)&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;6&quot;^^xsd:int ;
     owl:sameAs wd:Q29032512 ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/wikidata&gt; .
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/wikidata&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/samianresearch&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch&gt; a dfd:DataStore ;
     rdfs:label &quot;Samian Research Database&quot;@en ;
     rdfs:seeAlso &lt;https://www.rgzm.de/samian&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/ttltordf4j&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j&gt; a lp:Script ;
     rdfs:label &quot;RDF4J Import JAVA Maven Tool&quot;@en ;
     lp:partOf pipe:samianresearch ;
     lp:pipeindex &quot;4&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/lod&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/rdf4jdb&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/views&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/views&gt; a dfd:DataStore ;
     rdfs:label &quot;Samian Research PostGIS Views&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/cfscripts&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/postgisdb&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/lod&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/samianresearch/lod&gt; a dfd:DataStore ;
     rdfs:label &quot;Linked Open Samian Ware&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/RGZM/samian-lod/tree/main/data&gt; ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/python&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/csvs&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/samianresearch/python&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/samianresearch/csvs&gt; .
 
 pipe:samianresearch a lp:LinkedPipe ;
     rdfs:label &quot;Samian Research&quot;@en ;
-    lp:hasInput &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/samianresearch&gt; ;
-    lp:hasOutput &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/rdf4jdb&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/wikidata&gt; ;
-    lp:members &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/cfscripts&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/cond&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/postgistocsv&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/python&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/qs&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/ttltordf4j&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/samianresearch/userinput&gt; ;
+    lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/samianresearch/samianresearch&gt; ;
+    lp:hasOutput &lt;https://w3id.org/linkedpipes/pipe/samianresearch/rdf4jdb&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/samianresearch/wikidata&gt; ;
+    lp:members &lt;https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/samianresearch/cond&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/samianresearch/postgistocsv&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/samianresearch/python&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/samianresearch/qs&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/samianresearch/ttltordf4j&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/samianresearch/userinput&gt; ;
     rdfs:comment &quot;From the Samian Research database through views and Python to Linked Open Data.&quot;@en ;
     foaf:page &lt;https://linkedpipes.xyz/pipe/samianresearch.html&gt; .
 

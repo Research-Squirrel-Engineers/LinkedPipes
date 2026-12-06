@@ -10,7 +10,7 @@
 <header><h1>Ogham Recogito to QGIS</h1>
 <p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
 <div class="card"><p>The Jules Verne workflow applied to the Ogham inscriptions of the CIIC.</p>
-<table class="kv"><tr><th>Pipe URI</th><td><code>http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis</code></td></tr>
+<table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis</code></td></tr>
 <tr><th>Goes in</th><td>csv, CIIC 1945 Vol.1, CIIC Scan, ciic_82_83.PNG, Recogito fcefbnt6ajqg8t, fcefbnt6ajqg8t.csv, fcefbnt6ajqg8t_edit.csv, Ogham SPARQL Resultv, QGIS Vector Layerv, Map Image (PNG)</td></tr><tr><th>Comes out</th><td>Map PDF, CIIC 1945 Vol.1, CIIC Scan, ciic_82_83.PNG, Recogito fcefbnt6ajqg8t, fcefbnt6ajqg8t.csv, fcefbnt6ajqg8t_edit.csv, Ogham SPARQL Resultv, QGIS Vector Layerv, Map Image (PNG)</td></tr>
 <tr><th>Steps / data stores</th><td>6 / 16</td></tr>
 <tr><th>Download</th><td><a href="../rdf/ogham_recogito_qgis.ttl">Turtle</a> &middot; <a href="../rdf/ogham_recogito_qgis.jsonld">JSON-LD</a> &middot; <a href="../svg/ogham_recogito_qgis.svg">graphic (SVG)</a> &middot; <a href="../svg/ogham_recogito_qgis-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/ogham_recogito_qgis.txt">source text</a></td></tr></table></div>
@@ -29,156 +29,156 @@
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
-@prefix pipe: &lt;http://lod.linkedpipes.xyz/data/pipe/&gt; .
+@prefix pipe: &lt;https://w3id.org/linkedpipes/pipe/&gt; .
 @prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix tool: &lt;http://lod.linkedpipes.xyz/data/tool/&gt; .
+@prefix tool: &lt;https://w3id.org/linkedpipes/tool/&gt; .
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/book&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book&gt; a dfd:DataStore ;
     rdfs:label &quot;CIIC 1945 Vol.1&quot;@en ;
     owl:sameAs wd:Q70256237 .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv8283&gt; a lp:CSVDataStore,
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283&gt; a lp:CSVDataStore,
         dfd:DataStore ;
     rdfs:label &quot;fcefbnt6ajqg8t.csv&quot;@en .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv8283edit&gt; a lp:CSVDataStore,
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit&gt; a lp:CSVDataStore,
         dfd:DataStore ;
     rdfs:label &quot;fcefbnt6ajqg8t_edit.csv&quot;@en .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/images&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images&gt; a dfd:DataStore ;
     rdfs:label &quot;Map Image (PNG)&quot;@en .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/img8283&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283&gt; a dfd:DataStore ;
     rdfs:label &quot;ciic_82_83.PNG&quot;@en .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/pdf&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf&gt; a dfd:DataStore ;
     rdfs:label &quot;CIIC Scan&quot;@en .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgismap&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap&gt; a dfd:DataStore ;
     rdfs:label &quot;Map PDF&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgisprintcomposer&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgislayerenriched&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgisprintcomposer&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer&gt; a lp:Script ;
     rdfs:label &quot;QGIS 3.18 Print Composer&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;5&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgislayerenriched&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgismap&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgistool&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool&gt; a lp:Script ;
     rdfs:label &quot;QGIS 3.18 (Q1329181)&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;3&quot;^^xsd:int ;
     owl:sameAs wd:Q1329181 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/geojson&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgislayer&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgisvectorlayer&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer&gt; a dfd:DataStore ;
     rdfs:label &quot;QGIS Vector Layerv&quot;@en .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogito&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito&gt; a lp:Script ;
     rdfs:label &quot;Recogito (Q74692524)&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
     lp:usesTool tool:7FGCEY65 ;
     owl:sameAs wd:Q74692524 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitods&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogito8283&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283&gt; a dfd:DataStore ;
     rdfs:label &quot;Recogito fcefbnt6ajqg8t&quot;@en ;
     rdfs:seeAlso &lt;https://recogito.pelagios.org/document/fcefbnt6ajqg8t&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitoannotator&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator&gt; a lp:Script ;
     rdfs:label &quot;Recogito Annotation tool&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
     lp:usesTool tool:7FGCEY65 ;
     rdfs:seeAlso &lt;https://github.com/recogito/recogito-js&gt; ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitods&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitoexporter&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter&gt; a lp:Script ;
     rdfs:label &quot;Recogito Exporter&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;2&quot;^^xsd:int ;
     lp:usesTool tool:7FGCEY65 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/geojson&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/sparqlresult&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult&gt; a dfd:DataStore ;
     rdfs:label &quot;Ogham SPARQL Resultv&quot;@en .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; a lp:Script ;
     rdfs:label &quot;SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)&quot;@en ;
     lp:partOf pipe:ogham_recogito_qgis ;
     lp:pipeindex &quot;4&quot;^^xsd:int ;
     lp:usesTool tool:IV2WF71Z ;
     owl:sameAs wd:Q71937877 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgislayer&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgislayerenriched&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; a dfd:DataStore ;
     rdfs:label &quot;Annotated Recogito Dataset&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitoannotator&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitods&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv&gt; a lp:CSVDataStore,
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv&gt; a lp:CSVDataStore,
         dfd:DataStore ;
     rdfs:label &quot;csv&quot;@en .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/geojson&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson&gt; a dfd:DataStore ;
     rdfs:label &quot;geojson&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitoexporter&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/annotatedrecogitods&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgislayer&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer&gt; a dfd:DataStore ;
     rdfs:label &quot;QGIS Vector Layerv&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgistool&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/geojson&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/geojson&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgislayerenriched&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayerenriched&gt; a dfd:DataStore ;
     rdfs:label &quot;Enriched QGIS Vector Layer&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgislayer&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgislayer&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitods&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitods&gt; a dfd:DataStore ;
     rdfs:label &quot;recogitods&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogito&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv&gt; .
 
 pipe:ogham_recogito_qgis a lp:LinkedPipe ;
     rdfs:label &quot;Ogham Recogito to QGIS&quot;@en ;
-    lp:hasInput &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/book&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv8283&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv8283edit&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/images&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/img8283&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/pdf&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgisvectorlayer&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogito8283&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/sparqlresult&gt; ;
-    lp:hasOutput &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/book&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv8283&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/csv8283edit&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/images&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/img8283&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/pdf&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgismap&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgisvectorlayer&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogito8283&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/sparqlresult&gt; ;
-    lp:members &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgisprintcomposer&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/qgistool&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogito&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitoannotator&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/recogitoexporter&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; ;
+    lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult&gt; ;
+    lp:hasOutput &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/book&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/csv8283edit&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/images&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/img8283&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/pdf&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgismap&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisvectorlayer&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito8283&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlresult&gt; ;
+    lp:members &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgisprintcomposer&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/qgistool&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogito&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoannotator&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/recogitoexporter&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/ogham_recogito_qgis/sparqlunicorntool&gt; ;
     rdfs:comment &quot;The Jules Verne workflow applied to the Ogham inscriptions of the CIIC.&quot;@en ;
     foaf:page &lt;https://linkedpipes.xyz/pipe/ogham_recogito_qgis.html&gt; .
 

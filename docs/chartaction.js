@@ -190,7 +190,7 @@ var pipeIds = {"julesverne": "julesverne", "oghamcisp": "oghamcisp", "oghamciic"
 function updatePipeLinks() {
     var id = pipeIds[$('#pipeselect').val()];
     if (!id) { $('#pipelinks').html(' <em>(no RDF page for this example yet)</em>'); return; }
-    $('#pipelinks').html(' <a href="pipe/' + id + '.html">Pipe page</a> &middot; <a href="rdf/' + id + '.ttl">RDF (Turtle)</a> &middot; <a href="svg/' + id + '.svg">graphic (SVG)</a> &middot; URI <code>http://lod.linkedpipes.xyz/data/pipe/' + id + '</code>');
+    $('#pipelinks').html(' <a href="pipe/' + id + '.html">Pipe page</a> &middot; <a href="rdf/' + id + '.ttl">RDF (Turtle)</a> &middot; <a href="svg/' + id + '.svg">graphic (SVG)</a> &middot; URI <code>https://w3id.org/linkedpipes/pipe/' + id + '</code>');
 }
 $('#pipeselect').change(updatePipeLinks);
 $(updatePipeLinks);
@@ -204,7 +204,7 @@ function updateRdf() {
     var r = lpPipeToTurtle(id, label, meta.description || '', $('#code').val());
     $('#rdfout').text(r.turtle);
     var s = r.summary, esc = function (x) { return $('<div>').text(x).html(); };
-    $('#rdfsummary').html('<strong>URI</strong> <code>http://lod.linkedpipes.xyz/data/pipe/' + esc(id) + '</code><br>' +
+    $('#rdfsummary').html('<strong>URI</strong> <code>https://w3id.org/linkedpipes/pipe/' + esc(id) + '</code><br>' +
         '<strong>Goes in:</strong> ' + (s.inputs.map(esc).join(', ') || '&ndash;') + '<br><strong>Comes out:</strong> ' + (s.outputs.map(esc).join(', ') || '&ndash;') +
         '<br>' + s.steps + ' steps, ' + s.stores + ' data stores, ' + r.triples + ' triples' +
         (r.warnings.length ? '<br><em>Notes: ' + r.warnings.map(esc).join('; ') + '</em>' : ''));

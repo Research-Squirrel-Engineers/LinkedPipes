@@ -325,8 +325,8 @@ let createToolTTL = () => {
         let toolURI = "tool:" + toolID;
         let ttl = "";
         ttl += "@prefix rset: <http://rsetools.squirrel.link#> .\r\n";
-        ttl += "@prefix tool: <http://lod.linkedpipes.xyz/data/tool/> .\r\n";
-        ttl += "@prefix pipe: <http://lod.linkedpipes.xyz/data/pipe/> .\r\n";
+        ttl += "@prefix tool: <https://w3id.org/linkedpipes/tool/> .\r\n";
+        ttl += "@prefix pipe: <https://w3id.org/linkedpipes/pipe/> .\r\n";
         ttl += "@prefix wd: <http://www.wikidata.org/entity/> .\r\n";
         ttl += "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\r\n";
         ttl += "@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .\r\n\r\n";
@@ -505,8 +505,8 @@ let createPipeTTL = () => {
         let pipeURL = "pipe:" + pipeID;
         let ttl = "";
         ttl += "@prefix rset: <http://rsetools.squirrel.link#> .\r\n";
-        ttl += "@prefix tool: <http://lod.linkedpipes.xyz/data/tool/> .\r\n";
-        ttl += "@prefix pipe: <http://lod.linkedpipes.xyz/data/pipe/> .\r\n";
+        ttl += "@prefix tool: <https://w3id.org/linkedpipes/tool/> .\r\n";
+        ttl += "@prefix pipe: <https://w3id.org/linkedpipes/pipe/> .\r\n";
         ttl += "@prefix wd: <http://www.wikidata.org/entity/> .\r\n";
         ttl += "@prefix owl: <http://www.w3.org/2002/07/owl#> .\r\n";
         ttl += "@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .\r\n";

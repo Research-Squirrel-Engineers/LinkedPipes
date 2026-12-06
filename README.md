@@ -2,14 +2,15 @@
 
 Linked Pipes describes research workflows as Linked Data: data stores and tools, the steps between them, and links from every tool to Wikidata and, where it exists, to its record in [chublets.software](https://n4o-rse.github.io/chublets-wikibase-demo/). The idea came from the LinkedPasts working group (Linked Pasts IV, Mainz 2018) and is described by Thiery and Homburg (Linked Pasts 7 summary, [10.5281/zenodo.5795629](https://doi.org/10.5281/zenodo.5795629)).
 
-- **Site** (`docs/` is the GitHub Pages root, [linkedpipes.xyz](https://linkedpipes.xyz)): start page (`index.html`), the pipe pages (`pipe/`), a static tool registry (`tools/index.html`, generated from `linkedpipes.ttl`), the ontology page and the viewer.
+- **Site** (`docs/` is the GitHub Pages root, [linkedpipes.xyz](https://linkedpipes.xyz)): start page (`index.html`), the pipe pages (`pipe/`), a static tool registry with search field (`tools/index.html`, generated from `linkedpipes.ttl` and `linkedpipes-chublets.ttl`), the ontology page and the viewer.
 - **Viewer** (`docs/viewer.html`): draws a pipe from text in flowchart.js format (`docs/pipes_txt/*.txt`) and turns it into RDF (Turtle) in the browser.
 - **Ontology** (`ontology/`, page `docs/ontology.html`): the Linked Pipes Ontology extends the DFD ontology and PROV-O. Rebuild the page with `python py/build_ontology_page.py` (needs `rdflib`).
-- **Tool registry** (`linkedpipes.ttl`): tools with description, formats, links and `owl:sameAs` to Wikidata. The old viewer in `tools/` still queries an external SPARQL endpoint and is not part of the site.
+- **Chublets as tools** (`linkedpipes-chublets.ttl`, generated, do not edit): all chublets of [chublets.software](https://n4o-rse.github.io/chublets-wikibase-demo/) as registry entries. Regenerate with `python py/import_chublets.py <export>.ttl` (the Turtle export in `dist/` of the static copy), then `python py/build_pipes.py`. A chublet whose Wikidata item is already in `linkedpipes.ttl` is not added twice; generated entries are matched in pipes by their Wikidata id only, never by name.
+- **Tool registry** (`linkedpipes.ttl`, hand-kept): tools with description, formats, links and `owl:sameAs` to Wikidata. The old viewer in `tools/` still queries an external SPARQL endpoint and is not part of the site.
 
 ## One URI and one page per pipe
 
-Every pipe in `docs/pipes_txt/` gets the URI `http://lod.linkedpipes.xyz/data/pipe/<id>` (its steps and data stores are `<pipe URI>/<node id>`), RDF in Turtle and JSON-LD (`docs/rdf/`), two graphics (`docs/svg/`) and a page (`docs/pipe/<id>.html`) that shows which tools a step uses, what goes in (`dfd:fromEntity`) and what comes out (`dfd:toEntity`), and the Turtle itself. Rebuild everything with `pip install rdflib` and `python py/build_pipes.py`. Pipe pages: `docs/pipe/index.html`.
+Every pipe in `docs/pipes_txt/` gets the URI `https://w3id.org/linkedpipes/pipe/<id>` (its steps and data stores are `<pipe URI>/<node id>`), RDF in Turtle and JSON-LD (`docs/rdf/`), two graphics (`docs/svg/`) and a page (`docs/pipe/<id>.html`) that shows which tools a step uses, what goes in (`dfd:fromEntity`) and what comes out (`dfd:toEntity`), and the Turtle itself. Rebuild everything with `pip install rdflib` and `python py/build_pipes.py`. Pipe pages: `docs/pipe/index.html`.
 
 ## Example: Alligator
 
@@ -24,3 +25,7 @@ See `CITATION.cff`. The tool and pipe records are also described in the CAA 2026
 ## Licence
 
 Code under the licence in `LICENSE`; registry data under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/).
+
+## Permanent addresses (w3id)
+
+Pipes and tools use `https://w3id.org/linkedpipes/`. The redirect rules and the README for the pull request to [perma-id/w3id.org](https://github.com/perma-id/w3id.org) are in `w3id/linkedpipes/` (copy the folder to `ids/linkedpipes/`). Until the pull request is merged, the pipe pages are reached via https://research-squirrel-engineers.github.io/LinkedPipes/. The ontology namespace `http://linkedpipes.xyz/ontology/` is unchanged.

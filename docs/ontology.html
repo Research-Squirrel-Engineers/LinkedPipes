@@ -33,73 +33,73 @@ Ontology files: <a href="ontology/dfd_lp_ext.ttl">dfd_lp_ext.ttl</a> (header), t
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
-@prefix pipe: &lt;http://lod.linkedpipes.xyz/data/pipe/&gt; .
+@prefix pipe: &lt;https://w3id.org/linkedpipes/pipe/&gt; .
 @prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix tool: &lt;http://lod.linkedpipes.xyz/data/tool/&gt; .
+@prefix tool: &lt;https://w3id.org/linkedpipes/tool/&gt; .
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligator&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; a lp:Script ;
     rdfs:label &quot;Alligator, alligator-py (Q74004218)&quot;@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
     lp:usesTool tool:JDAH36PP,
         tool:P8T2WD5C ;
     owl:sameAs wd:Q74004218 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligatorfile&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/relations&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligatorca&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorca&gt; a lp:Script ;
     rdfs:label &quot;alligator-ca (R)&quot;@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
     lp:usesTool tool:K3M9QX7A ;
     rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator-ca&gt; ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/counts&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligatorfile&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/alligator/amt&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator/amt&gt; a lp:Script ;
     rdfs:label &quot;Academic Meta Tool, amt-engine (Q74003194)&quot;@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex &quot;2&quot;^^xsd:int ;
     lp:usesTool tool:E6N4HV2B,
         tool:H9ASQQT5 ;
     owl:sameAs wd:Q74003194 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/relations&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/chronology&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/chronology&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/alligator/chronology&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator/chronology&gt; a dfd:DataStore ;
     rdfs:label &quot;Chronology (TTL, Cypher, HTML)&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/amt&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/relations&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/amt&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; .
 
 pipe:alligator a lp:LinkedPipe ;
     rdfs:label &quot;Alligator pipe&quot;@en ;
-    lp:hasInput &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/counts&gt; ;
-    lp:hasOutput &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/chronology&gt; ;
-    lp:members &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligator&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligatorca&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/amt&gt; ;
+    lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; ;
+    lp:hasOutput &lt;https://w3id.org/linkedpipes/pipe/alligator/chronology&gt; ;
+    lp:members &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorca&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/alligator/amt&gt; ;
     rdfs:comment &quot;Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026).&quot;@en ;
     foaf:page &lt;https://linkedpipes.xyz/pipe/alligator.html&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligatorfile&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; a dfd:DataStore ;
     rdfs:label &quot;Alligator file (.agt)&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator&gt; ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligatorca&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/counts&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorca&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/alligator/counts&gt; a lp:CSVDataStore,
+&lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; a lp:CSVDataStore,
         dfd:DataStore ;
     rdfs:label &quot;Counts and dates (CSV)&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator-ca&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/alligator/relations&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; a dfd:DataStore ;
     rdfs:label &quot;Allen relations (TTL, Cypher, CSV)&quot;@en ;
     rdfs:seeAlso &lt;https://github.com/n4o-rse/alligator-py&gt; ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligator&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/alligator/alligatorfile&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; .
 
 </pre>
 </body></html>

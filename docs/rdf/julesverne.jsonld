@@ -1,354 +1,34 @@
 [
   {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitods",
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/geojson",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Recogito Dataset"
+        "@value": "GeoJSON"
       }
     ],
     "http://www.w3.org/ns/prov#wasAttributedTo": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogito"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter"
       }
     ],
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/csv"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods"
       }
     ]
   },
   {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoannotator",
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgistool",
     "@type": [
       "http://linkedpipes.xyz/ontology/Script"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "1"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/usesTool": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/tool/7FGCEY65"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Recogito Annotation tool"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://github.com/recogito/recogito-js"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitods"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/annotatedrecogitods"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/csv",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Jules_Vernes_Five_Weeks_in_a_balloon.txt"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
-      {
-        "@id": "https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayer",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "QGIS Vector Layer"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgistool"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/geojson"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgismap",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Map PDF"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgisprintcomposer"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayerenriched"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/annotatedrecogitods",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Annotated Recogito Dataset"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoannotator"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitods"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogito",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "0"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/usesTool": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/tool/7FGCEY65"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Recogito (Q74692524)"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#sameAs": [
-      {
-        "@id": "http://www.wikidata.org/entity/Q74692524"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/csv"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitods"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayerenriched",
-    "@type": [
-      "https://w3id.org/dfd/1.0.0/DataStore"
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Enriched QGIS Vector Layer"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasAttributedTo": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/sparqlunicorntool"
-      }
-    ],
-    "http://www.w3.org/ns/prov#wasDerivedFrom": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayer"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/LinkedPipe"
-    ],
-    "http://linkedpipes.xyz/ontology/hasInput": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/csv"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/hasOutput": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgismap"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/members": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogito"
-      },
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoannotator"
-      },
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoexporter"
-      },
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgistool"
-      },
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/sparqlunicorntool"
-      },
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgisprintcomposer"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#comment": [
-      {
-        "@language": "en",
-        "@value": "Annotating a text in Recogito, exporting GeoJSON and enriching a QGIS layer through SPARQL."
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "Jules Verne example"
-      }
-    ],
-    "http://xmlns.com/foaf/0.1/page": [
-      {
-        "@id": "https://linkedpipes.xyz/pipe/julesverne.html"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgisprintcomposer",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "5"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "QGIS 3.18 Print Composer"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayerenriched"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgismap"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/sparqlunicorntool",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/pipeindex": [
-      {
-        "@type": "http://www.w3.org/2001/XMLSchema#int",
-        "@value": "4"
-      }
-    ],
-    "http://linkedpipes.xyz/ontology/usesTool": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/tool/IV2WF71Z"
-      }
-    ],
-    "http://www.w3.org/2000/01/rdf-schema#label": [
-      {
-        "@language": "en",
-        "@value": "SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)"
-      }
-    ],
-    "http://www.w3.org/2002/07/owl#sameAs": [
-      {
-        "@id": "http://www.wikidata.org/entity/Q71937877"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/fromEntity": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayer"
-      }
-    ],
-    "https://w3id.org/dfd/1.0.0/toEntity": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayerenriched"
-      }
-    ]
-  },
-  {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgistool",
-    "@type": [
-      "http://linkedpipes.xyz/ontology/Script"
-    ],
-    "http://linkedpipes.xyz/ontology/partOf": [
-      {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne"
       }
     ],
     "http://linkedpipes.xyz/ontology/pipeindex": [
@@ -370,45 +50,88 @@
     ],
     "https://w3id.org/dfd/1.0.0/fromEntity": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/geojson"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/geojson"
       }
     ],
     "https://w3id.org/dfd/1.0.0/toEntity": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayer"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayer"
       }
     ]
   },
   {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/geojson",
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched",
     "@type": [
       "https://w3id.org/dfd/1.0.0/DataStore"
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "GeoJSON"
+        "@value": "Enriched QGIS Vector Layer"
       }
     ],
     "http://www.w3.org/ns/prov#wasAttributedTo": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoexporter"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool"
       }
     ],
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/annotatedrecogitods"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayer"
       }
     ]
   },
   {
-    "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoexporter",
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator",
     "@type": [
       "http://linkedpipes.xyz/ontology/Script"
     ],
     "http://linkedpipes.xyz/ontology/partOf": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "1"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "https://w3id.org/linkedpipes/tool/7FGCEY65"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Recogito Annotation tool"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/recogito/recogito-js"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitods"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne"
       }
     ],
     "http://linkedpipes.xyz/ontology/pipeindex": [
@@ -419,7 +142,7 @@
     ],
     "http://linkedpipes.xyz/ontology/usesTool": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/tool/7FGCEY65"
+        "@id": "https://w3id.org/linkedpipes/tool/7FGCEY65"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#label": [
@@ -430,12 +153,289 @@
     ],
     "https://w3id.org/dfd/1.0.0/fromEntity": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/annotatedrecogitods"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods"
       }
     ],
     "https://w3id.org/dfd/1.0.0/toEntity": [
       {
-        "@id": "http://lod.linkedpipes.xyz/data/pipe/julesverne/geojson"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/geojson"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitods",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Recogito Dataset"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogito"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/csv"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgismap",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Map PDF"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayer",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "QGIS Vector Layer"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgistool"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/geojson"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/csv",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Jules_Vernes_Five_Weeks_in_a_balloon.txt"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/LinkedPipe"
+    ],
+    "http://linkedpipes.xyz/ontology/hasInput": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/csv"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/hasOutput": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgismap"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/members": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogito"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgistool"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool"
+      },
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "Annotating a text in Recogito, exporting GeoJSON and enriching a QGIS layer through SPARQL."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Jules Verne example"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/page": [
+      {
+        "@id": "https://linkedpipes.xyz/pipe/julesverne.html"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Annotated Recogito Dataset"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitods"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "5"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "QGIS 3.18 Print Composer"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgismap"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "4"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "https://w3id.org/linkedpipes/tool/IV2WF71Z"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#sameAs": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q71937877"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayer"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogito",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "0"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "https://w3id.org/linkedpipes/tool/7FGCEY65"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Recogito (Q74692524)"
+      }
+    ],
+    "http://www.w3.org/2002/07/owl#sameAs": [
+      {
+        "@id": "http://www.wikidata.org/entity/Q74692524"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/csv"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/recogitods"
       }
     ]
   }

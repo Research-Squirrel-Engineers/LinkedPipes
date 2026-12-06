@@ -21,6 +21,12 @@ var LP_REGISTRY = [
   "qid": "Q22094624"
  },
  {
+  "id": "GHL1F3LB",
+  "name": "profileAAR",
+  "qid": "Q74823867",
+  "exact": true
+ },
+ {
   "id": "H9ASQQT5",
   "name": "Academic Meta Tool",
   "qid": "Q74003194"
@@ -46,6 +52,12 @@ var LP_REGISTRY = [
   "qid": ""
  },
  {
+  "id": "LLK1NXBR",
+  "name": "QSKOS Plugin - Semantic Annotation for QGIS",
+  "qid": "Q141818802",
+  "exact": true
+ },
+ {
   "id": "MS8B972N",
   "name": "xTriples",
   "qid": "Q74526175"
@@ -69,6 +81,12 @@ var LP_REGISTRY = [
   "id": "TDTMH4I3",
   "name": "World Historical Gazetteer",
   "qid": "Q104041123"
+ },
+ {
+  "id": "UMZUEEQA",
+  "name": "Text mining minion",
+  "qid": "Q74824570",
+  "exact": true
  },
  {
   "id": "Z7KB55H9",

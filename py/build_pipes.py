@@ -12,7 +12,7 @@ import re
 import textwrap
 from pathlib import Path
 
-from rdflib import Graph, URIRef, RDF, RDFS, OWL
+from rdflib import Graph, URIRef, RDF, RDFS, OWL, DCTERMS
 
 import lp_pipes as L
 
@@ -231,7 +231,7 @@ def index_page(ids: list[str], graphs: dict[str, Graph]) -> str:
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linked Pipes: pipes</title>
 <link rel="stylesheet" href="../style.css"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body><header><h1>Linked Pipes: all pipes</h1><p class="sub"><a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a> &middot; <a href="../rdf/all.ttl">all pipes as Turtle</a></p></header>
-<p>Every pipe has a URI under <code>http://lod.linkedpipes.xyz/data/pipe/</code> and a page that shows which tools it uses and what goes in and out.</p>
+<p>Every pipe has a URI under <code>https://w3id.org/linkedpipes/pipe/</code> and a page that shows which tools it uses and what goes in and out.</p>
 <table><tr><th>Pipe</th><th>URI</th><th>About</th><th>RDF and graphic</th></tr>{rows}</table></body></html>
 """
 
@@ -243,6 +243,7 @@ def tools_page(reg: Graph, graphs: dict[str, Graph]) -> str:
         for _, _, t in g.triples((None, L.LP.usesTool, None)):
             used.setdefault(t, []).append(pid)
     items = []
+    n_gen = sum(1 for t in reg.subjects(RDF.type, L.RSET.Tool) if (t, DCTERMS.source, None) in reg)
     for t in sorted(reg.subjects(RDF.type, L.RSET.Tool), key=lambda x: str(next(reg.objects(x, L.RSET.name), "")).lower()):
         tid = str(t).split("/")[-1]
         get = lambda p: [str(o) for o in reg.objects(t, p)]
@@ -259,9 +260,26 @@ def tools_page(reg: Graph, graphs: dict[str, Graph]) -> str:
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linked Pipes: tool registry</title>
 <link rel="stylesheet" href="../style.css"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
 <body><header><h1>Linked Pipes: tool registry</h1><p class="sub"><a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../pipe/index.html">All pipes</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../linkedpipes.ttl">linkedpipes.ttl</a></p></header>
-<p>{len(items)} tools, described in <code>linkedpipes.ttl</code> and linked to Wikidata where possible. Each tool has a URI of the form <code>http://lod.linkedpipes.xyz/data/tool/&lt;id&gt;</code>.</p>
-<table><tr><th>Tool</th><th>Description</th><th>Wikidata</th><th>Links</th><th>Formats</th><th>Used in pipes</th></tr>
-{"".join(items)}</table></body></html>
+<p><span id="count">{len(items)}</span> of {len(items)} tools: the hand-kept entries of <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and the {n_gen} chublets taken over from <a href="https://n4o-rse.github.io/chublets-wikibase-demo/">chublets.software</a> (<a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a>, generated). Each tool has a URI of the form <code>https://w3id.org/linkedpipes/tool/&lt;id&gt;</code>.</p>
+<p><input id="q" type="search" placeholder="Search by name, description, Wikidata id, link or pipe ..." autofocus style="width:100%;max-width:36rem;padding:.5rem .7rem;font:inherit;border:1px solid #c9bfa8;border-radius:6px"></p>
+<table id="tools"><tr><th>Tool</th><th>Description</th><th>Wikidata</th><th>Links</th><th>Formats</th><th>Used in pipes</th></tr>
+{"".join(items)}</table>
+<script>
+(function () {{
+  var q = document.getElementById('q'), rows = [].slice.call(document.querySelectorAll('#tools tr')).slice(1), n = document.getElementById('count');
+  var texts = rows.map(function (r) {{ return r.textContent.toLowerCase(); }});
+  function run() {{
+    var t = q.value.toLowerCase().split(/\s+/).filter(Boolean), c = 0;
+    rows.forEach(function (r, i) {{
+      var ok = t.every(function (w) {{ return texts[i].indexOf(w) >= 0; }});
+      r.style.display = ok ? '' : 'none'; if (ok) c++;
+    }});
+    n.textContent = c;
+  }}
+  q.addEventListener('input', run);
+  if (location.hash.indexOf('#q=') === 0) {{ q.value = decodeURIComponent(location.hash.slice(3)); run(); }}
+}})();
+</script></body></html>
 """
 
 
@@ -287,8 +305,9 @@ def main() -> None:
         allg.bind(pre, ns)
     # data for the browser conversion (docs/pipetordf.js): tool registry and pipe labels
     import json
-    tools = [{"id": str(t).split("/")[-1], "name": str(next(reg.objects(t, L.RSET.name), "")), "qid": str(next(reg.objects(t, L.RSET.wikidataid), ""))}
-             for t in sorted(reg.subjects(RDF.type, L.RSET.Tool), key=str)]
+    tools = [{"id": str(t).split("/")[-1], "name": str(next(reg.objects(t, L.RSET.name), "")), "qid": str(next(reg.objects(t, L.RSET.wikidataid), "")),
+              **({"exact": True} if (t, DCTERMS.source, None) in reg else {})}
+             for t in sorted(reg.subjects(RDF.type, L.RSET.Tool), key=str) if (t, L.RSET.wikidataid, None) in reg or (t, DCTERMS.source, None) not in reg]
     (docs / "registry.js").write_text("/* generated by py/build_pipes.py from linkedpipes.ttl */\nvar LP_REGISTRY = " + json.dumps(tools, indent=1) + ";\n", encoding="utf8")
     meta = {k: {"label": v[0], "description": v[1]} for k, v in L.PIPES.items()}
     (docs / "pipemeta.js").write_text("/* generated by py/build_pipes.py */\nvar PIPE_META = " + json.dumps(meta, indent=1) + ";\n", encoding="utf8")
@@ -298,6 +317,8 @@ def main() -> None:
     (docs / "tools" / "index.html").write_text(tools_page(reg, graphs), encoding="utf8")
     (docs / "ontology").mkdir(exist_ok=True)
     (docs / "ontology" / "dfd_lp_ext.ttl").write_text((ROOT / "ontology/dfd_lp_ext.ttl").read_text(encoding="utf8"), encoding="utf8")
+    if (ROOT / "linkedpipes-chublets.ttl").exists():
+        (docs / "linkedpipes-chublets.ttl").write_text((ROOT / "linkedpipes-chublets.ttl").read_text(encoding="utf8"), encoding="utf8")
     (docs / "linkedpipes.ttl").write_text((ROOT / "linkedpipes.ttl").read_text(encoding="utf8"), encoding="utf8")
     import build_ontology_page
     build_ontology_page.main()

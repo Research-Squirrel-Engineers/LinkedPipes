@@ -1,17 +1,17 @@
-# Patch LinkedPipes v4 (2026-12-06), kumulativ: enthält v1 bis v3, über dem bereits eingespielten v2 anwenden
+# LinkedPipes patch v5 (cumulative: contains v1 to v4 and everything below)
 
-Anwenden: ZIP im Wurzelordner des Repos entpacken (überschreiben), dann in Windows cmd (eine Zeile):
-`pip install -r requirements.txt && cd py && python build_pipes.py && cd .. && git add -A && git commit -m "Start page, tool registry, browser RDF" && git push`
+## What is in it
+- **w3id base URI**: pipes `https://w3id.org/linkedpipes/pipe/<id>`, tools `https://w3id.org/linkedpipes/tool/<id>` (replaces `http://lod.linkedpipes.xyz/data/...`) in the converter (Python and browser), registry, pages, RDF, README. The ontology namespace `http://linkedpipes.xyz/ontology/` is unchanged.
+- **w3id registration** `w3id/linkedpipes/` (README.md + .htaccess): `linkedpipes` is free in `ids/` of perma-id/w3id.org. Copy the folder to `ids/linkedpipes/` in a fork and open a pull request. The pages must be live before (they are).
+- **All chublets as tools**: `py/import_chublets.py` + generated `linkedpipes-chublets.ttl` (417 new tools, 3 existing tools linked via Wikidata id). `linkedpipes.ttl` is untouched except for the URI base.
+- **Tool registry page** `docs/tools/index.html` with search field; pipes match generated tools by Wikidata id only.
+- Rebuilt `docs/` (pipes, RDF, SVG, ontology page). JS and Python give isomorphic RDF for all 8 pipes.
 
-## Neu gegenüber v2
-1. **Startseite** `docs/index.html` im Stil der alten linkedpipes.xyz (Idee, Links, Credits, Logo) mit Kacheln (Pipes, Viewer, Tool-Registry, Ontologie) und den Pipes Alligator (neues Design) und Samian Research als Grafik. Der Viewer liegt jetzt unter `docs/viewer.html`.
-2. **Tool-Registry statt toter Link**: `docs/tools/index.html` wird aus `linkedpipes.ttl` erzeugt (16 Tools, Wikidata, Links, Formate, "Used in pipes"). Der alte Viewer unter `tools/` fragt einen externen SPARQL-Endpoint ab (java-dev.rgzm.de) und kennt die neuen Einträge nicht; er bleibt unangetastet im Repo, gehört aber nicht zur Site.
-3. Alle Seiten verlinken untereinander (Start, Viewer, Ontologie, alle Pipes, Registry); die Tool-Links der Pipe-Seiten springen auf den Eintrag in der Registry. Alle relativen Links sind per Skript geprüft.
-4. **Umwandlung im Browser** (aus v3): `docs/pipetordf.js`, `docs/registry.js`, `docs/pipemeta.js`, Panel "This pipe as RDF" im Viewer.
-5. `docs/linkedpipes.ttl` und `docs/ontology/dfd_lp_ext.ttl` werden beim Build in die Site kopiert, damit die Downloads auf Pages funktionieren.
-6. Pipe-Grafiken passen sich der Breite an (kein Abschneiden mehr).
+## Apply (Windows cmd, one line, from the repo root)
+```
+tar -xf LinkedPipes_patch_v5.zip && pip install -r requirements.txt && cd py && python build_pipes.py && cd .. && git add -A && git commit -m "w3id base URI, chublets as tools, registry search" && git push
+```
+(Rebuilding is optional; `docs/` is already built. To refresh the chublets: `python py/import_chublets.py PATH\TO\dist\n4o-rse.github.io-chublets-wikibase-demo.ttl`.)
 
-## Zu prüfen
-- GitHub Pages muss auf den Ordner `docs/` zeigen (Settings, Pages). Die Site liegt dann unter dem Pages-Pfad des Repos; die kanonischen URLs (linkedpipes.xyz, lod.linkedpipes.xyz) setzen eine passende Domain-Weiterleitung voraus.
-- `viewer.linkedpipes.xyz` (falls auf diese Site zeigt) landet jetzt auf der Startseite; der Viewer ist unter `/viewer.html`.
-- Weiter offen: Static-Q-Nummern für alligator-ca, alligator-py, AMT, amt-engine; amt-engine-Beschreibung prüfen; CITATION.cff-Lücken (Homburg, Version, DOI); Ja/Nein-Zweige gehen im RDF verloren; `cuneiform_3d` hat noch keine Seite.
+## Check
+Open `https://research-squirrel-engineers.github.io/LinkedPipes/tools/` (search "alligator"), `.../pipe/alligator.html` (URIs start with w3id.org/linkedpipes).

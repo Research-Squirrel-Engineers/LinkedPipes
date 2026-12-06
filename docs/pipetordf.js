@@ -5,7 +5,7 @@
 (function (root) {
   var NS = {
     lp: 'http://linkedpipes.xyz/ontology/', dfd: 'https://w3id.org/dfd/1.0.0/', prov: 'http://www.w3.org/ns/prov#',
-    pipe: 'http://lod.linkedpipes.xyz/data/pipe/', tool: 'http://lod.linkedpipes.xyz/data/tool/', wd: 'http://www.wikidata.org/entity/',
+    pipe: 'https://w3id.org/linkedpipes/pipe/', tool: 'https://w3id.org/linkedpipes/tool/', wd: 'http://www.wikidata.org/entity/',
     owl: 'http://www.w3.org/2002/07/owl#', rdfs: 'http://www.w3.org/2000/01/rdf-schema#', foaf: 'http://xmlns.com/foaf/0.1/',
     xsd: 'http://www.w3.org/2001/XMLSchema#', rdf: 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
   };
@@ -47,7 +47,7 @@
     registry.forEach(function (t) {
       var name = (t.name || '').toLowerCase();
       if ((t.qid && qids.indexOf(t.qid) >= 0) ||
-          (name.length >= 5 && new RegExp('(?<![\\w-])' + reEsc(name) + '(?![\\w-])').test(text))) out.push(t.id);
+          (!t.exact && name.length >= 5 && new RegExp('(?<![\\w-])' + reEsc(name) + '(?![\\w-])').test(text))) out.push(t.id);
     });
     return out.sort();
   }

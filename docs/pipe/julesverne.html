@@ -10,7 +10,7 @@
 <header><h1>Jules Verne example</h1>
 <p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Start</a> &middot; <a href="../viewer.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../tools/index.html">Tool registry</a></p></header>
 <div class="card"><p>Annotating a text in Recogito, exporting GeoJSON and enriching a QGIS layer through SPARQL.</p>
-<table class="kv"><tr><th>Pipe URI</th><td><code>http://lod.linkedpipes.xyz/data/pipe/julesverne</code></td></tr>
+<table class="kv"><tr><th>Pipe URI</th><td><code>https://w3id.org/linkedpipes/pipe/julesverne</code></td></tr>
 <tr><th>Goes in</th><td>Jules_Vernes_Five_Weeks_in_a_balloon.txt</td></tr><tr><th>Comes out</th><td>Map PDF</td></tr>
 <tr><th>Steps / data stores</th><td>6 / 7</td></tr>
 <tr><th>Download</th><td><a href="../rdf/julesverne.ttl">Turtle</a> &middot; <a href="../rdf/julesverne.jsonld">JSON-LD</a> &middot; <a href="../svg/julesverne.svg">graphic (SVG)</a> &middot; <a href="../svg/julesverne-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/julesverne.txt">source text</a></td></tr></table></div>
@@ -29,107 +29,107 @@
 @prefix foaf: &lt;http://xmlns.com/foaf/0.1/&gt; .
 @prefix lp: &lt;http://linkedpipes.xyz/ontology/&gt; .
 @prefix owl: &lt;http://www.w3.org/2002/07/owl#&gt; .
-@prefix pipe: &lt;http://lod.linkedpipes.xyz/data/pipe/&gt; .
+@prefix pipe: &lt;https://w3id.org/linkedpipes/pipe/&gt; .
 @prefix prov: &lt;http://www.w3.org/ns/prov#&gt; .
 @prefix rdfs: &lt;http://www.w3.org/2000/01/rdf-schema#&gt; .
-@prefix tool: &lt;http://lod.linkedpipes.xyz/data/tool/&gt; .
+@prefix tool: &lt;https://w3id.org/linkedpipes/tool/&gt; .
 @prefix wd: &lt;http://www.wikidata.org/entity/&gt; .
 @prefix xsd: &lt;http://www.w3.org/2001/XMLSchema#&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgismap&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/qgismap&gt; a dfd:DataStore ;
     rdfs:label &quot;Map PDF&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgisprintcomposer&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayerenriched&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgisprintcomposer&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer&gt; a lp:Script ;
     rdfs:label &quot;QGIS 3.18 Print Composer&quot;@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex &quot;5&quot;^^xsd:int ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayerenriched&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgismap&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgismap&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgistool&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/qgistool&gt; a lp:Script ;
     rdfs:label &quot;QGIS 3.18 (Q1329181)&quot;@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex &quot;3&quot;^^xsd:int ;
     owl:sameAs wd:Q1329181 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/geojson&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayer&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/geojson&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgislayer&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogito&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/recogito&gt; a lp:Script ;
     rdfs:label &quot;Recogito (Q74692524)&quot;@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
     lp:usesTool tool:7FGCEY65 ;
     owl:sameAs wd:Q74692524 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/csv&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitods&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/csv&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitods&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoannotator&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator&gt; a lp:Script ;
     rdfs:label &quot;Recogito Annotation tool&quot;@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
     lp:usesTool tool:7FGCEY65 ;
     rdfs:seeAlso &lt;https://github.com/recogito/recogito-js&gt; ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitods&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/annotatedrecogitods&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitods&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoexporter&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter&gt; a lp:Script ;
     rdfs:label &quot;Recogito Exporter&quot;@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex &quot;2&quot;^^xsd:int ;
     lp:usesTool tool:7FGCEY65 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/annotatedrecogitods&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/geojson&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/geojson&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/sparqlunicorntool&gt; a lp:Script ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool&gt; a lp:Script ;
     rdfs:label &quot;SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877)&quot;@en ;
     lp:partOf pipe:julesverne ;
     lp:pipeindex &quot;4&quot;^^xsd:int ;
     lp:usesTool tool:IV2WF71Z ;
     owl:sameAs wd:Q71937877 ;
-    dfd:fromEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayer&gt; ;
-    dfd:toEntity &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayerenriched&gt; .
+    dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgislayer&gt; ;
+    dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/annotatedrecogitods&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods&gt; a dfd:DataStore ;
     rdfs:label &quot;Annotated Recogito Dataset&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoannotator&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitods&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitods&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/csv&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/csv&gt; a dfd:DataStore ;
     rdfs:label &quot;Jules_Vernes_Five_Weeks_in_a_balloon.txt&quot;@en ;
     rdfs:seeAlso &lt;https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/geojson&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/geojson&gt; a dfd:DataStore ;
     rdfs:label &quot;GeoJSON&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoexporter&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/annotatedrecogitods&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/julesverne/annotatedrecogitods&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayer&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/qgislayer&gt; a dfd:DataStore ;
     rdfs:label &quot;QGIS Vector Layer&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgistool&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/geojson&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgistool&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/julesverne/geojson&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayerenriched&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/qgislayerenriched&gt; a dfd:DataStore ;
     rdfs:label &quot;Enriched QGIS Vector Layer&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/sparqlunicorntool&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgislayer&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgislayer&gt; .
 
-&lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitods&gt; a dfd:DataStore ;
+&lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitods&gt; a dfd:DataStore ;
     rdfs:label &quot;Recogito Dataset&quot;@en ;
-    prov:wasAttributedTo &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogito&gt; ;
-    prov:wasDerivedFrom &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/csv&gt; .
+    prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/julesverne/recogito&gt; ;
+    prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/julesverne/csv&gt; .
 
 pipe:julesverne a lp:LinkedPipe ;
     rdfs:label &quot;Jules Verne example&quot;@en ;
-    lp:hasInput &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/csv&gt; ;
-    lp:hasOutput &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgismap&gt; ;
-    lp:members &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgisprintcomposer&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/qgistool&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogito&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoannotator&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/recogitoexporter&gt;,
-        &lt;http://lod.linkedpipes.xyz/data/pipe/julesverne/sparqlunicorntool&gt; ;
+    lp:hasInput &lt;https://w3id.org/linkedpipes/pipe/julesverne/csv&gt; ;
+    lp:hasOutput &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgismap&gt; ;
+    lp:members &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/julesverne/qgistool&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/julesverne/recogito&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/julesverne/recogitoexporter&gt;,
+        &lt;https://w3id.org/linkedpipes/pipe/julesverne/sparqlunicorntool&gt; ;
     rdfs:comment &quot;Annotating a text in Recogito, exporting GeoJSON and enriching a QGIS layer through SPARQL.&quot;@en ;
     foaf:page &lt;https://linkedpipes.xyz/pipe/julesverne.html&gt; .
 
