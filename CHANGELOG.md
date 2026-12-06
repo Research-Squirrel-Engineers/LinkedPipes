@@ -4,6 +4,11 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 (tags `v0.1.0` to `v0.3.0` point to the last commit of each phase); the format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [0.5.2] - 2026-12-06
+
+### Fixed
+- `CITATION.cff` names the ORCID and the affiliation (Hochschule Mainz) of Timo Homburg.
+
 ## [0.5.1] - 2026-12-06
 
 ### Fixed

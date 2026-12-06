@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use Linked Pipes, please cite it as below."
 title: "Linked Pipes: ontology, registry and viewers for semantically modelled workflows"
 type: software
-version: "0.5.1"
+version: "0.5.2"
 date-released: 2026-12-06
 authors:
   - family-names: Thiery
@@ -11,7 +11,8 @@ authors:
     affiliation: "Leibniz-Zentrum für Archäologie (LEIZA)"
   - family-names: Homburg
     given-names: Timo
-    # TODO: ORCID and affiliation of Timo Homburg
+    orcid: "https://orcid.org/0000-0002-9499-5840"
+    affiliation: "Hochschule Mainz"
 repository-code: "https://github.com/Research-Squirrel-Engineers/LinkedPipes"
 url: "https://linkedpipes.xyz"
 license: MIT

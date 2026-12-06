@@ -1,6 +1,6 @@
 # PRIMER — LinkedPipes: maschinenlesbare Tool-Pipelines auf Basis der chublets
 
-Stand: 2026-12-06 · Autor: Florian Thiery · Repo: `Research-Squirrel-Engineers/LinkedPipes` (Version 0.5.1, Tag `v0.5.1`)
+Stand: 2026-12-06 · Autor: Florian Thiery · Repo: `Research-Squirrel-Engineers/LinkedPipes` (Version 0.5.2, Tag `v0.5.2`)
 
 Dieses Dokument ist ein interner Arbeitsplan. Es wird zu Beginn jedes Chats hochgeladen und am Ende zurückgeschrieben. Alles andere im Repo (Code, README, Ontologie) ist Englisch.
 
@@ -316,7 +316,7 @@ Festlegung: keine Imports (zu groß), sondern Unterklassen-Axiome und `skos:rela
 - Tools ohne chublet (CRAN-Pakete, Web-Dienste): Reicht ein Registry-Eintrag mit Formaten ohne chublet, oder muss zuerst ein chublet angelegt werden?
 - Versionen: Formate können sich je Version eines Tools ändern. Wie bilden wir das ab, ohne das Modell zu überladen?
 - Aufrufhilfe (Kommandozeile, API): sinnvoll als Aussage im chublet oder zu viel für diese Runde?
-- LinkedPipes-DOI: Release `v0.5.0` (Tag nach dem Patch vom 2026-12-06) mit Zenodo-Integration, Homburgs ORCID und Affiliation in `CITATION.cff` (Stand: offen, unabhängig von diesem Plan).
+- LinkedPipes-DOI: Release `v0.5.2` mit Zenodo-Integration; ORCID und Affiliation von Homburg stehen in `CITATION.cff` (2026-12-06). Offen: die DOI von v0.5.2 in `references.bib` und `CITATION.cff` eintragen. Für 2021 bleibt die Kurzfassung 10.5281/zenodo.5795629 das Zitat (Beschluss 2026-12-06); die Folien 5781274 und 5795628 werden nicht zitiert.
 - Klasse „file format" in der Demo: `apply-qs` legt nur Items an, keine Klassen. Eine Klasse kommt nur über den Importer oder das Pack. Bis dahin sind die Formate Instanzen von Q3 und über P145/P154 auffindbar.
 - Media-Type als Statement: P212 hat in der Demo den Definitionsbereich Software (Q100). Soll er an Format-Items stehen, muss der Definitionsbereich erweitert werden (Änderung am Modell der Demo).
 - Demo-Tests prüfen feste Zahlen (421 chublets, 1006 Entitäten). Jeder weitere Eintrag verschiebt sie; dann `tests/test_demo.py` anpassen.
