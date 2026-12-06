@@ -314,7 +314,7 @@ var LP_PLAYGROUND = {
 "id":"recogito",
 "label":"Recogito (Q74692524)",
 "reads":[
-"csv"
+"booktext"
 ],
 "tools":[
 "7FGCEY65"
@@ -390,7 +390,7 @@ var LP_PLAYGROUND = {
 "formats":[
 "http://www.wikidata.org/entity/Q1145976"
 ],
-"id":"csv",
+"id":"booktext",
 "label":"Jules_Vernes_Five_Weeks_in_a_balloon.txt"
 },
 {

@@ -31,7 +31,7 @@
     ],
     "http://linkedpipes.xyz/ontology/hasInput": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/csv"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/booktext"
       }
     ],
     "http://linkedpipes.xyz/ontology/hasOutput": [
@@ -126,7 +126,7 @@
     ]
   },
   {
-    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/csv",
+    "@id": "https://w3id.org/linkedpipes/pipe/julesverne/booktext",
     "@type": [
       "http://www.ics.forth.gr/isl/CRMdig/D1_Digital_Object",
       "http://www.w3.org/ns/dcat#Dataset",
@@ -401,7 +401,7 @@
     ],
     "https://w3id.org/dfd/1.0.0/fromEntity": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/csv"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/booktext"
       }
     ],
     "https://w3id.org/dfd/1.0.0/toEntity": [
@@ -482,7 +482,7 @@
     ],
     "http://www.w3.org/ns/prov#wasDerivedFrom": [
       {
-        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/csv"
+        "@id": "https://w3id.org/linkedpipes/pipe/julesverne/booktext"
       }
     ]
   },

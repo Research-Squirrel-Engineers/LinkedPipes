@@ -1,4 +1,4 @@
-csv=>subroutine: Jules_Vernes_Five_Weeks_in_a_balloon.txt:>https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001
+booktext=>subroutine: Jules_Vernes_Five_Weeks_in_a_balloon.txt:>https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001
 recogitods=>subroutine: Recogito Dataset
 geojson=>subroutine: GeoJSON
 qgislayer=>subroutine: QGIS Vector Layer
@@ -13,4 +13,4 @@ qgisprintcomposer=>inputoutput: QGIS 3.18 Print Composer
 sparqlunicorntool=>inputoutput: SPARQLing Unicorn QGIS Plugin 0.12 (Q71937877):>https://www.wikidata.org/entity/Q71937877
 
 
-csv->recogito(right)->recogitods->recogitoannotator(left)->annotatedrecogitods->recogitoexporter(right)->geojson(right)->qgistool->qgislayer(left)->sparqlunicorntool->qgislayerenriched(right)->qgisprintcomposer(right)->qgismap
+booktext->recogito(right)->recogitods->recogitoannotator(left)->annotatedrecogitods->recogitoexporter(right)->geojson(right)->qgistool->qgislayer(left)->sparqlunicorntool->qgislayerenriched(right)->qgisprintcomposer(right)->qgismap

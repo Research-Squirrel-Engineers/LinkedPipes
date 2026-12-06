@@ -5,6 +5,7 @@
    {nodeId: true}) adds steps whose tool is in the registry. */
 (function (root) {
   var PURPLE = '#3B1F4A', GOLD = '#B8862E', TEAL = '#0f766e', INK = '#2b2b2b', MUTED = '#6b6478';
+  var FONTCSS = (typeof LP_FONT_CSS !== 'undefined') ? LP_FONT_CSS : '';   // fontface.js, generated
   var FONT = 'Fira Sans, Helvetica, Arial, sans-serif', NW = 150, NH = 96, GAPX = 34, GAPY = 70, PER_ROW = 8;
 
   function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#x27;'); }
@@ -83,7 +84,7 @@
     var legend = '<rect x="30" y="' + (ly - 12) + '" width="26" height="16" rx="4" fill="#fff" stroke="' + PURPLE + '" stroke-width="2"/><text x="64" y="' + ly + '" font-size="12.5" font-family="' + FONT + '" fill="' + INK + '">data store</text>' +
       '<path d="M154,' + (ly + 4) + ' L188,' + (ly + 4) + ' L182,' + (ly - 12) + ' L148,' + (ly - 12) + ' z" fill="#f6ebcf" stroke="' + GOLD + '" stroke-width="2"/><text x="196" y="' + ly + '" font-size="12.5" font-family="' + FONT + '" fill="' + INK + '">step with a tool</text>' +
       '<path d="M330,' + (ly + 4) + ' L364,' + (ly + 4) + ' L358,' + (ly - 12) + ' L324,' + (ly - 12) + ' z" fill="#d6efe9" stroke="' + TEAL + '" stroke-width="2"/><text x="372" y="' + ly + '" font-size="12.5" font-family="' + FONT + '" fill="' + INK + '">step with a tool linked to Wikidata</text>';
-    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(label || p.id) + '"><rect width="' + W + '" height="' + H + '" fill="#ffffff"/>' + out.join('') + legend + '</svg>';
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ' + W + ' ' + H + '" width="' + W + '" height="' + H + '" role="img" aria-label="' + esc(label || p.id) + '"><style>' + FONTCSS + '</style><rect width="100%" height="100%" fill="#ffffff"/>' + out.join('') + legend + '</svg>';
   }
 
   root.lpPipeSvg = svg;

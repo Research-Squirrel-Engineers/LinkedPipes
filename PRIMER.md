@@ -1,6 +1,6 @@
 # PRIMER — LinkedPipes: maschinenlesbare Tool-Pipelines auf Basis der chublets
 
-Stand: 2026-12-06 · Autor: Florian Thiery · Repo: `Research-Squirrel-Engineers/LinkedPipes` (Version 0.4.0, Tag `v0.4.0`)
+Stand: 2026-12-06 · Autor: Florian Thiery · Repo: `Research-Squirrel-Engineers/LinkedPipes` (Version 0.5.0, Tag `v0.5.0`)
 
 Dieses Dokument ist ein interner Arbeitsplan. Es wird zu Beginn jedes Chats hochgeladen und am Ende zurückgeschrieben. Alles andere im Repo (Code, README, Ontologie) ist Englisch.
 
@@ -174,7 +174,7 @@ Zehn Statements mit P145/P154, alle mit der Pipe-Seite auf w3id als Referenz. Wa
 
 **Ziel:** `ontology/dfd_lp_ext.ttl` kennt `lp:canRead`, `lp:canWrite` (Domain `rset:Tool`, Range Wikidata-Dateiformat) und erlaubt `dct:format` am `dfd:DataStore`.
 
-Additiv, `lp:CSVDataStore` bleibt. Danach `CHANGELOG.md`, `CITATION.cff` und Version anpassen, Tag `v0.5.0` erst nach Abnahme.
+Additiv, `lp:CSVDataStore` bleibt. Danach `CHANGELOG.md`, `CITATION.cff` und Version anpassen, Tag `v0.5.0` erst nach Abnahme (gesetzt 2026-12-06).
 
 **Abnahme:** Ontologie lädt in rdflib ohne Fehler; die Ontologie-Seite (`py/build_ontology_page.py`) zeigt die neuen Eigenschaften; `CHANGELOG.md` nennt sie.
 
@@ -241,6 +241,7 @@ Erst nach S6 entscheiden, ob das für die Papers gebraucht wird.
 ### Erledigt 2026-12-06
 
 - Lookup `py`-frei (einmaliges Skript, Windows): `P1072` = „readable file format“, `P1073` = „writable file format“ bestätigt. Von den 16 Tools mit Wikidata-Item (6 chublets, 13 handgepflegte, Überschneidung eingerechnet) hat nur Recogito eine Aussage: liest TEI/XML (Q124622467). Der Massenimport aus Wikidata entfällt.
+- Recogito liest Klartext (`data/tool_formats.csv`): von Flo bestätigt 2026-12-06; der Speicher der Jules-Verne-Pipe heißt jetzt `booktext`.
 - `data/tool_formats.csv` (tool, direction, format, label) mit der Recogito-Zeile; `py/import_formats.py` erzeugt `linkedpipes-formats.ttl`, `lp_pipes.load_registry()` liest sie mit. Das Recogito-Chublet existiert in der Demo nicht, deshalb kein Demo-Patch.
 - `py/suggest_formats.py`: rät aus Name und Beschreibung (Formatnamen im Text, dazu Plattform-Hinweise wie QGIS) und schreibt `data/format_suggestions.csv` (Spalten tool, name, direction, label, format, confidence, evidence, status). Ergebnis auf dem Stand 2026-12-06: 53 Vorschläge für 24 Tools von 417, überwiegend QGIS-Hinweise. Nichts davon gilt, bis `status` = `yes` gesetzt ist. Ein neuer Lauf behält Handeingaben.
 - `py/lookup_format_iris.py` (Netz, läuft bei Flo): schlägt Wikidata-Items für Formatnamen ohne IRI vor.
@@ -315,7 +316,7 @@ Festlegung: keine Imports (zu groß), sondern Unterklassen-Axiome und `skos:rela
 - Tools ohne chublet (CRAN-Pakete, Web-Dienste): Reicht ein Registry-Eintrag mit Formaten ohne chublet, oder muss zuerst ein chublet angelegt werden?
 - Versionen: Formate können sich je Version eines Tools ändern. Wie bilden wir das ab, ohne das Modell zu überladen?
 - Aufrufhilfe (Kommandozeile, API): sinnvoll als Aussage im chublet oder zu viel für diese Runde?
-- LinkedPipes-DOI: Release `v0.4.0` mit Zenodo-Integration, Homburgs ORCID und Affiliation in `CITATION.cff` (Stand: offen, unabhängig von diesem Plan).
+- LinkedPipes-DOI: Release `v0.5.0` (Tag nach dem Patch vom 2026-12-06) mit Zenodo-Integration, Homburgs ORCID und Affiliation in `CITATION.cff` (Stand: offen, unabhängig von diesem Plan).
 - Klasse „file format" in der Demo: `apply-qs` legt nur Items an, keine Klassen. Eine Klasse kommt nur über den Importer oder das Pack. Bis dahin sind die Formate Instanzen von Q3 und über P145/P154 auffindbar.
 - Media-Type als Statement: P212 hat in der Demo den Definitionsbereich Software (Q100). Soll er an Format-Items stehen, muss der Definitionsbereich erweitert werden (Änderung am Modell der Demo).
 - Demo-Tests prüfen feste Zahlen (421 chublets, 1006 Entitäten). Jeder weitere Eintrag verschiebt sie; dann `tests/test_demo.py` anpassen.

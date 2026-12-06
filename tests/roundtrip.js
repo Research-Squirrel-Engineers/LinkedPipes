@@ -7,6 +7,7 @@ const fs = require('fs'), path = require('path'), vm = require('vm');
 const docs = path.resolve(__dirname, '..', 'docs');
 const ctx = { window: undefined }; vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(path.join(docs, 'playground-data.js'), 'utf8') + '\nthis.D = LP_PLAYGROUND;', ctx);
+global.LP_FONT_CSS = new Function(fs.readFileSync(path.join(docs, 'fontface.js'), 'utf8') + '; return LP_FONT_CSS;')();
 const D = ctx.D, LPCheck = require(path.join(docs, 'lpcheck.js')), { lpPipeSvg } = require(path.join(docs, 'pipesvg.js')), { parse } = require(path.join(docs, 'pipetordf.js'));
 const [cmd, a, b] = process.argv.slice(2);
 if (cmd === 'check') {

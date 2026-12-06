@@ -59,7 +59,7 @@ wd:Q5533904 a lp:FileFormat,
     lp:pipeindex "0"^^xsd:int ;
     lp:usesTool tool:7FGCEY65 ;
     owl:sameAs wd:Q74692524 ;
-    dfd:fromEntity <https://w3id.org/linkedpipes/pipe/julesverne/csv> ;
+    dfd:fromEntity <https://w3id.org/linkedpipes/pipe/julesverne/booktext> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/julesverne/recogitods> .
 
 <https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator> a lp:Script,
@@ -103,7 +103,7 @@ wd:Q5533904 a lp:FileFormat,
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/recogitoannotator> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/recogitods> .
 
-<https://w3id.org/linkedpipes/pipe/julesverne/csv> a crmdig:D1_Digital_Object,
+<https://w3id.org/linkedpipes/pipe/julesverne/booktext> a crmdig:D1_Digital_Object,
         dcat:Dataset,
         prov:Entity,
         dfd:DataStore ;
@@ -147,7 +147,7 @@ wd:Q5533904 a lp:FileFormat,
     rdfs:label "Recogito Dataset"@en ;
     dct:title "Recogito Dataset"@en ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/julesverne/recogito> ;
-    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/csv> .
+    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/julesverne/booktext> .
 
 pipe:julesverne a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
@@ -155,7 +155,7 @@ pipe:julesverne a lp:LinkedPipe,
         dcat:Dataset,
         prov:Plan ;
     rdfs:label "Jules Verne example"@en ;
-    lp:hasInput <https://w3id.org/linkedpipes/pipe/julesverne/csv> ;
+    lp:hasInput <https://w3id.org/linkedpipes/pipe/julesverne/booktext> ;
     lp:hasOutput <https://w3id.org/linkedpipes/pipe/julesverne/qgismap> ;
     lp:members <https://w3id.org/linkedpipes/pipe/julesverne/qgisprintcomposer>,
         <https://w3id.org/linkedpipes/pipe/julesverne/qgistool>,
