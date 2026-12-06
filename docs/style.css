@@ -1,18 +1,23 @@
-.end-element {
-    fill: #FFCCFF;
-}
+/* Linked Pipes: chublets look (cream page, white cards, purple and gold) */
+:root { --purple:#3B1F4A; --gold:#B8862E; --teal:#0f766e; --cream:#faf6ee; --ink:#2b2b2b; --muted:#6b6478; }
+.end-element { fill:#FFCCFF; }
+body { font-family:'Fira Sans', sans-serif !important; background:var(--cream); color:var(--ink); max-width:1200px; margin:0 auto; padding:1.2rem; line-height:1.5; }
+h1,h2,h3 { color:var(--purple); font-weight:600; }
+h2 { border-bottom:2px solid var(--gold); padding-bottom:.2rem; margin-top:2rem; }
+a { color:var(--teal); text-decoration:underline; }
+header .sub { color:var(--muted); margin-top:-.6rem; }
+.legend .k { display:inline-block; width:1.1rem; height:.8rem; border:2px solid var(--purple); border-radius:3px; margin:0 .3rem 0 .8rem; vertical-align:middle; }
+.legend .k.data { background:#fff; } .legend .k.tool { background:#f6ebcf; border-color:var(--gold); } .legend .k.toolwd { background:#d6efe9; border-color:var(--teal); }
+textarea,select,button { font-family:inherit; }
+button { background:var(--purple); color:#fff; border:0; border-radius:6px; padding:.4rem .9rem; margin:.4rem .4rem .4rem 0; cursor:pointer; }
+button:hover { background:var(--gold); }
+#code { border:1px solid #d9d1c0; border-radius:8px; padding:.5rem; background:#fff; }
+#canvas { background:#fff; border:1px solid #e5dcc9; border-radius:10px; padding:.6rem; overflow-x:auto; }
+.card { background:#fff; border:1px solid #e5dcc9; border-radius:10px; padding:1rem 1.2rem; margin:1rem 0; }
+table { border-collapse:collapse; width:100%; background:#fff; } th,td { border:1px solid #e5dcc9; padding:.35rem .6rem; text-align:left; vertical-align:top; }
+th { background:#f1e8d3; color:var(--purple); } code { background:#f1e8d3; padding:0 .25rem; border-radius:3px; }
+.cls { color:var(--gold); font-weight:600; } .prov { color:var(--teal); }
 
-body {
-    font-family: 'Oswald', sans-serif !important;
-    background-color: #37474f;
-    color: #cacaca;
-}
-
-h1, h2 {
-    color: #ffd966;
-}
-
-a {
-    color: #64ffda;
-    text-decoration: underline;
-}
+.scroll { overflow-x:auto; } pre { font-size:.8rem; line-height:1.35; } table.kv th { width:11rem; }
+input { font-family:inherit; border:1px solid #d9d1c0; border-radius:6px; padding:.2rem .4rem; background:#fff; }
+.card.warn { border-color:var(--gold); } tr.input td:nth-child(2) { color:var(--teal); font-weight:600; } tr.output td:nth-child(2) { color:var(--gold); font-weight:600; }

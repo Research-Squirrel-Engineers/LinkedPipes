@@ -1,0 +1,421 @@
+[
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorrdf",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Alligator RDF"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/RGZM/alligator-mt-data"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligator"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorfile"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/cypher",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Cypher Dataset"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/amt"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorrdf"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/statisticaldata",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore",
+      "http://linkedpipes.xyz/ontology/CSVDataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Statistical data (CSV)"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": ":https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jdb",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Neo4J Database"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jimporter"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/cypher"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/images",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Screenshot of Graph (PNG)"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jguifrontend"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jdb"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligator",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "1"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/tool/JDAH36PP"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Alligator"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/RGZM/alligator"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorfile"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorrdf"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatortoamt",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "5"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/tool/JDAH36PP"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Alligator To Amt"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/LinkedPipe"
+    ],
+    "http://linkedpipes.xyz/ontology/hasInput": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/statisticaldata"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/hasOutput": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/images"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/members": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorca"
+      },
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligator"
+      },
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/amt"
+      },
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jimporter"
+      },
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jguifrontend"
+      },
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatortoamt"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#comment": [
+      {
+        "@language": "en",
+        "@value": "The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot."
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Alligator pipe (legacy)"
+      }
+    ],
+    "http://xmlns.com/foaf/0.1/page": [
+      {
+        "@id": "https://linkedpipes.xyz/pipe/alligator_legacy.html"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/amt",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "2"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/tool/H9ASQQT5"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Academic Meta Tool"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "http://academic-meta-tool.xyz/"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorrdf"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/cypher"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorca",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "0"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/usesTool": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/tool/K3M9QX7A"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Alligator-CA Coorespondance Analysis"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/statisticaldata"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorfile"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorfile",
+    "@type": [
+      "https://w3id.org/dfd/1.0.0/DataStore"
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Alligator File"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
+      {
+        "@id": "https://github.com/RGZM/alligator-mt-data"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAttributedTo": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorca"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasDerivedFrom": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/statisticaldata"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jguifrontend",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "4"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Neo4J GUI Frontend Screenshot Tool"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jdb"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/images"
+      }
+    ]
+  },
+  {
+    "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jimporter",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Script"
+    ],
+    "http://linkedpipes.xyz/ontology/partOf": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy"
+      }
+    ],
+    "http://linkedpipes.xyz/ontology/pipeindex": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#int",
+        "@value": "3"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Neo4J Importer"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/fromEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/cypher"
+      }
+    ],
+    "https://w3id.org/dfd/1.0.0/toEntity": [
+      {
+        "@id": "http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jdb"
+      }
+    ]
+  }
+]

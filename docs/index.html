@@ -4,7 +4,7 @@
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta property="og:title" content="Linked Lipes">
+    <meta property="og:title" content="Linked Pipes">
     <meta property="og:locale" content="en_US">
     <link rel="canonical" href="http://linkedpipes.xyz/">
     <meta property="og:url" content="http://linkedpipes.xyz/">
@@ -23,7 +23,9 @@
 </head>
 
 <body>
-    <h1>Linked Pipes Viewer [based on <a href="https://flowchart.js.org/" targate="_blank">flowchart.js</a>]</h1>
+    <header><h1>Linked Pipes Viewer</h1>
+    <p class="sub">based on <a href="https://flowchart.js.org/" target="_blank">flowchart.js</a> &middot; <a href="ontology.html">Ontology</a> &middot; <a href="../tools/index.htm">Tool registry</a> &middot; <a href="https://github.com/Research-Squirrel-Engineers/LinkedPipes">GitHub</a></p>
+    <p class="legend"><span class="k data"></span> data <span class="k tool"></span> tool <span class="k toolwd"></span> tool described in Wikidata</p></header>
     <div><textarea id="code" style="width: 100%;" rows="11">
 csv=>subroutine: Jules_Vernes_Five_Weeks_in_a_balloon.txt|data:>https://www.gutenberg.org/cache/epub/3526/pg3526-images.html#link2HCH0001
 recogitods=>subroutine: Recogito Dataset|data
@@ -44,23 +46,36 @@ csv->recogito(right)->recogitods->recogitoannotator(left)->annotatedrecogitods->
     <div>
         Select example:<select id="pipeselect">
             <option value="julesverne" selected="selected">Jules Verne Example</option>
-            <option value="alligator">Alligator</option>
+            <option value="alligator">Alligator (Alligator Research Framework, 2026)</option>
+            <option value="alligator_legacy">Alligator (legacy: Java, v1/v2, Neo4j)</option>
             <option value="oghamciic">Ogham CIIC</option>
             <option value="oghamcisp">Ogham CISP</option>
             <option value="cuneiform_3d">Cuneiform 3D</option>
             <option value="samianresearch">Samian Research</option>
 			<option value="ciicrecogito">Ogham Recogito</option>
         </select><br />
+        <span id="pipelinks"></span><br />
         <button id="run" type="button">Run</button><button download="linkedpipe.jpg" onclick="downloadSVG()">Download graphic as SVG</button></div>
     <div id="canvas" style="width:100%"></div>
+    <h2>This pipe as RDF</h2>
+    <div class="card">
+        <p>The text above is turned into RDF (Linked Pipes Ontology: DFD and PROV-O) when you press <em>Run</em>. Edit the text, give the pipe an id, and take the Turtle with you.</p>
+        <p><label>Pipe id <input id="pipeid" value="custom" size="22"></label> <label>Label <input id="pipelabel" value="" size="34"></label></p>
+        <p id="rdfsummary"></p>
+        <button id="dlttl" type="button">Download Turtle</button><button id="cpttl" type="button">Copy Turtle</button>
+        <pre id="rdfout" class="scroll"></pre>
+    </div>
     <div id="diagram" style="width:100%"></div>
 </body>
 <script src="https://cdn.jsdelivr.net/npm/rdflib@2.2.12/dist/rdflib.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/raphael/2.3.0/raphael.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.0/jquery.min.js"></script>
 <script src="https://flowchart.js.org/flowchart-latest.js"></script>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@200;300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <script src="files.js"></script>
+<script src="registry.js"></script>
+<script src="pipemeta.js"></script>
+<script src="pipetordf.js"></script>
 <script src="rdfaction.js"></script>
 <script src="chartaction.js"></script>
 

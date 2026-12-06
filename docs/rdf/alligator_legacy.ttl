@@ -1,0 +1,102 @@
+@prefix dfd: <https://w3id.org/dfd/1.0.0/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix lp: <http://linkedpipes.xyz/ontology/> .
+@prefix pipe: <http://lod.linkedpipes.xyz/data/pipe/> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix tool: <http://lod.linkedpipes.xyz/data/tool/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatortoamt> a lp:Script ;
+    rdfs:label "Alligator To Amt"@en ;
+    lp:partOf pipe:alligator_legacy ;
+    lp:pipeindex "5"^^xsd:int ;
+    lp:usesTool tool:JDAH36PP .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligator> a lp:Script ;
+    rdfs:label "Alligator"@en ;
+    lp:partOf pipe:alligator_legacy ;
+    lp:pipeindex "1"^^xsd:int ;
+    lp:usesTool tool:JDAH36PP ;
+    rdfs:seeAlso <https://github.com/RGZM/alligator> ;
+    dfd:fromEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorfile> ;
+    dfd:toEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorrdf> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorca> a lp:Script ;
+    rdfs:label "Alligator-CA Coorespondance Analysis"@en ;
+    lp:partOf pipe:alligator_legacy ;
+    lp:pipeindex "0"^^xsd:int ;
+    lp:usesTool tool:K3M9QX7A ;
+    rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt> ;
+    dfd:fromEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/statisticaldata> ;
+    dfd:toEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorfile> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/amt> a lp:Script ;
+    rdfs:label "Academic Meta Tool"@en ;
+    lp:partOf pipe:alligator_legacy ;
+    lp:pipeindex "2"^^xsd:int ;
+    lp:usesTool tool:H9ASQQT5 ;
+    rdfs:seeAlso <http://academic-meta-tool.xyz/> ;
+    dfd:fromEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorrdf> ;
+    dfd:toEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/cypher> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/images> a dfd:DataStore ;
+    rdfs:label "Screenshot of Graph (PNG)"@en ;
+    prov:wasAttributedTo <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jguifrontend> ;
+    prov:wasDerivedFrom <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jdb> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jguifrontend> a lp:Script ;
+    rdfs:label "Neo4J GUI Frontend Screenshot Tool"@en ;
+    lp:partOf pipe:alligator_legacy ;
+    lp:pipeindex "4"^^xsd:int ;
+    dfd:fromEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jdb> ;
+    dfd:toEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/images> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jimporter> a lp:Script ;
+    rdfs:label "Neo4J Importer"@en ;
+    lp:partOf pipe:alligator_legacy ;
+    lp:pipeindex "3"^^xsd:int ;
+    dfd:fromEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/cypher> ;
+    dfd:toEntity <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jdb> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorfile> a dfd:DataStore ;
+    rdfs:label "Alligator File"@en ;
+    rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data> ;
+    prov:wasAttributedTo <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorca> ;
+    prov:wasDerivedFrom <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/statisticaldata> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorrdf> a dfd:DataStore ;
+    rdfs:label "Alligator RDF"@en ;
+    rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data> ;
+    prov:wasAttributedTo <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligator> ;
+    prov:wasDerivedFrom <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorfile> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/cypher> a dfd:DataStore ;
+    rdfs:label "Cypher Dataset"@en ;
+    rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql> ;
+    prov:wasAttributedTo <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/amt> ;
+    prov:wasDerivedFrom <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorrdf> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jdb> a dfd:DataStore ;
+    rdfs:label "Neo4J Database"@en ;
+    prov:wasAttributedTo <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jimporter> ;
+    prov:wasDerivedFrom <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/cypher> .
+
+<http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/statisticaldata> a lp:CSVDataStore,
+        dfd:DataStore ;
+    rdfs:label "Statistical data (CSV)"@en ;
+    rdfs:seeAlso <:https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv> .
+
+pipe:alligator_legacy a lp:LinkedPipe ;
+    rdfs:label "Alligator pipe (legacy)"@en ;
+    lp:hasInput <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/statisticaldata> ;
+    lp:hasOutput <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/images> ;
+    lp:members <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligator>,
+        <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatorca>,
+        <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/alligatortoamt>,
+        <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/amt>,
+        <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jguifrontend>,
+        <http://lod.linkedpipes.xyz/data/pipe/alligator_legacy/neo4jimporter> ;
+    rdfs:comment "The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot."@en ;
+    foaf:page <https://linkedpipes.xyz/pipe/alligator_legacy.html> .
+

@@ -1,18 +1,10 @@
-statisticaldata=>subroutine: Statistical data (CSV):>:https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv
-alligatorfile=>subroutine: Alligator File:>https://github.com/RGZM/alligator-mt-data
-alligatorrdf=>subroutine: Alligator RDF:>https://github.com/RGZM/alligator-mt-data
-cypher=>subroutine: Cypher Dataset:>https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql
-neo4jdb=>subroutine: Neo4J Database
-images=>subroutine: Screenshot of Graph (PNG)
+counts=>subroutine: Counts and dates (CSV)|data:>https://github.com/leiza-rse/alligator-ca[blank]
+alligatorfile=>subroutine: Alligator file (.agt)|data:>https://github.com/leiza-rse/alligator[blank]
+relations=>subroutine: Allen relations (TTL, Cypher, CSV)|data:>https://github.com/n4o-rse/alligator-py[blank]
+chronology=>subroutine: Chronology (TTL, Cypher, HTML)|data
 
+alligatorca=>inputoutput: alligator-ca (R)|tool:>https://github.com/leiza-rse/alligator-ca[blank]
+alligator=>inputoutput: Alligator, alligator-py (Q74004218)|toolwd:>https://www.wikidata.org/entity/Q74004218[blank]
+amt=>inputoutput: Academic Meta Tool, amt-engine (Q74003194)|toolwd:>https://www.wikidata.org/entity/Q74003194[blank]
 
-
-alligatorca=>inputoutput: Alligator-CA Coorespondance Analysis:>https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt
-alligator=>inputoutput: Alligator :>https://github.com/RGZM/alligator
-alligatortoamt=>inputoutput: Alligator To Amt
-amt=>inputoutput: Academic Meta Tool :>http://academic-meta-tool.xyz/
-neo4jimporter=>inputoutput: Neo4J Importer
-neo4jguifrontend=>inputoutput: Neo4J GUI Frontend Screenshot Tool
-
-
-statisticaldata->alligatorca->alligatorfile(right)->alligator->alligatorrdf(right)->amt(right)->cypher->neo4jimporter(right)->neo4jdb(right)->neo4jguifrontend(right)->images
+counts->alligatorca->alligatorfile(right)->alligator->relations(right)->amt->chronology

@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use Linked Pipes, please cite it as below."
+title: "Linked Pipes: ontology, registry and viewers for semantically modelled workflows"
+type: software
+authors:
+  - family-names: Thiery
+    given-names: Florian
+    orcid: "https://orcid.org/0000-0002-3246-3531"
+    affiliation: "Leibniz-Zentrum für Archäologie (LEIZA)"
+  - family-names: Homburg
+    given-names: Timo
+    # TODO: ORCID and affiliation
+repository-code: "https://github.com/Research-Squirrel-Engineers/LinkedPipes"
+url: "https://linkedpipes.xyz"
+license: MIT
+# TODO: version, date-released and DOI after the next release (Zenodo)
+keywords:
+  - Linked Data
+  - research workflows
+  - PROV-O
+  - DFD
+  - Wikidata

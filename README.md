@@ -1,1 +1,25 @@
-# LinkedPipes
+# Linked Pipes
+
+Linked Pipes describes research workflows as Linked Data: data stores and tools, the steps between them, and links from every tool to Wikidata and, where it exists, to its record in [chublets.software](https://n4o-rse.github.io/chublets-wikibase-demo/). The idea came from the LinkedPasts working group (Linked Pasts IV, Mainz 2018) and is described by Thiery and Homburg (Linked Pasts 7 summary, [10.5281/zenodo.5795629](https://doi.org/10.5281/zenodo.5795629)).
+
+- **Viewer** (`docs/`, [linkedpipes.xyz](https://linkedpipes.xyz)): draws a pipe from a text file in flowchart.js format (`docs/pipes_txt/*.txt`).
+- **Ontology** (`ontology/`, page `docs/ontology.html`): the Linked Pipes Ontology extends the DFD ontology and PROV-O. Rebuild the page with `python py/build_ontology_page.py` (needs `rdflib`).
+- **Tool registry** (`linkedpipes.ttl`, viewer in `tools/`): tools with description, formats, links and `owl:sameAs` to Wikidata.
+
+## One URI and one page per pipe
+
+Every pipe in `docs/pipes_txt/` gets the URI `http://lod.linkedpipes.xyz/data/pipe/<id>` (its steps and data stores are `<pipe URI>/<node id>`), RDF in Turtle and JSON-LD (`docs/rdf/`), two graphics (`docs/svg/`) and a page (`docs/pipe/<id>.html`) that shows which tools a step uses, what goes in (`dfd:fromEntity`) and what comes out (`dfd:toEntity`), and the Turtle itself. Rebuild everything with `pip install rdflib` and `python py/build_pipes.py`. Pipe pages: `docs/pipe/index.html`.
+
+## Example: Alligator
+
+![Alligator as a Linked Pipe](docs/img/alligator-pipe.png)
+
+Counts and dates go through the correspondence analysis (`alligator-ca`, R), the Alligator file is turned into Allen relations (`alligator-py`, Python), and the Academic Meta Tool (`amt-engine`) reasons over the vague relations to give a chronology. Alligator lives on in the Alligator Research Framework (Alpaka). The pipe exists as flowchart text (`docs/pipes_txt/alligator.txt`), as RDF (`docs/rdf/alligator.ttl`) and on its own page (`docs/pipe/alligator.html`). The older Java-based pipe with the v1/v2 data and the Neo4j steps is kept as `alligator_legacy.txt`.
+
+## Cite
+
+See `CITATION.cff`. The tool and pipe records are also described in the CAA 2026 paper on chublets.software.
+
+## Licence
+
+Code under the licence in `LICENSE`; registry data under [CC BY 4.0](http://creativecommons.org/licenses/by/4.0/).

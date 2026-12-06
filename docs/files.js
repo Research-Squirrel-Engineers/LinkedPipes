@@ -33,7 +33,18 @@ imagemagick=>inputoutput: Imagemagick Crop and Annotate (Q1047199)|toolwd:>https
 
 claytablet->3dscanning(right)->3dscan(right)->gigameshtool->cleaned_3dscan(left)->gigameshtool2->align_clean_3dscan(right)->gigameshtool3(right)->3dscan_rendering(right)->annotorious(right)->3dscan_rendering_anno(right)->imagemagick(right)->anno_crop`
 
-let alligator = `statisticaldata=>subroutine: Statistical data (CSV)|data:>https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv[blank]
+let alligator = `counts=>subroutine: Counts and dates (CSV)|data:>https://github.com/leiza-rse/alligator-ca[blank]
+alligatorfile=>subroutine: Alligator file (.agt)|data:>https://github.com/leiza-rse/alligator[blank]
+relations=>subroutine: Allen relations (TTL, Cypher, CSV)|data:>https://github.com/n4o-rse/alligator-py[blank]
+chronology=>subroutine: Chronology (TTL, Cypher, HTML)|data
+
+alligatorca=>inputoutput: alligator-ca (R)|tool:>https://github.com/leiza-rse/alligator-ca[blank]
+alligator=>inputoutput: Alligator, alligator-py (Q74004218)|toolwd:>https://www.wikidata.org/entity/Q74004218[blank]
+amt=>inputoutput: Academic Meta Tool, amt-engine (Q74003194)|toolwd:>https://www.wikidata.org/entity/Q74003194[blank]
+
+counts->alligatorca->alligatorfile(right)->alligator->relations(right)->amt->chronology`;
+
+let alligator_legacy = `statisticaldata=>subroutine: Statistical data (CSV)|data:>https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv[blank]
 alligatorfile=>subroutine: Alligator File|data:>https://github.com/RGZM/alligator-mt-data/blob/master/v2/romanempire.agt[blank]
 alligatorrdf=>subroutine: Alligator RDF|data:>https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl[blank]
 cypher=>subroutine: Cypher Dataset|data:>https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_cypther.cql[blank]

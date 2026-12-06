@@ -1,0 +1,273 @@
+"""Build, for every pipe in docs/pipes_txt/*.txt:
+   docs/rdf/<id>.ttl, docs/rdf/<id>.jsonld       the pipe as RDF (Linked Pipes Ontology)
+   docs/svg/<id>.svg                              the pipe as a graphic (data = rectangles, tools = parallelograms)
+   docs/svg/<id>-rdf.svg                          the RDF model of the pipe (steps, stores, dfd:fromEntity / dfd:toEntity)
+   docs/pipe/<id>.html, docs/pipe/index.html      one page per pipe: tools, inputs, outputs, RDF
+plus docs/rdf/all.ttl and docs/ontology.html.
+Usage: python py/build_pipes.py        (needs rdflib)"""
+from __future__ import annotations
+
+import html
+import re
+import textwrap
+from pathlib import Path
+
+from rdflib import Graph, URIRef, RDF, RDFS, OWL
+
+import lp_pipes as L
+
+ROOT = L.ROOT
+PURPLE, GOLD, TEAL, AMBER, INK, MUTED = "#3B1F4A", "#B8862E", "#0f766e", "#fbbf24", "#2b2b2b", "#6b6478"
+FONT = "Fira Sans, Helvetica, Arial, sans-serif"
+NW, NH, GAPX, GAPY, PER_ROW = 150, 96, 34, 70, 8
+
+
+def esc(s) -> str:
+    return html.escape(str(s), quote=True)
+
+
+def lines(label: str, width=17, maxn=4) -> list[str]:
+    out = textwrap.wrap(label, width) or [label]
+    return out[:maxn - 1] + ([out[maxn - 1][:width - 1] + "…"] if len(out) > maxn else out[maxn - 1:]) if len(out) > maxn else out
+
+
+def shape(node: L.Node, x, y, described: bool, w=NW, h=NH) -> str:
+    if node.kind == "store":
+        col = PURPLE
+        body = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="12" fill="#fff" stroke="{col}" stroke-width="2.6"/>'
+    else:
+        col = TEAL if described else GOLD
+        s = 20
+        body = f'<path d="M{x + s},{y} L{x + w},{y} L{x + w - s},{y + h} L{x},{y + h} z" fill="{"#d6efe9" if described else "#f6ebcf"}" stroke="{col}" stroke-width="2.6" stroke-linejoin="round"/>'
+    ls = lines(node.label)
+    y0 = y + h / 2 - (len(ls) - 1) * 8 + 4
+    txt = "".join(f'<text x="{x + w / 2}" y="{y0 + i * 16}" text-anchor="middle" font-size="13" font-family="{FONT}" fill="{INK}">{esc(t)}</text>' for i, t in enumerate(ls))
+    return f'<g>{body}{txt}</g>'
+
+
+def arrow(x1, y1, x2, y2, col=MUTED) -> str:
+    return (f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{col}" stroke-width="2.6" fill="none"/>'
+            f'<path d="M{x2},{y2} L{x2 - 11},{y2 - 6} L{x2 - 11},{y2 + 6} z" fill="{col}"/>') if y1 == y2 else \
+           (f'<path d="M{x1},{y1} L{x2},{y2}" stroke="{col}" stroke-width="2.6" fill="none"/>')
+
+
+def described_set(p: L.Pipe, g: Graph) -> set[str]:
+    uri = L.PIPE[p.id]
+    return {nid for nid in p.nodes if p.nodes[nid].kind == "script" and (URIRef(f"{uri}/{nid}"), OWL.sameAs, None) in g}
+
+
+def pipe_svg(p: L.Pipe, g: Graph) -> str:
+    desc = described_set(p, g)
+    pos = {}
+    for i, nid in enumerate(p.order):
+        r, c = divmod(i, PER_ROW)
+        pos[nid] = (30 + c * (NW + GAPX), 20 + r * (NH + GAPY))
+    rows = (len(p.order) - 1) // PER_ROW + 1
+    W = 60 + min(len(p.order), PER_ROW) * (NW + GAPX) - GAPX
+    H = 40 + rows * (NH + GAPY) - GAPY + 40
+    out = []
+    consecutive = {(a, b) for a, b in zip(p.order, p.order[1:])}
+    for a, b in p.edges:
+        (xa, ya), (xb, yb) = pos[a], pos[b]
+        if ya == yb and xb > xa:
+            out.append(arrow(xa + NW + 2, ya + NH / 2, xb - 3, yb + NH / 2))
+        elif yb > ya and (a, b) in consecutive:   # row wrap: down, left, down
+            my = ya + NH + GAPY / 2
+            out.append(f'<path d="M{xa + NW / 2},{ya + NH} L{xa + NW / 2},{my} L{xb + NW / 2},{my} L{xb + NW / 2},{yb - 8}" stroke="{MUTED}" stroke-width="2.6" fill="none"/>'
+                       f'<path d="M{xb + NW / 2},{yb - 2} l-6,-11 l12,0 z" fill="{MUTED}"/>')
+        else:                                         # other connections: curved, dashed
+            out.append(f'<path d="M{xa + NW / 2},{ya + NH} Q{(xa + xb) / 2 + NW / 2},{max(ya, yb) + NH + GAPY * 0.9} {xb + NW / 2},{yb + NH + 2}" stroke="{MUTED}" stroke-width="2" stroke-dasharray="6 5" fill="none"/>')
+    for nid in p.order:
+        out.append(shape(p.nodes[nid], *pos[nid], nid in desc))
+    leg_y = H - 14
+    legend = (f'<rect x="30" y="{leg_y - 12}" width="26" height="16" rx="4" fill="#fff" stroke="{PURPLE}" stroke-width="2"/><text x="64" y="{leg_y}" font-size="12.5" font-family="{FONT}" fill="{INK}">data store</text>'
+              f'<path d="M154,{leg_y + 4} L188,{leg_y + 4} L182,{leg_y - 12} L148,{leg_y - 12} z" fill="#f6ebcf" stroke="{GOLD}" stroke-width="2"/><text x="196" y="{leg_y}" font-size="12.5" font-family="{FONT}" fill="{INK}">step with a tool</text>'
+              f'<path d="M330,{leg_y + 4} L364,{leg_y + 4} L358,{leg_y - 12} L324,{leg_y - 12} z" fill="#d6efe9" stroke="{TEAL}" stroke-width="2"/><text x="372" y="{leg_y}" font-size="12.5" font-family="{FONT}" fill="{INK}">step with a tool linked to Wikidata</text>')
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="{esc(L.PIPES.get(p.id, (p.id,))[0])}">{"".join(out)}{legend}</svg>'
+
+
+def chip(x, y, text) -> str:
+    w = 8 + 6.4 * len(text)
+    return (f'<rect x="{x - w / 2}" y="{y - 10}" width="{w}" height="20" rx="10" fill="{AMBER}" stroke="#000" stroke-width="1"/>'
+            f'<text x="{x}" y="{y + 4}" text-anchor="middle" font-size="11.5" font-family="{FONT}" fill="#000">{esc(text)}</text>')
+
+
+def rdf_svg(p: L.Pipe, g: Graph) -> str:
+    """RDF view: data stores on the top row, steps below; every step has dfd:fromEntity and dfd:toEntity edges with amber chips."""
+    uri = L.PIPE[p.id]
+    desc = described_set(p, g)
+    n = lambda nid: URIRef(f"{uri}/{nid}")
+    stores = [x for x in p.order if p.nodes[x].kind == "store"]
+    steps = [x for x in p.order if p.nodes[x].kind == "script"]
+    colw = NW + 50
+    sx = {nid: 30 + i * colw for i, nid in enumerate(stores)}
+    ty, by = 30, 30 + NH + 190
+    # place each step under the mean of its stores
+    stx = {}
+    for i, nid in enumerate(steps):
+        nb = [sx[s] for s in stores if (n(nid), L.DFD.fromEntity, n(s)) in g or (n(nid), L.DFD.toEntity, n(s)) in g]
+        stx[nid] = (sum(nb) / len(nb) if nb else 30 + i * colw)
+    # resolve overlaps along x
+    prev = -1e9
+    for nid in sorted(steps, key=lambda k: stx[k]):
+        stx[nid] = max(stx[nid], prev + NW + 12); prev = stx[nid]
+    W = int(max(list(sx.values()) + list(stx.values()) + [0]) + NW + 30)
+    H = by + NH + 24
+    out = []
+    for nid in steps:
+        for pred, store in ((L.DFD.fromEntity, None), (L.DFD.toEntity, None)):
+            for s in stores:
+                if (n(nid), pred, n(s)) in g:
+                    x1, y1 = stx[nid] + NW / 2, by
+                    x2, y2 = sx[s] + NW / 2, ty + NH
+                    out.append(f'<path d="M{x1},{y1} L{x2},{y2 + 3}" stroke="{MUTED}" stroke-width="2" fill="none"/>')
+                    dx, dy = x2 - x1, (y2 + 3) - y1
+                    L_ = (dx * dx + dy * dy) ** .5 or 1
+                    ux, uy = dx / L_, dy / L_
+                    out.append(f'<path d="M{x2},{y2 + 3} L{x2 - 12 * ux + 6 * uy},{y2 + 3 - 12 * uy - 6 * ux} L{x2 - 12 * ux - 6 * uy},{y2 + 3 - 12 * uy + 6 * ux} z" fill="{MUTED}"/>')
+        for pred, name in ((L.DFD.fromEntity, "dfd:fromEntity"), (L.DFD.toEntity, "dfd:toEntity")):
+            for s in stores:
+                if (n(nid), pred, n(s)) in g:
+                    x1, y1, x2, y2 = stx[nid] + NW / 2, by, sx[s] + NW / 2, ty + NH
+                    t = 0.55 if pred == L.DFD.fromEntity else 0.45
+                    out.append(chip(x1 + (x2 - x1) * t, y1 + (y2 - y1) * t, name))
+    for nid in stores:
+        out.append(shape(p.nodes[nid], sx[nid], ty, False))
+    for nid in steps:
+        out.append(shape(p.nodes[nid], stx[nid], by, nid in desc))
+    return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {H}" width="{W}" height="{H}" role="img" aria-label="RDF model of {esc(p.id)}">{"".join(out)}</svg>'
+
+
+def short(u) -> str:
+    u = str(u)
+    for base, pre in ((str(L.LP), "lp:"), (str(L.DFD), "dfd:"), (str(L.PROV), "prov:"), (str(L.TOOL), "tool:"), (str(L.WD), "wd:"), (str(L.PIPE), "pipe:"), (str(L.RSET), "rset:")):
+        if u.startswith(base):
+            return pre + u[len(base):]
+    return u
+
+
+def a(u, label=None) -> str:
+    return f'<a href="{esc(u)}">{esc(label or short(u))}</a>'
+
+
+def local(g: Graph, u) -> str:
+    return str(next(g.objects(u, RDFS.label), short(u)))
+
+
+def page(p: L.Pipe, g: Graph, reg: Graph, ttl: str, others: list[str]) -> str:
+    uri = L.PIPE[p.id]
+    label, desc = L.PIPES.get(p.id, (p.id, ""))
+    n = lambda nid: URIRef(f"{uri}/{nid}")
+    role = L.roles(p, g)
+    rows = []
+    for nid in p.order:
+        if p.nodes[nid].kind != "script":
+            continue
+        u = n(nid)
+        idx = next(g.objects(u, L.LP.pipeindex))
+        tools = []
+        for t in g.objects(u, L.LP.usesTool):
+            nm = str(next(reg.objects(t, L.RSET.name), short(t)))
+            wd = next(reg.objects(t, OWL.sameAs), None)
+            tools.append(a(t, nm) + (f" ({a(wd)})" if wd else ""))
+        for w in g.objects(u, OWL.sameAs):
+            if not any(str(w) in x for x in tools):
+                tools.append("Wikidata " + a(w))
+        ins = "<br>".join(esc(local(g, s)) for s in g.objects(u, L.DFD.fromEntity)) or "&ndash;"
+        outs = "<br>".join(esc(local(g, s)) for s in g.objects(u, L.DFD.toEntity)) or "&ndash;"
+        rows.append(f"<tr><td>{idx}</td><td>{esc(local(g, u))}<br><code>{esc(short(u))}</code></td><td>{'<br>'.join(tools) or '&ndash;'}</td><td>{ins}</td><td>{outs}</td></tr>")
+    srows = []
+    for nid in p.order:
+        if p.nodes[nid].kind != "store":
+            continue
+        u = n(nid)
+        made = ", ".join(esc(local(g, s)) for s in g.subjects(L.DFD.toEntity, u)) or "&ndash;"
+        used = ", ".join(esc(local(g, s)) for s in g.subjects(L.DFD.fromEntity, u)) or "&ndash;"
+        extra = "".join(f" {a(o)}" for o in g.objects(u, RDFS.seeAlso))
+        srows.append(f'<tr class="{role[nid]}"><td>{esc(local(g, u))}<br><code>{esc(short(u))}</code>{extra}</td><td>{role[nid]}</td><td>{made}</td><td>{used}</td></tr>')
+    ins = ", ".join(esc(local(g, o)) for o in g.objects(uri, L.LP.hasInput))
+    outs = ", ".join(esc(local(g, o)) for o in g.objects(uri, L.LP.hasOutput))
+    warn = "".join(f"<li>{esc(w)}</li>" for w in p.warnings)
+    warnblock = f'<div class="card warn"><strong>Notes on the source text</strong><ul>{warn}</ul></div>' if warn else ""
+    nav = " &middot; ".join(f'<a href="{o}.html">{esc(L.PIPES.get(o, (o,))[0])}</a>' for o in others if o != p.id)
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{esc(label)} &ndash; Linked Pipes</title>
+<link rel="canonical" href="{L.SITE}pipe/{p.id}.html">
+<link rel="alternate" type="text/turtle" href="../rdf/{p.id}.ttl">
+<link rel="alternate" type="application/ld+json" href="../rdf/{p.id}.jsonld">
+<link rel="stylesheet" href="../style.css">
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
+<body>
+<header><h1>{esc(label)}</h1>
+<p class="sub"><a href="index.html">All pipes</a> &middot; <a href="../index.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../../tools/index.htm">Tool registry</a></p></header>
+<div class="card"><p>{esc(desc)}</p>
+<table class="kv"><tr><th>Pipe URI</th><td><code>{esc(uri)}</code></td></tr>
+<tr><th>Goes in</th><td>{ins or '&ndash;'}</td></tr><tr><th>Comes out</th><td>{outs or '&ndash;'}</td></tr>
+<tr><th>Steps / data stores</th><td>{sum(1 for x in p.nodes.values() if x.kind == 'script')} / {sum(1 for x in p.nodes.values() if x.kind == 'store')}</td></tr>
+<tr><th>Download</th><td><a href="../rdf/{p.id}.ttl">Turtle</a> &middot; <a href="../rdf/{p.id}.jsonld">JSON-LD</a> &middot; <a href="../svg/{p.id}.svg">graphic (SVG)</a> &middot; <a href="../svg/{p.id}-rdf.svg">RDF model (SVG)</a> &middot; <a href="../pipes_txt/{p.id}.txt">source text</a></td></tr></table></div>
+{warnblock}
+<h2>The pipe</h2><div class="card scroll"><img src="../svg/{p.id}.svg" alt="Graphic of the pipe {esc(label)}"></div>
+<h2>Steps and tools: what goes in, what comes out</h2>
+<table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
+{''.join(rows)}</table>
+<h2>Data stores</h2>
+<table><tr><th>Data store</th><th>Role in the pipe</th><th>Written by</th><th>Read by</th></tr>
+{''.join(srows)}</table>
+<h2>The pipe as RDF</h2>
+<p>Steps and data stores as they are modelled: every step points with <code>dfd:fromEntity</code> to what goes in and with <code>dfd:toEntity</code> to what comes out.</p>
+<div class="card scroll"><img src="../svg/{p.id}-rdf.svg" alt="RDF model of the pipe {esc(label)}"></div>
+<pre class="card scroll">{esc(ttl)}</pre>
+<p class="sub">Other pipes: {nav}</p>
+</body></html>
+"""
+
+
+def index_page(ids: list[str], graphs: dict[str, Graph]) -> str:
+    rows = "".join(
+        f'<tr><td><a href="{i}.html">{esc(L.PIPES.get(i, (i,))[0])}</a></td><td><code>{esc(L.PIPE[i])}</code></td><td>{esc(L.PIPES.get(i, ("", ""))[1])}</td>'
+        f'<td><a href="../rdf/{i}.ttl">ttl</a> &middot; <a href="../rdf/{i}.jsonld">jsonld</a> &middot; <a href="../svg/{i}.svg">svg</a></td></tr>' for i in ids)
+    return f"""<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Linked Pipes: pipes</title>
+<link rel="stylesheet" href="../style.css"><link href="https://fonts.googleapis.com/css2?family=Fira+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet"></head>
+<body><header><h1>Linked Pipes: all pipes</h1><p class="sub"><a href="../index.html">Viewer</a> &middot; <a href="../ontology.html">Ontology</a> &middot; <a href="../rdf/all.ttl">all pipes as Turtle</a></p></header>
+<p>Every pipe has a URI under <code>http://lod.linkedpipes.xyz/data/pipe/</code> and a page that shows which tools it uses and what goes in and out.</p>
+<table><tr><th>Pipe</th><th>URI</th><th>About</th><th>RDF and graphic</th></tr>{rows}</table></body></html>
+"""
+
+
+def main() -> None:
+    reg = L.load_registry()
+    docs = ROOT / "docs"
+    for d in ("rdf", "svg", "pipe"):
+        (docs / d).mkdir(exist_ok=True)
+    ids = sorted((f.stem for f in (docs / "pipes_txt").glob("*.txt") if f.stem in L.PIPES), key=lambda s: list(L.PIPES).index(s))
+    allg, graphs = Graph(), {}
+    for pid in ids:
+        p = L.parse(pid, (docs / "pipes_txt" / f"{pid}.txt").read_text(encoding="utf8"))
+        g = L.to_graph(p, reg); graphs[pid] = g
+        ttl = g.serialize(format="turtle")
+        (docs / "rdf" / f"{pid}.ttl").write_text(ttl, encoding="utf8")
+        (docs / "rdf" / f"{pid}.jsonld").write_text(g.serialize(format="json-ld", indent=2), encoding="utf8")
+        (docs / "svg" / f"{pid}.svg").write_text(pipe_svg(p, g), encoding="utf8")
+        (docs / "svg" / f"{pid}-rdf.svg").write_text(rdf_svg(p, g), encoding="utf8")
+        (docs / "pipe" / f"{pid}.html").write_text(page(p, g, reg, ttl, ids), encoding="utf8")
+        allg += g
+        print(f"{pid}: {len(g)} triples" + (f", {len(p.warnings)} note(s)" if p.warnings else ""))
+    for pre, ns in (("lp", L.LP), ("dfd", L.DFD), ("prov", L.PROV), ("pipe", L.PIPE), ("tool", L.TOOL), ("wd", L.WD), ("foaf", L.FOAF)):
+        allg.bind(pre, ns)
+    # data for the browser conversion (docs/pipetordf.js): tool registry and pipe labels
+    import json
+    tools = [{"id": str(t).split("/")[-1], "name": str(next(reg.objects(t, L.RSET.name), "")), "qid": str(next(reg.objects(t, L.RSET.wikidataid), ""))}
+             for t in sorted(reg.subjects(RDF.type, L.RSET.Tool), key=str)]
+    (docs / "registry.js").write_text("/* generated by py/build_pipes.py from linkedpipes.ttl */\nvar LP_REGISTRY = " + json.dumps(tools, indent=1) + ";\n", encoding="utf8")
+    meta = {k: {"label": v[0], "description": v[1]} for k, v in L.PIPES.items()}
+    (docs / "pipemeta.js").write_text("/* generated by py/build_pipes.py */\nvar PIPE_META = " + json.dumps(meta, indent=1) + ";\n", encoding="utf8")
+    (docs / "rdf" / "all.ttl").write_text(allg.serialize(format="turtle"), encoding="utf8")
+    (docs / "pipe" / "index.html").write_text(index_page(ids, graphs), encoding="utf8")
+    import build_ontology_page
+    build_ontology_page.main()
+
+
+if __name__ == "__main__":
+    main()

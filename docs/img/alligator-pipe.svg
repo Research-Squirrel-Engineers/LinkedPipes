@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1226" height="306" viewBox="0 0 1226 306"><metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:creator>Florian Thiery</dc:creator><dc:rights>CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)</dc:rights></metadata><style>@font-face { font-family: "Fira Sans"; src: url("../fonts/FiraSans-Regular.ttf"); font-weight: 400; } @font-face { font-family: "Fira Sans"; src: url("../fonts/FiraSans-Bold.ttf"); font-weight: 700; }</style><g transform="translate(-10,-30)"><rect x="20" y="40" width="150" height="118" rx="12" fill="#ffffff" stroke="#3B1F4A" stroke-width="2.6"/>
+<text x="95" y="80" font-family="Fira Sans, sans-serif" font-size="15" font-weight="700" fill="#3B1F4A" text-anchor="middle">Counts and dates</text>
+<text x="95" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">counts.csv</text>
+<text x="95" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">dates.csv</text>
+<path d="M218,40 L346,40 L324,158 L196,158 z" fill="#ffffff" stroke="#B8862E" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="271" y="80" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#B8862E" text-anchor="middle">alligator-ca</text>
+<text x="271" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">correspondence</text>
+<text x="271" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">analysis in R</text>
+<rect x="372" y="40" width="150" height="118" rx="12" fill="#ffffff" stroke="#3B1F4A" stroke-width="2.6"/>
+<text x="447" y="80" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#3B1F4A" text-anchor="middle">Alligator f‌ile</text>
+<text x="447" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">*.agt: three CA</text>
+<text x="447" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">coordinates, dates</text>
+<path d="M570,40 L698,40 L676,158 L548,158 z" fill="#ffffff" stroke="#B8862E" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="623" y="80" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#B8862E" text-anchor="middle">Alligator</text>
+<text x="623" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">alligator-py,</text>
+<text x="623" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">Allen algebra</text>
+<rect x="724" y="40" width="150" height="118" rx="12" fill="#ffffff" stroke="#3B1F4A" stroke-width="2.6"/>
+<text x="799" y="80" font-family="Fira Sans, sans-serif" font-size="15" font-weight="700" fill="#3B1F4A" text-anchor="middle">Allen relations</text>
+<text x="799" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">Turtle, Cypher,</text>
+<text x="799" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">timeline, graph</text>
+<path d="M922,40 L1050,40 L1028,158 L900,158 z" fill="#ffffff" stroke="#B8862E" stroke-width="2.6" stroke-linejoin="round"/>
+<text x="975" y="80" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#B8862E" text-anchor="middle">AMT</text>
+<text x="975" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">amt-engine,</text>
+<text x="975" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">vague relations</text>
+<rect x="1076" y="40" width="150" height="118" rx="12" fill="#ffffff" stroke="#3B1F4A" stroke-width="2.6"/>
+<text x="1151" y="80" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#3B1F4A" text-anchor="middle">Chronology</text>
+<text x="1151" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">Turtle, Cypher,</text>
+<text x="1151" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">CSV, HTML</text>
+<path d="M172,99 L184,99" fill="none" stroke="#5B5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M194,99 L181,104.85 L181,93.15 z" fill="#5B5568"/>
+<path d="M348,99 L360,99" fill="none" stroke="#5B5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M370,99 L357,104.85 L357,93.15 z" fill="#5B5568"/>
+<path d="M524,99 L536,99" fill="none" stroke="#5B5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M546,99 L533,104.85 L533,93.15 z" fill="#5B5568"/>
+<path d="M700,99 L712,99" fill="none" stroke="#5B5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M722,99 L709,104.85 L709,93.15 z" fill="#5B5568"/>
+<path d="M876,99 L888,99" fill="none" stroke="#5B5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M898,99 L885,104.85 L885,93.15 z" fill="#5B5568"/>
+<path d="M1052,99 L1064,99" fill="none" stroke="#5B5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M1074,99 L1061,104.85 L1061,93.15 z" fill="#5B5568"/>
+<path d="M271,162 L271,225" fill="none" stroke="#5B5568" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="166" y="228" width="210" height="56" rx="12" fill="none" stroke="#5B5568" stroke-width="2.4" stroke-dasharray="6 5"/>
+<text x="271" y="252" font-family="Fira Sans, sans-serif" font-size="13.5" font-weight="700" fill="#5B5568" text-anchor="middle">alligator-ca</text>
+<text x="271" y="271" font-family="Fira Sans, sans-serif" font-size="12.5" fill="#1E1425" text-anchor="middle">to be described</text>
+<path d="M623,162 L623,225" fill="none" stroke="#0E7A6E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="518" y="228" width="210" height="56" rx="12" fill="#ffffff" stroke="#0E7A6E" stroke-width="2.4"/>
+<text x="623" y="252" font-family="Fira Sans, sans-serif" font-size="13.5" font-weight="700" fill="#0E7A6E" text-anchor="middle">Alligator, Q74004218</text>
+<text x="623" y="271" font-family="Fira Sans, sans-serif" font-size="12.5" fill="#1E1425" text-anchor="middle">Wikidata</text>
+<path d="M975,162 L975,225" fill="none" stroke="#0E7A6E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<rect x="870" y="228" width="210" height="56" rx="12" fill="#ffffff" stroke="#0E7A6E" stroke-width="2.4"/>
+<text x="975" y="252" font-family="Fira Sans, sans-serif" font-size="13.5" font-weight="700" fill="#0E7A6E" text-anchor="middle">Academic Meta Tool, Q74003194</text>
+<text x="975" y="271" font-family="Fira Sans, sans-serif" font-size="12.5" fill="#1E1425" text-anchor="middle">Wikidata</text>
+<rect x="20" y="304" width="34" height="22" rx="5" fill="#ffffff" stroke="#3B1F4A" stroke-width="2.2"/>
+<text x="64" y="321" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">data</text>
+<path d="M147,304 L174,304 L167,326 L140,326 z" fill="#ffffff" stroke="#B8862E" stroke-width="2.2" stroke-linejoin="round"/>
+<text x="184" y="321" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">tool</text>
+<path d="M260,315 L294,315" fill="none" stroke="#0E7A6E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
+<text x="304" y="321" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">tool described in Wikidata</text></g></svg>

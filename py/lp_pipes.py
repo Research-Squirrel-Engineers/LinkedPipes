@@ -1,0 +1,183 @@
+"""Linked Pipes: read a pipe from flowchart.js text and model it as RDF (Linked Pipes Ontology = DFD + PROV-O).
+
+A pipe gets the URI  http://lod.linkedpipes.xyz/data/pipe/<id>  and every node  <pipe URI>/<node id>.
+  subroutine nodes  -> dfd:DataStore (lp:CSVDataStore if the label says CSV)
+  inputoutput nodes -> lp:Script (a step); dfd:fromEntity = what goes in, dfd:toEntity = what comes out
+  tools             -> lp:usesTool to the registry (linkedpipes.ttl) and owl:sameAs to Wikidata
+Usage as a module (see build_pipes.py); needs rdflib."""
+from __future__ import annotations
+
+import re
+from dataclasses import dataclass, field
+from pathlib import Path
+
+from rdflib import Graph, Literal, Namespace, URIRef, RDF, RDFS, OWL, XSD
+
+ROOT = Path(__file__).resolve().parent.parent
+LP = Namespace("http://linkedpipes.xyz/ontology/")
+DFD = Namespace("https://w3id.org/dfd/1.0.0/")
+PROV = Namespace("http://www.w3.org/ns/prov#")
+PIPE = Namespace("http://lod.linkedpipes.xyz/data/pipe/")
+TOOL = Namespace("http://lod.linkedpipes.xyz/data/tool/")
+RSET = Namespace("http://rsetools.squirrel.link#")
+WD = Namespace("http://www.wikidata.org/entity/")
+FOAF = Namespace("http://xmlns.com/foaf/0.1/")
+SITE = "https://linkedpipes.xyz/"
+
+# id -> (label, description); ids are the file names in docs/pipes_txt
+PIPES = {
+    "alligator": ("Alligator pipe", "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."),
+    "alligator_legacy": ("Alligator pipe (legacy)", "The first Alligator pipe: Java web app, data of versions 1 and 2, Neo4j import and graph screenshot."),
+    "AAA": ("AAA pipe", "Alligator and the Academic Meta Tool: from statistical data to an RDF chronology."),
+    "julesverne": ("Jules Verne example", "Annotating a text in Recogito, exporting GeoJSON and enriching a QGIS layer through SPARQL."),
+    "ogham_recogito_qgis": ("Ogham Recogito to QGIS", "The Jules Verne workflow applied to the Ogham inscriptions of the CIIC."),
+    "oghamciic": ("Ogham CIIC", "From the printed CIIC book through CSV and PostGIS to analyses in R."),
+    "oghamcisp": ("Ogham CISP", "From the CISP MS Access database through PostGIS to Turtle, an RDF4J endpoint and QGIS."),
+    "samianresearch": ("Samian Research", "From the Samian Research database through views and Python to Linked Open Data."),
+}
+
+
+@dataclass
+class Node:
+    id: str
+    kind: str          # store | script
+    label: str
+    state: str = ""
+    url: str = ""
+
+
+@dataclass
+class Pipe:
+    id: str
+    nodes: dict[str, Node] = field(default_factory=dict)
+    order: list[str] = field(default_factory=list)   # first appearance in the flow lines
+    edges: list[tuple[str, str]] = field(default_factory=list)
+    warnings: list[str] = field(default_factory=list)
+
+
+def parse(pipe_id: str, text: str) -> Pipe:
+    p = Pipe(pipe_id)
+    flows = []
+    for raw in text.splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        m = re.match(r"^(\w+)=>(\w+):?\s*(.*)$", line)
+        if m:
+            nid, typ, rest = m.groups()
+            label, _, tail = rest.partition("|")
+            if not tail and ":>" in label:            # "label:>url" without a state
+                label, _, url0 = label.partition(":>")
+                tail = ":>" + url0
+            state, _, url = tail.partition(":>")
+            url = url.replace("[blank]", "").strip()
+            kind = "store" if typ == "subroutine" else "script"
+            p.nodes[nid] = Node(nid, kind, label.strip(), state.strip().replace("[blank]", ""), url)
+        elif "->" in line:
+            flows.append(line)
+    for line in flows:
+        toks = []
+        for t in line.split("->"):
+            m = re.match(r"^(\w+)(?:\((\w+)\))?$", t.strip())
+            if m:
+                toks.append(m.group(1))
+        for t in toks:
+            if t not in p.nodes:   # lenient: keep the pipe, mark the gap
+                p.nodes[t] = Node(t, "store", t, "undefined")
+                p.warnings.append(f"node '{t}' is used in the flow but not defined; treated as a data store")
+            if t not in p.order:
+                p.order.append(t)
+        p.edges += list(zip(toks, toks[1:]))
+    for nid in p.nodes:
+        if nid not in p.order:
+            p.order.append(nid)
+    return p
+
+
+def load_registry(path: Path | None = None) -> Graph:
+    g = Graph()
+    g.parse(path or ROOT / "linkedpipes.ttl", format="turtle")
+    return g
+
+
+def match_tools(node: Node, reg: Graph) -> list[URIRef]:
+    """Registry tools for a tool node: by Wikidata id in label/url, or by registry name as a whole word."""
+    found = []
+    qids = set(re.findall(r"Q\d+", node.label + " " + node.url))
+    text = node.label.lower()
+    for tool in reg.subjects(RDF.type, RSET.Tool):
+        qid = next((str(o) for o in reg.objects(tool, RSET.wikidataid)), None)
+        name = str(next(reg.objects(tool, RSET.name), "")).lower()
+        if (qid and qid in qids) or (len(name) >= 5 and re.search(r"(?<![\w-])" + re.escape(name) + r"(?![\w-])", text)):
+            found.append(tool)
+    return sorted(found, key=str)
+
+
+def to_graph(p: Pipe, reg: Graph | None = None) -> Graph:
+    reg = reg if reg is not None else load_registry()
+    g = Graph()
+    for pre, ns in (("lp", LP), ("dfd", DFD), ("prov", PROV), ("pipe", PIPE), ("tool", TOOL), ("wd", WD), ("owl", OWL), ("rdfs", RDFS), ("foaf", FOAF)):
+        g.bind(pre, ns)
+    uri = PIPE[p.id]
+    label, desc = PIPES.get(p.id, (p.id, ""))
+    g.add((uri, RDF.type, LP.LinkedPipe)); g.add((uri, RDFS.label, Literal(label, lang="en")))
+    if desc:
+        g.add((uri, RDFS.comment, Literal(desc, lang="en")))
+    g.add((uri, FOAF.page, URIRef(f"{SITE}pipe/{p.id}.html")))
+    n = lambda nid: URIRef(f"{uri}/{nid}")
+    idx = 0
+    for nid in p.order:
+        node = p.nodes[nid]; u = n(nid)
+        g.add((u, RDFS.label, Literal(node.label, lang="en")))
+        qs = re.findall(r"Q\d+", node.url + " " + node.label)
+        for q in dict.fromkeys(qs):
+            g.add((u, OWL.sameAs, WD[q]))
+        if node.url and not re.search(r"wikidata\.org", node.url):
+            g.add((u, RDFS.seeAlso, URIRef(node.url)))
+        if node.kind == "store":
+            g.add((u, RDF.type, DFD.DataStore))
+            if re.search(r"csv", node.label, re.I) and "," not in node.label:   # a single format
+                g.add((u, RDF.type, LP.CSVDataStore))
+        else:
+            g.add((u, RDF.type, LP.Script)); g.add((u, LP.partOf, uri)); g.add((uri, LP.members, u))
+            g.add((u, LP.pipeindex, Literal(idx, datatype=XSD.int))); idx += 1
+            if node.state == "cond" or "condition" in node.state:
+                g.add((u, RDFS.comment, Literal("Decision point of the pipe.", lang="en")))
+            for t in match_tools(node, reg):
+                g.add((u, LP.usesTool, t))
+    ins, outs = {}, {}
+    for a, b in p.edges:
+        ka, kb = p.nodes[a].kind, p.nodes[b].kind
+        if ka == "store" and kb == "script":
+            g.add((n(b), DFD.fromEntity, n(a)))
+        elif ka == "script" and kb == "store":
+            g.add((n(a), DFD.toEntity, n(b)))
+        elif ka == "store" and kb == "store":
+            g.add((n(b), PROV.wasDerivedFrom, n(a)))
+        else:
+            g.add((n(a), LP.next, n(b)))
+    for s, _, st in list(g.triples((None, DFD.toEntity, None))):
+        for src in g.objects(s, DFD.fromEntity):
+            g.add((st, PROV.wasDerivedFrom, src))
+        g.add((st, PROV.wasAttributedTo, s))
+    produced = {o for _, _, o in g.triples((None, DFD.toEntity, None))} | {s for s, _, _ in g.triples((None, PROV.wasDerivedFrom, None))}
+    consumed = {o for _, _, o in g.triples((None, DFD.fromEntity, None))} | {o for _, _, o in g.triples((None, PROV.wasDerivedFrom, None))}
+    for nid in p.order:
+        if p.nodes[nid].kind != "store":
+            continue
+        u = n(nid)
+        if u not in produced:
+            g.add((uri, LP.hasInput, u))
+        if u not in consumed:
+            g.add((uri, LP.hasOutput, u))
+    return g
+
+
+def roles(p: Pipe, g: Graph) -> dict[str, str]:
+    uri = PIPE[p.id]
+    r = {}
+    for nid, node in p.nodes.items():
+        if node.kind == "store":
+            u = URIRef(f"{uri}/{nid}")
+            r[nid] = "input" if (uri, LP.hasInput, u) in g else "output" if (uri, LP.hasOutput, u) in g else "intermediate"
+    return r

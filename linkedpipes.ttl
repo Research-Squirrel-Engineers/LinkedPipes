@@ -18,10 +18,14 @@ tool:JDAH36PP owl:sameAs wd:Q74004218.
 tool:JDAH36PP rset:name 'Alligator'.
 tool:JDAH36PP rdfs:label 'Alligator'.
 tool:JDAH36PP rset:wikidataid 'Q74004218'.
-tool:JDAH36PP rset:description 'Web app for transforming a correspondence analyses with fixed and floating time intervals to a relative chronology and RDF representation using Allens interval algebra.'.
+tool:JDAH36PP rset:description 'Transforms a correspondence analysis with fixed and floating time intervals into a relative chronology and an RDF representation using Allens interval algebra. Originally a Java web app (RGZM, 2018), now ported to Python (alligator-py) in the Alligator Research Framework (Alpaka).'.
 tool:JDAH36PP rset:dateOfEntry '2019-11-13 8:50:6'.
-tool:JDAH36PP rset:link <https://rgzm.github.io/alligator>.
-tool:JDAH36PP rset:link <https://github.com/RGZM/alligator>.
+tool:JDAH36PP rset:link <https://github.com/leiza-rse/alligator>.
+tool:JDAH36PP rset:link <https://github.com/n4o-rse/alligator-py>.
+tool:JDAH36PP rset:link <https://n4o-rse.github.io/chublets-wikibase-demo/Q359.html>.
+tool:JDAH36PP rset:link <https://open-archaeo.info/post/alligator/>.
+tool:JDAH36PP rdfs:seeAlso <https://doi.org/10.5281/zenodo.2540709>.
+tool:JDAH36PP rdfs:seeAlso <https://doi.org/10.25517/jhnr.v12i1.105>.
 tool:JDAH36PP rset:entryLevel rset:advanced.
 tool:JDAH36PP rset:consumesLOD 'false'.
 tool:JDAH36PP rset:producesLOD 'true'.
@@ -280,3 +284,48 @@ tool:Z7KB55H9 rset:inputFormat rset:SHP.
 tool:Z7KB55H9 rset:inputFormat rset:TIFF.
 tool:Z7KB55H9 rset:inputFormat rset:GEOJSON.
 tool:Z7KB55H9 rset:outputFormat rset:CSV.
+
+# alligator-ca (not yet described in Wikidata; chublet in the static copy to be added)
+tool:K3M9QX7A a rset:Tool .
+tool:K3M9QX7A rset:name 'alligator-ca'.
+tool:K3M9QX7A rdfs:label 'alligator-ca'.
+tool:K3M9QX7A rset:description 'R workflow for the correspondence analysis that feeds Alligator (counts and dates to an Alligator file).'.
+tool:K3M9QX7A rset:dateOfEntry '2026-12-04 12:00:00'.
+tool:K3M9QX7A rset:link <https://github.com/leiza-rse/alligator-ca>.
+tool:K3M9QX7A rset:entryLevel rset:advanced.
+tool:K3M9QX7A rset:consumesLOD 'false'.
+tool:K3M9QX7A rset:producesLOD 'false'.
+tool:K3M9QX7A rset:inputFormat rset:CSV.
+tool:K3M9QX7A rset:outputFormat rset:CSV.
+tool:K3M9QX7A rdfs:seeAlso tool:JDAH36PP.
+
+# alligator-py (implementation of Alligator in Python)
+tool:P8T2WD5C a rset:Tool .
+tool:P8T2WD5C rset:name 'alligator-py'.
+tool:P8T2WD5C rdfs:label 'alligator-py'.
+tool:P8T2WD5C rset:description 'Python port of Alligator (Allen interval algebra on a relative chronology) in the Alligator Research Framework (Alpaka); command-line pipeline that writes Turtle, Cypher, timeline and graph outputs.'.
+tool:P8T2WD5C rset:dateOfEntry '2026-12-04 12:00:00'.
+tool:P8T2WD5C rset:link <https://github.com/n4o-rse/alligator-py>.
+tool:P8T2WD5C rset:entryLevel rset:advanced.
+tool:P8T2WD5C rset:consumesLOD 'false'.
+tool:P8T2WD5C rset:producesLOD 'true'.
+tool:P8T2WD5C rset:inputFormat rset:CSV.
+tool:P8T2WD5C rset:outputFormat rset:TTL.
+tool:P8T2WD5C rset:outputFormat rset:CYPHER.
+tool:P8T2WD5C rset:outputFormat rset:HTML.
+tool:P8T2WD5C rdfs:seeAlso tool:JDAH36PP.
+
+# amt-engine (implementation of the Academic Meta Tool reasoning)
+tool:E6N4HV2B a rset:Tool .
+tool:E6N4HV2B rset:name 'amt-engine'.
+tool:E6N4HV2B rdfs:label 'amt-engine'.
+tool:E6N4HV2B rset:description 'Reasoning engine of the Academic Meta Tool for vague relations in graphs, usable in a pipeline without the web app.'.
+tool:E6N4HV2B rset:dateOfEntry '2026-12-04 12:00:00'.
+tool:E6N4HV2B rset:link <http://academic-meta-tool.xyz>.
+tool:E6N4HV2B rset:entryLevel rset:advanced.
+tool:E6N4HV2B rset:consumesLOD 'true'.
+tool:E6N4HV2B rset:producesLOD 'true'.
+tool:E6N4HV2B rset:inputFormat rset:TTL.
+tool:E6N4HV2B rset:outputFormat rset:TTL.
+tool:E6N4HV2B rset:outputFormat rset:CYPHER.
+tool:E6N4HV2B rdfs:seeAlso tool:H9ASQQT5.
