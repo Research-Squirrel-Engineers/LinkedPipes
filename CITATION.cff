@@ -3,6 +3,7 @@ message: "If you use Linked Pipes, please cite it as below."
 title: "Linked Pipes: ontology, registry and viewers for semantically modelled workflows"
 type: software
 version: "0.6.0"
+doi: 10.5281/zenodo.24908565
 date-released: 2026-12-06
 authors:
   - family-names: Thiery
