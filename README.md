@@ -24,7 +24,7 @@ Then `python py/build_pipes.py` builds the site, `python py/lp_formats.py` repor
 
 ## Recorded runs
 
-A pipe is a plan. When a step really ran, the run can be recorded in `docs/pipes_txt/<id>.runs.csv` with the columns `step` (id of the step), `started`, `ended` (xsd:dateTime, both optional) and `software` (IRI of the software, optional). Every row becomes an `lp:Run`, a `prov:Activity` and a `crmdig:D10 Software Execution` that followed the step (`crm:P33`), used what goes into the step (`prov:used`, `crmdig:L10`), made what comes out (`prov:generated`, `crmdig:L11`) and used the software (`crmdig:L23`). The published pipes have no such file: nothing is recorded that did not happen.
+A pipe is a plan. When a step really ran, the run can be recorded in `docs/pipes_txt/<id>.runs.csv` with the columns `step` (id of the step), `started`, `ended` (xsd:dateTime, both optional) and `software` (IRI of the software, optional). Every row becomes an `lp:Run`, a `prov:Activity` and a `crmdig:D10 Software Execution` that followed the step (`crm:P33`), used what goes into the step (`prov:used`, `crmdig:L10`), made what comes out (`prov:generated`, `crmdig:L11`) and used the software (`crmdig:L23`). The Alligator pipe has such a file since 7 December 2026 (three runs: `alligator-ca` 0.1.0, `alligator-engine` 0.16.0, `amt-engine`, all on the data set `lpdemo`); the other pipes have none, because nothing is recorded that did not happen.
 
 `py/record_run.py` writes such a row for you and only when the step worked: it runs the command, takes the time (UTC) before and after, and appends the row if the exit code is 0 (a failed command records nothing). The step must be a step of the pipe, not a data store.
 

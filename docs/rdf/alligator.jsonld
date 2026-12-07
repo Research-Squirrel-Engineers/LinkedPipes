@@ -401,5 +401,203 @@
         "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile"
       }
     ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/alligator/run/1",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Run",
+      "http://www.ics.forth.gr/isl/CRMdig/D10_Software_Execution",
+      "http://www.w3.org/ns/prov#Activity"
+    ],
+    "http://purl.org/dc/terms/isPartOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator"
+      }
+    ],
+    "http://www.cidoc-crm.org/cidoc-crm/P33_used_specific_technique": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorca"
+      }
+    ],
+    "http://www.ics.forth.gr/isl/CRMdig/L10_had_input": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/counts"
+      }
+    ],
+    "http://www.ics.forth.gr/isl/CRMdig/L11_had_output": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile"
+      }
+    ],
+    "http://www.ics.forth.gr/isl/CRMdig/L23_used_software_or_firmware": [
+      {
+        "@id": "https://doi.org/10.5281/zenodo.24950476"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Run 1 of alligator-ca (R, Python, JavaScript)"
+      }
+    ],
+    "http://www.w3.org/ns/prov#endedAtTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+        "@value": "2026-12-07T19:52:53+00:00"
+      }
+    ],
+    "http://www.w3.org/ns/prov#generated": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile"
+      }
+    ],
+    "http://www.w3.org/ns/prov#startedAtTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+        "@value": "2026-12-07T19:52:52+00:00"
+      }
+    ],
+    "http://www.w3.org/ns/prov#used": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/counts"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAssociatedWith": [
+      {
+        "@id": "https://doi.org/10.5281/zenodo.24950476"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/alligator/run/2",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Run",
+      "http://www.ics.forth.gr/isl/CRMdig/D10_Software_Execution",
+      "http://www.w3.org/ns/prov#Activity"
+    ],
+    "http://purl.org/dc/terms/isPartOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator"
+      }
+    ],
+    "http://www.cidoc-crm.org/cidoc-crm/P33_used_specific_technique": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligator"
+      }
+    ],
+    "http://www.ics.forth.gr/isl/CRMdig/L10_had_input": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile"
+      }
+    ],
+    "http://www.ics.forth.gr/isl/CRMdig/L11_had_output": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations"
+      }
+    ],
+    "http://www.ics.forth.gr/isl/CRMdig/L23_used_software_or_firmware": [
+      {
+        "@id": "https://doi.org/10.5281/zenodo.24950493"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Run 2 of Alligator, alligator-engine (Q74004218)"
+      }
+    ],
+    "http://www.w3.org/ns/prov#endedAtTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+        "@value": "2026-12-07T19:53:22+00:00"
+      }
+    ],
+    "http://www.w3.org/ns/prov#generated": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations"
+      }
+    ],
+    "http://www.w3.org/ns/prov#startedAtTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+        "@value": "2026-12-07T19:53:13+00:00"
+      }
+    ],
+    "http://www.w3.org/ns/prov#used": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/alligatorfile"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAssociatedWith": [
+      {
+        "@id": "https://doi.org/10.5281/zenodo.24950493"
+      }
+    ]
+  },
+  {
+    "@id": "https://w3id.org/linkedpipes/pipe/alligator/run/3",
+    "@type": [
+      "http://linkedpipes.xyz/ontology/Run",
+      "http://www.ics.forth.gr/isl/CRMdig/D10_Software_Execution",
+      "http://www.w3.org/ns/prov#Activity"
+    ],
+    "http://purl.org/dc/terms/isPartOf": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator"
+      }
+    ],
+    "http://www.cidoc-crm.org/cidoc-crm/P33_used_specific_technique": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/amt"
+      }
+    ],
+    "http://www.ics.forth.gr/isl/CRMdig/L10_had_input": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations"
+      }
+    ],
+    "http://www.ics.forth.gr/isl/CRMdig/L11_had_output": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/chronology"
+      }
+    ],
+    "http://www.ics.forth.gr/isl/CRMdig/L23_used_software_or_firmware": [
+      {
+        "@id": "https://github.com/alpaca-fair-framework/amt-engine/tree/dd076da362f0a64154a49ac963057144fd3c6c9d"
+      }
+    ],
+    "http://www.w3.org/2000/01/rdf-schema#label": [
+      {
+        "@language": "en",
+        "@value": "Run 3 of Academic Meta Tool, amt-engine (Q74003194)"
+      }
+    ],
+    "http://www.w3.org/ns/prov#endedAtTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+        "@value": "2026-12-07T19:53:44+00:00"
+      }
+    ],
+    "http://www.w3.org/ns/prov#generated": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/chronology"
+      }
+    ],
+    "http://www.w3.org/ns/prov#startedAtTime": [
+      {
+        "@type": "http://www.w3.org/2001/XMLSchema#dateTime",
+        "@value": "2026-12-07T19:53:31+00:00"
+      }
+    ],
+    "http://www.w3.org/ns/prov#used": [
+      {
+        "@id": "https://w3id.org/linkedpipes/pipe/alligator/relations"
+      }
+    ],
+    "http://www.w3.org/ns/prov#wasAssociatedWith": [
+      {
+        "@id": "https://github.com/alpaca-fair-framework/amt-engine/tree/dd076da362f0a64154a49ac963057144fd3c6c9d"
+      }
+    ]
   }
 ]

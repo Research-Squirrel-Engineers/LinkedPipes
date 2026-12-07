@@ -235,7 +235,7 @@ Erst nach S6 entscheiden, ob das für die Papers gebraucht wird.
 ### Erledigt 2026-12-06
 
 - Ontologie 0.7.0: `lp:Run` (Unterklasse von `prov:Activity` und `crmdig:D10`). `py/lp_pipes.py`: `load_runs()` liest `docs/pipes_txt/<id>.runs.csv` (`step`, `started`, `ended`, `software`), `add_runs()` schreibt `crm:P33`, `prov:used`/`prov:generated`, `crmdig:L10`/`L11`/`L23`, die Zeiten. SHACL: `RunShape`. Drei Tests.
-- Beschluss: Es gibt **keine** Laufdatei für die veröffentlichten Pipes, solange kein Lauf mit Zeit und Software wirklich aufgezeichnet wurde; das gestrichelte D10-Kästchen im Paperbild bleibt damit wahr. Sobald ein echter Lauf von alligator-engine vorliegt (Zeit, Version), eine Zeile in `docs/pipes_txt/alligator.runs.csv`.
+- Beschluss (2026-12-06): Es gibt **keine** Laufdatei für die veröffentlichten Pipes, solange kein Lauf mit Zeit und Software wirklich aufgezeichnet wurde. **Überholt am 2026-12-07:** Für `alligator` gibt es jetzt drei aufgezeichnete Läufe; das D10-Kästchen im Paperbild (Abbildung 4) ist deshalb durchgezogen und heißt „Run of alligator-engine“. Sobald ein echter Lauf von alligator-engine vorliegt (Zeit, Version), eine Zeile in `docs/pipes_txt/alligator.runs.csv`.
 
 ### Erledigt 2026-12-07
 
@@ -328,7 +328,7 @@ Festlegung: keine Imports (zu groß), sondern Unterklassen-Axiome und `skos:rela
 - Wikidata-Items für weitere Formate (GeoPackage, GeoJSON, Shapefile …): mit `py/lookup_format_iris.py` suchen und von Hand auswählen; bisher gibt es CSV, Turtle, HTML, JSON-LD, TEI/XML.
 - Vorschläge aus `py/suggest_formats.py` sind schwach (53 für 24 von 417 Tools, vor allem QGIS-Hinweise). Reicht das als Anschub, oder braucht es eine bessere Quelle (README der Repositories, GitHub-Themen)?
 - (erledigt 2026-12-06) Neue Pipes aus dem Playground: jede Datei in `docs/pipes_txt/` wird gebaut; Titel und Beschreibung stehen in den Kommentarzeilen `# title:` und `# description:` (sonst gilt der Dateiname).
-- CRMdig: Das Modell für Läufe steht (S8), aber es gibt noch keine echte Laufaufzeichnung; die Zeilen in `alligator.runs.csv` (je Schritt eine) kommen aus `py/record_run.py`, sobald Flo die drei Schritte mit den Versionen alligator-ca 0.1.0, alligator-engine 0.16.0 und amt-engine (Commit dd076da) wirklich ausgeführt hat.
+- (erledigt 2026-12-07) CRMdig: Die drei Läufe der Alligator-Pipe sind aufgezeichnet (`alligator.runs.csv`, `py/record_run.py`): alligator-ca 0.1.0, alligator-engine 0.16.0 (Tag `v0.16.0`, Commit c94e2a9) und amt-engine (Commit dd076da), Datensatz `lpdemo`. Hinweis: Die Installation von `.[amt]` hat rdflib 7.1.1 auf 7.6.0 angehoben (pyshacl); die Engine pinnt 7.1.1. Ob das die Ausgabe verändert, ist ungeprüft.
 - PNG-Download und Playground sind nur im Browser getestet (jsdom, nicht echter Chrome); die Schrift Fira Sans fehlt im PNG, weil ein SVG als Bild keine Webschriften lädt.
 - Tools ohne chublet (CRAN-Pakete, Web-Dienste): Reicht ein Registry-Eintrag mit Formaten ohne chublet, oder muss zuerst ein chublet angelegt werden?
 - Versionen: Formate können sich je Version eines Tools ändern. Wie bilden wir das ab, ohne das Modell zu überladen?

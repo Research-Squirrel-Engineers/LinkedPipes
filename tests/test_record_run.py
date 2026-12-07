@@ -25,13 +25,17 @@ class RecordRun(unittest.TestCase):
     def tearDown(self):
         shutil.rmtree(self.tmp, ignore_errors=True)
 
+    def rows(self):
+        with self.runs.open(encoding="utf8", newline="") as fh:
+            return list(csv.DictReader(fh))
+
     def run_rr(self, step, *cmd, software=SOFT, extra=()):
         argv = ["alligator", step, *(["--software", software] if software else []), *extra, "--", *cmd]
         return RR.main(argv, root=self.tmp)
 
     def test_success_is_recorded(self):
         self.assertEqual(self.run_rr("alligatorca", sys.executable, "-c", "pass"), 0)
-        rows = list(csv.DictReader(self.runs.open(encoding="utf8")))
+        rows = self.rows()
         self.assertEqual(len(rows), 1)
         self.assertEqual((rows[0]["step"], rows[0]["software"]), ("alligatorca", SOFT))
         self.assertRegex(rows[0]["started"], r"^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ$")
@@ -41,7 +45,7 @@ class RecordRun(unittest.TestCase):
         self.run_rr("alligatorca", sys.executable, "-c", "pass")
         self.run_rr("alligator", sys.executable, "-c", "pass")
         self.assertEqual(self.runs.read_text(encoding="utf8").count("step,started"), 1)
-        self.assertEqual([r["step"] for r in csv.DictReader(self.runs.open(encoding="utf8"))], ["alligatorca", "alligator"])
+        self.assertEqual([r["step"] for r in self.rows()], ["alligatorca", "alligator"])
 
     def test_failure_records_nothing(self):
         self.assertEqual(self.run_rr("alligator", sys.executable, "-c", "import sys; sys.exit(3)"), 3)
@@ -70,7 +74,7 @@ class RecordRun(unittest.TestCase):
     def test_the_recorded_run_becomes_a_run_node(self):
         self.run_rr("alligatorca", sys.executable, "-c", "pass")
         p = L.parse("alligator", (self.tmp / "docs" / "pipes_txt" / "alligator.txt").read_text(encoding="utf8"))
-        runs = [{k: (v or "").strip() for k, v in r.items()} for r in csv.DictReader(self.runs.open(encoding="utf8"))]
+        runs = [{k: (v or "").strip() for k, v in r.items()} for r in self.rows()]
         g = L.to_graph(p, L.load_registry(), runs=runs)
         self.assertEqual(len(list(g.subjects(L.RDF.type, L.LP.Run))), 1)
         self.assertEqual(p.warnings, [w for w in p.warnings if "run" not in w])

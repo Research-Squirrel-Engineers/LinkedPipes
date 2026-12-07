@@ -45,6 +45,51 @@
         pipe:samianresearch ;
     foaf:homepage <https://linkedpipes.xyz/> .
 
+<https://w3id.org/linkedpipes/pipe/alligator/run/1> a lp:Run,
+        crmdig:D10_Software_Execution,
+        prov:Activity ;
+    rdfs:label "Run 1 of alligator-ca (R, Python, JavaScript)"@en ;
+    dct:isPartOf pipe:alligator ;
+    crm:P33_used_specific_technique <https://w3id.org/linkedpipes/pipe/alligator/alligatorca> ;
+    crmdig:L10_had_input <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
+    crmdig:L11_had_output <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> ;
+    crmdig:L23_used_software_or_firmware <https://doi.org/10.5281/zenodo.24950476> ;
+    prov:endedAtTime "2026-12-07T19:52:53+00:00"^^xsd:dateTime ;
+    prov:generated <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> ;
+    prov:startedAtTime "2026-12-07T19:52:52+00:00"^^xsd:dateTime ;
+    prov:used <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
+    prov:wasAssociatedWith <https://doi.org/10.5281/zenodo.24950476> .
+
+<https://w3id.org/linkedpipes/pipe/alligator/run/2> a lp:Run,
+        crmdig:D10_Software_Execution,
+        prov:Activity ;
+    rdfs:label "Run 2 of Alligator, alligator-engine (Q74004218)"@en ;
+    dct:isPartOf pipe:alligator ;
+    crm:P33_used_specific_technique <https://w3id.org/linkedpipes/pipe/alligator/alligator> ;
+    crmdig:L10_had_input <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> ;
+    crmdig:L11_had_output <https://w3id.org/linkedpipes/pipe/alligator/relations> ;
+    crmdig:L23_used_software_or_firmware <https://doi.org/10.5281/zenodo.24950493> ;
+    prov:endedAtTime "2026-12-07T19:53:22+00:00"^^xsd:dateTime ;
+    prov:generated <https://w3id.org/linkedpipes/pipe/alligator/relations> ;
+    prov:startedAtTime "2026-12-07T19:53:13+00:00"^^xsd:dateTime ;
+    prov:used <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> ;
+    prov:wasAssociatedWith <https://doi.org/10.5281/zenodo.24950493> .
+
+<https://w3id.org/linkedpipes/pipe/alligator/run/3> a lp:Run,
+        crmdig:D10_Software_Execution,
+        prov:Activity ;
+    rdfs:label "Run 3 of Academic Meta Tool, amt-engine (Q74003194)"@en ;
+    dct:isPartOf pipe:alligator ;
+    crm:P33_used_specific_technique <https://w3id.org/linkedpipes/pipe/alligator/amt> ;
+    crmdig:L10_had_input <https://w3id.org/linkedpipes/pipe/alligator/relations> ;
+    crmdig:L11_had_output <https://w3id.org/linkedpipes/pipe/alligator/chronology> ;
+    crmdig:L23_used_software_or_firmware <https://github.com/alpaca-fair-framework/amt-engine/tree/dd076da362f0a64154a49ac963057144fd3c6c9d> ;
+    prov:endedAtTime "2026-12-07T19:53:44+00:00"^^xsd:dateTime ;
+    prov:generated <https://w3id.org/linkedpipes/pipe/alligator/chronology> ;
+    prov:startedAtTime "2026-12-07T19:53:31+00:00"^^xsd:dateTime ;
+    prov:used <https://w3id.org/linkedpipes/pipe/alligator/relations> ;
+    prov:wasAssociatedWith <https://github.com/alpaca-fair-framework/amt-engine/tree/dd076da362f0a64154a49ac963057144fd3c6c9d> .
+
 wd:Q1145976 a lp:FileFormat,
         crm:E55_Type .
 
@@ -129,53 +174,6 @@ wd:Q42332 a lp:FileFormat,
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_results_rdf.ttl> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/AAA/amt> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/AAA/alligatorrdf> .
-
-<https://w3id.org/linkedpipes/pipe/alligator/alligator> a lp:Script,
-        crm:E29_Design_or_Procedure,
-        prov:Agent ;
-    rdfs:label "Alligator, alligator-engine (Q74004218)"@en ;
-    lp:partOf pipe:alligator ;
-    lp:pipeindex "1"^^xsd:int ;
-    lp:usesTool tool:JDAH36PP,
-        tool:P8T2WD5C ;
-    owl:sameAs wd:Q74004218 ;
-    dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> ;
-    dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/relations> .
-
-<https://w3id.org/linkedpipes/pipe/alligator/alligatorca> a lp:Script,
-        crm:E29_Design_or_Procedure,
-        prov:Agent ;
-    rdfs:label "alligator-ca (R, Python, JavaScript)"@en ;
-    lp:partOf pipe:alligator ;
-    lp:pipeindex "0"^^xsd:int ;
-    lp:usesTool tool:K3M9QX7A ;
-    rdfs:seeAlso <https://github.com/alpaca-fair-framework/alligator-ca> ;
-    dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
-    dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> .
-
-<https://w3id.org/linkedpipes/pipe/alligator/amt> a lp:Script,
-        crm:E29_Design_or_Procedure,
-        prov:Agent ;
-    rdfs:label "Academic Meta Tool, amt-engine (Q74003194)"@en ;
-    lp:partOf pipe:alligator ;
-    lp:pipeindex "2"^^xsd:int ;
-    lp:usesTool tool:E6N4HV2B,
-        tool:H9ASQQT5 ;
-    owl:sameAs wd:Q74003194 ;
-    dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/relations> ;
-    dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/chronology> .
-
-<https://w3id.org/linkedpipes/pipe/alligator/chronology> a crmdig:D1_Digital_Object,
-        dcat:Dataset,
-        prov:Entity,
-        dfd:DataStore ;
-    rdfs:label "Chronology (TTL, Cypher, HTML)"@en ;
-    dct:format wd:Q114409,
-        wd:Q16834355,
-        wd:Q8811 ;
-    dct:title "Chronology (TTL, Cypher, HTML)"@en ;
-    prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/amt> ;
-    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/relations> .
 
 <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligator> a lp:Script,
         crm:E29_Design_or_Procedure,
@@ -685,39 +683,40 @@ wd:Q16834355 a lp:FileFormat,
     dct:title "Statistical data (CSV)"@en ;
     rdfs:seeAlso <https://github.com/RGZM/alligator-mt-data/blob/master/v1/alligator_re_ca.csv> .
 
-<https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> a crmdig:D1_Digital_Object,
-        dcat:Dataset,
-        prov:Entity,
-        dfd:DataStore ;
-    rdfs:label "Alligator file (.agt)"@en ;
-    dct:format <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
-    dct:title "Alligator file (.agt)"@en ;
-    rdfs:seeAlso <https://github.com/leiza-rse/alligator> ;
-    prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/alligatorca> ;
-    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/counts> .
+<https://w3id.org/linkedpipes/pipe/alligator/alligator> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
+    rdfs:label "Alligator, alligator-engine (Q74004218)"@en ;
+    lp:partOf pipe:alligator ;
+    lp:pipeindex "1"^^xsd:int ;
+    lp:usesTool tool:JDAH36PP,
+        tool:P8T2WD5C ;
+    owl:sameAs wd:Q74004218 ;
+    dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> ;
+    dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/relations> .
 
-<https://w3id.org/linkedpipes/pipe/alligator/counts> a lp:CSVDataStore,
-        crmdig:D1_Digital_Object,
-        dcat:Dataset,
-        prov:Entity,
-        dfd:DataStore ;
-    rdfs:label "Counts and dates (CSV)"@en ;
-    dct:format wd:Q935809 ;
-    dct:title "Counts and dates (CSV)"@en ;
-    rdfs:seeAlso <https://github.com/alpaca-fair-framework/alligator-ca> .
+<https://w3id.org/linkedpipes/pipe/alligator/alligatorca> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
+    rdfs:label "alligator-ca (R, Python, JavaScript)"@en ;
+    lp:partOf pipe:alligator ;
+    lp:pipeindex "0"^^xsd:int ;
+    lp:usesTool tool:K3M9QX7A ;
+    rdfs:seeAlso <https://github.com/alpaca-fair-framework/alligator-ca> ;
+    dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
+    dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> .
 
-<https://w3id.org/linkedpipes/pipe/alligator/relations> a crmdig:D1_Digital_Object,
-        dcat:Dataset,
-        prov:Entity,
-        dfd:DataStore ;
-    rdfs:label "Allen relations (TTL, Cypher, CSV)"@en ;
-    dct:format wd:Q114409,
-        wd:Q16834355,
-        wd:Q935809 ;
-    dct:title "Allen relations (TTL, Cypher, CSV)"@en ;
-    rdfs:seeAlso <https://github.com/alpaca-fair-framework/alligator-engine> ;
-    prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/alligator> ;
-    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> .
+<https://w3id.org/linkedpipes/pipe/alligator/amt> a lp:Script,
+        crm:E29_Design_or_Procedure,
+        prov:Agent ;
+    rdfs:label "Academic Meta Tool, amt-engine (Q74003194)"@en ;
+    lp:partOf pipe:alligator ;
+    lp:pipeindex "2"^^xsd:int ;
+    lp:usesTool tool:E6N4HV2B,
+        tool:H9ASQQT5 ;
+    owl:sameAs wd:Q74003194 ;
+    dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/relations> ;
+    dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/chronology> .
 
 <https://w3id.org/linkedpipes/pipe/alligator_legacy/alligatorfile> a crmdig:D1_Digital_Object,
         dcat:Dataset,
@@ -1056,6 +1055,18 @@ wd:Q16834355 a lp:FileFormat,
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/samianresearch/cfscripts> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/samianresearch/postgisdb> .
 
+<https://w3id.org/linkedpipes/pipe/alligator/chronology> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "Chronology (TTL, Cypher, HTML)"@en ;
+    dct:format wd:Q114409,
+        wd:Q16834355,
+        wd:Q8811 ;
+    dct:title "Chronology (TTL, Cypher, HTML)"@en ;
+    prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/amt> ;
+    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/relations> .
+
 <https://w3id.org/linkedpipes/pipe/samianresearch/lod> a crmdig:D1_Digital_Object,
         dcat:Dataset,
         prov:Entity,
@@ -1069,22 +1080,15 @@ wd:Q16834355 a lp:FileFormat,
 wd:Q178051 a lp:FileFormat,
         crm:E55_Type .
 
-pipe:alligator a lp:LinkedPipe,
-        crm:E29_Design_or_Procedure,
+<https://w3id.org/linkedpipes/pipe/alligator/counts> a lp:CSVDataStore,
         crmdig:D1_Digital_Object,
         dcat:Dataset,
-        prov:Plan ;
-    rdfs:label "Alligator pipe"@en ;
-    lp:hasInput <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
-    lp:hasOutput <https://w3id.org/linkedpipes/pipe/alligator/chronology> ;
-    lp:members <https://w3id.org/linkedpipes/pipe/alligator/alligator>,
-        <https://w3id.org/linkedpipes/pipe/alligator/alligatorca>,
-        <https://w3id.org/linkedpipes/pipe/alligator/amt> ;
-    dct:description "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."@en ;
-    dct:identifier "alligator" ;
-    dct:title "Alligator pipe"@en ;
-    rdfs:comment "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."@en ;
-    foaf:page <https://linkedpipes.xyz/pipe/alligator.html> .
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "Counts and dates (CSV)"@en ;
+    dct:format wd:Q935809 ;
+    dct:title "Counts and dates (CSV)"@en ;
+    rdfs:seeAlso <https://github.com/alpaca-fair-framework/alligator-ca> .
 
 pipe:AAA a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
@@ -1104,6 +1108,30 @@ pipe:AAA a lp:LinkedPipe,
     rdfs:comment "Alligator and the Academic Meta Tool: from statistical data to an RDF chronology."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/AAA.html> .
 
+<https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "Alligator file (.agt)"@en ;
+    dct:format <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> ;
+    dct:title "Alligator file (.agt)"@en ;
+    rdfs:seeAlso <https://github.com/leiza-rse/alligator> ;
+    prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/alligatorca> ;
+    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/counts> .
+
+<https://w3id.org/linkedpipes/pipe/alligator/relations> a crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Entity,
+        dfd:DataStore ;
+    rdfs:label "Allen relations (TTL, Cypher, CSV)"@en ;
+    dct:format wd:Q114409,
+        wd:Q16834355,
+        wd:Q935809 ;
+    dct:title "Allen relations (TTL, Cypher, CSV)"@en ;
+    rdfs:seeAlso <https://github.com/alpaca-fair-framework/alligator-engine> ;
+    prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/alligator> ;
+    prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> .
+
 pipe:oghamciic a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,
         crmdig:D1_Digital_Object,
@@ -1122,6 +1150,23 @@ pipe:oghamciic a lp:LinkedPipe,
     dct:title "Ogham CIIC"@en ;
     rdfs:comment "From the printed CIIC book through CSV and PostGIS to analyses in R."@en ;
     foaf:page <https://linkedpipes.xyz/pipe/oghamciic.html> .
+
+pipe:alligator a lp:LinkedPipe,
+        crm:E29_Design_or_Procedure,
+        crmdig:D1_Digital_Object,
+        dcat:Dataset,
+        prov:Plan ;
+    rdfs:label "Alligator pipe"@en ;
+    lp:hasInput <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
+    lp:hasOutput <https://w3id.org/linkedpipes/pipe/alligator/chronology> ;
+    lp:members <https://w3id.org/linkedpipes/pipe/alligator/alligator>,
+        <https://w3id.org/linkedpipes/pipe/alligator/alligatorca>,
+        <https://w3id.org/linkedpipes/pipe/alligator/amt> ;
+    dct:description "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."@en ;
+    dct:identifier "alligator" ;
+    dct:title "Alligator pipe"@en ;
+    rdfs:comment "Counts and dates to a chronology: correspondence analysis, Allen interval algebra and reasoning over vague relations (Alligator Research Framework, 2026)."@en ;
+    foaf:page <https://linkedpipes.xyz/pipe/alligator.html> .
 
 pipe:alligator_legacy a lp:LinkedPipe,
         crm:E29_Design_or_Procedure,

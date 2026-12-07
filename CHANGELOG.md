@@ -7,6 +7,7 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 ## [Unreleased]
 
 ### Added
+- First recorded runs: `docs/pipes_txt/alligator.runs.csv` (7 December 2026, UTC): `alligator-ca` 0.1.0 (version DOI 10.5281/zenodo.24950476), `alligator-engine` 0.16.0 (10.5281/zenodo.24950493) and `amt-engine` at the commit the engine pins (dd076da); the Alligator pipe has 142 triples instead of 100.
 - `py/record_run.py`: runs one step of a pipe and appends a row to `docs/pipes_txt/<id>.runs.csv` only if the command succeeded (time in UTC, software IRI); `tests/test_record_run.py` (8 tests).
 - `py/decide_formats.py` (idempotent): the decisions on the format suggestions of seven QGIS plugins, taken from their READMEs, and the formats they add to `data/tool_formats.csv` (all 21 suggestion lines decided; 9 format statements).
 
