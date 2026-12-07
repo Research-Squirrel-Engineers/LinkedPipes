@@ -35,10 +35,10 @@ Z7KB55H9,Library MARC Bounding Box,reads,GeoJSON,http://www.wikidata.org/entity/
 Z7KB55H9,Library MARC Bounding Box,reads,Shapefile,http://www.wikidata.org/entity/Q278934,legacy,old registry: inputFormat SHP,
 Z7KB55H9,Library MARC Bounding Box,reads,TIFF,http://www.wikidata.org/entity/Q215106,legacy,old registry: inputFormat TIFF,
 Z7KB55H9,Library MARC Bounding Box,writes,comma-separated values,http://www.wikidata.org/entity/Q935809,legacy,old registry: outputFormat CSV,
-3R9EJ8Z1,OpenLidarToolbox,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
-3R9EJ8Z1,OpenLidarToolbox,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
-3R9EJ8Z1,OpenLidarToolbox,reads,LAS point cloud,http://www.wikidata.org/entity/Q27441566,mention,A QGIS plug-in that provides one-step-processing of airborne LiDAR data from point cloud to LiDAR visualisations.,
-3R9EJ8Z1,OpenLidarToolbox,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
+3R9EJ8Z1,OpenLidarToolbox,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,no
+3R9EJ8Z1,OpenLidarToolbox,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,no
+3R9EJ8Z1,OpenLidarToolbox,reads,LAS point cloud,http://www.wikidata.org/entity/Q27441566,mention,A QGIS plug-in that provides one-step-processing of airborne LiDAR data from point cloud to LiDAR visualisations.,yes
+3R9EJ8Z1,OpenLidarToolbox,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,no
 T8E1QKL7,outlineR,reads,JPEG,http://www.wikidata.org/entity/Q2195,mention,An R package to derive outline shapes from (multiple) artefacts on JPEG images.,
 F6OMPRHE,pdf-to-nested-xml,writes,XML,http://www.wikidata.org/entity/Q2115,mention,"Script to convert a folder of Dutch archaeological reports (PDFs) to XML files nested by section, chapter, heading.",
 SB8L1WQU,Peripleo,writes,HTML,http://www.wikidata.org/entity/Q8811,legacy,old registry: outputFormat HTML,

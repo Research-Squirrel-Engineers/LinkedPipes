@@ -8,6 +8,7 @@ Tools whose README was not read stay open. Running the script twice changes noth
 Evidence (READMEs of 2026-12-07):
   ArchaeoAstroInsight  https://github.com/geo-andrei/ArchaeoAstroInsight   reads SHP (checkbox "Use existing features (SHP)") and LAS/LAZ point clouds; writes results.csv
   ede_interpolation    https://github.com/demjanp/ede_interpolation          reads a Shapefile of points; writes GeoTIFF and CSV
+  OpenLidarToolbox     https://stefaneichert.github.io/OpenLidarToolbox      reads LAZ/LAS ("unclassified point cloud in LAZ/LAS format"); names no output format
   QGIS-visibility-analysis, senscape, pyArchInit: the READMEs name no data format
   Tachy2GIS_arch       https://github.com/Landesamt-fuer-Archaeologie-Sachsen/Tachy2GIS_arch   names Shapefiles, without a direction: left open
 
@@ -18,13 +19,15 @@ from pathlib import Path
 DATA = Path(__file__).resolve().parent.parent / "data"
 SUG, TF = DATA / "format_suggestions.csv", DATA / "tool_formats.csv"
 
-YES = [("DHYF71QJ", "Shapefile", "reads"), ("6BIBIDE2", "Shapefile", "reads")]
+YES = [("DHYF71QJ", "Shapefile", "reads"), ("6BIBIDE2", "Shapefile", "reads"), ("3R9EJ8Z1", "LAS point cloud", "reads")]
 NO = ([("DHYF71QJ", f, None) for f in ("GeoJSON", "GeoPackage")] + [("6BIBIDE2", f, None) for f in ("GeoJSON", "GeoPackage")]
       + [(t, f, None) for t in ("U8PQZXXS", "ARV5RCI8", "NOI12LCO") for f in ("GeoJSON", "GeoPackage", "Shapefile")]
-      + [("IU62U4BP", f, None) for f in ("GeoJSON", "GeoPackage")])
+      + [("IU62U4BP", f, None) for f in ("GeoJSON", "GeoPackage")]
+      + [("3R9EJ8Z1", f, None) for f in ("GeoJSON", "GeoPackage", "Shapefile")])
 ADD = [("DHYF71QJ", "reads", "http://www.wikidata.org/entity/Q27441566", "LAS point cloud"),
        ("DHYF71QJ", "writes", "http://www.wikidata.org/entity/Q935809", "comma-separated values"),
-       ("6BIBIDE2", "writes", "http://www.wikidata.org/entity/Q935809", "comma-separated values")]
+       ("6BIBIDE2", "writes", "http://www.wikidata.org/entity/Q935809", "comma-separated values"),
+       ("6BIBIDE2", "writes", "http://www.wikidata.org/entity/Q1502796", "GeoTIFF")]
 
 
 def main():

@@ -1223,7 +1223,9 @@ var LP_PLAYGROUND = {
 "desc":"A QGIS plug-in that provides one-step-processing of airborne LiDAR data from point cloud to LiDAR visualisations.",
 "name":"OpenLidarToolbox",
 "qid":"",
-"reads":[],
+"reads":[
+"http://www.wikidata.org/entity/Q27441566"
+],
 "writes":[]
 },
 "3STWTPIX":{
@@ -1465,6 +1467,7 @@ var LP_PLAYGROUND = {
 "http://www.wikidata.org/entity/Q278934"
 ],
 "writes":[
+"http://www.wikidata.org/entity/Q1502796",
 "http://www.wikidata.org/entity/Q935809"
 ]
 },

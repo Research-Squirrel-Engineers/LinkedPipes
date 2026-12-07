@@ -8,9 +8,6 @@
 wd:Q114409 a lp:FileFormat ;
     rdfs:label "Turtle"@en .
 
-wd:Q1502796 a lp:FileFormat ;
-    rdfs:label "GeoTIFF"@en .
-
 wd:Q16834355 a lp:FileFormat ;
     rdfs:label "Cypher Query Language"@en .
 
@@ -77,8 +74,11 @@ wd:Q926165 a lp:FileFormat ;
 <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat ;
     rdfs:label "Alligator file"@en .
 
+tool:3R9EJ8Z1 lp:canRead wd:Q27441566 .
+
 tool:6BIBIDE2 lp:canRead wd:Q278934 ;
-    lp:canWrite wd:Q935809 .
+    lp:canWrite wd:Q1502796,
+        wd:Q935809 .
 
 tool:7FGCEY65 lp:canRead wd:Q1145976,
         wd:Q124622467 .
@@ -92,6 +92,9 @@ wd:Q1145976 a lp:FileFormat ;
 
 wd:Q124622467 a lp:FileFormat ;
     rdfs:label "TEI/XML"@en .
+
+wd:Q1502796 a lp:FileFormat ;
+    rdfs:label "GeoTIFF"@en .
 
 wd:Q27441566 a lp:FileFormat ;
     rdfs:label "LAS point cloud"@en .
