@@ -1,3 +1,6 @@
 tool,direction,format,label
 Q74692524,reads,http://www.wikidata.org/entity/Q124622467,TEI/XML
 Q74692524,reads,http://www.wikidata.org/entity/Q1145976,plain text
+DHYF71QJ,reads,http://www.wikidata.org/entity/Q27441566,LAS point cloud
+DHYF71QJ,writes,http://www.wikidata.org/entity/Q935809,comma-separated values
+6BIBIDE2,writes,http://www.wikidata.org/entity/Q935809,comma-separated values

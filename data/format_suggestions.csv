@@ -14,9 +14,9 @@ P8T2WD5C,alligator-py,writes,Turtle,http://www.wikidata.org/entity/Q114409,legac
 P8T2WD5C,alligator-py,reads,comma-separated values,http://www.wikidata.org/entity/Q935809,legacy,old registry: inputFormat CSV,
 E6N4HV2B,amt-engine,writes,Cypher Query Language,http://www.wikidata.org/entity/Q16834355,legacy,old registry: outputFormat CYPHER,
 E6N4HV2B,amt-engine,writes,Turtle,http://www.wikidata.org/entity/Q114409,legacy,old registry: outputFormat TTL,
-DHYF71QJ,ArchaeoAstroInsight,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
-DHYF71QJ,ArchaeoAstroInsight,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
-DHYF71QJ,ArchaeoAstroInsight,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
+DHYF71QJ,ArchaeoAstroInsight,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,no
+DHYF71QJ,ArchaeoAstroInsight,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,no
+DHYF71QJ,ArchaeoAstroInsight,reads,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,yes
 9FOR9A97,archaeological-informatization-poc,reads,PDF,http://www.wikidata.org/entity/Q42332,mention,Snapshot of the proof-of-concept pipeline from KIM Hongyeon's 2025 paper on LLM-based metadata extraction from archaeolo,
 01B4QI48,ArkGrid,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
 01B4QI48,ArkGrid,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
@@ -26,9 +26,9 @@ H295TV1F,ArkSpatial,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,
 H295TV1F,ArkSpatial,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
 10ZSVX8C,arqueologiaSVG,unclear,SVG,http://www.wikidata.org/entity/Q2078,mention,Displays SVG files of archaeological sites.,
 XTO0J1JR,cherish,unclear,LAS point cloud,http://www.wikidata.org/entity/Q27441566,mention,"Combine disparate data types such as photographs, illustrations, diagrams, text annotations, point cloud representation,",
-6BIBIDE2,ede_interpolation,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
-6BIBIDE2,ede_interpolation,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
-6BIBIDE2,ede_interpolation,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
+6BIBIDE2,ede_interpolation,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,no
+6BIBIDE2,ede_interpolation,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,no
+6BIBIDE2,ede_interpolation,reads,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,yes
 KDT4O83T,harris-matrix,writes,DOT (Graphviz),http://www.wikidata.org/entity/Q900927,mention,Write graphviz dot files for archaeological sequence diagrams and bayesian chronological models.,
 SE3RS7FY,Harris-matrix-legacy,reads,DOT (Graphviz),http://www.wikidata.org/entity/Q900927,mention,Create a harris matrix from archaeological stratigraphy data using python and graphviz.,
 Z7KB55H9,Library MARC Bounding Box,reads,GeoJSON,http://www.wikidata.org/entity/Q5533904,legacy,old registry: inputFormat GEOJSON,
@@ -42,18 +42,18 @@ Z7KB55H9,Library MARC Bounding Box,writes,comma-separated values,http://www.wiki
 T8E1QKL7,outlineR,reads,JPEG,http://www.wikidata.org/entity/Q2195,mention,An R package to derive outline shapes from (multiple) artefacts on JPEG images.,
 F6OMPRHE,pdf-to-nested-xml,writes,XML,http://www.wikidata.org/entity/Q2115,mention,"Script to convert a folder of Dutch archaeological reports (PDFs) to XML files nested by section, chapter, heading.",
 SB8L1WQU,Peripleo,writes,HTML,http://www.wikidata.org/entity/Q8811,legacy,old registry: outputFormat HTML,
-NOI12LCO,pyArchInit,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
-NOI12LCO,pyArchInit,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
-NOI12LCO,pyArchInit,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
+NOI12LCO,pyArchInit,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,no
+NOI12LCO,pyArchInit,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,no
+NOI12LCO,pyArchInit,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,no
 TLL0RDNI,QGIS-scripts,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
 TLL0RDNI,QGIS-scripts,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
 TLL0RDNI,QGIS-scripts,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
 4J6XCSI9,QGIS-topographic-networks,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
 4J6XCSI9,QGIS-topographic-networks,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
 4J6XCSI9,QGIS-topographic-networks,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
-U8PQZXXS,QGIS-visibility-analysis,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
-U8PQZXXS,QGIS-visibility-analysis,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
-U8PQZXXS,QGIS-visibility-analysis,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
+U8PQZXXS,QGIS-visibility-analysis,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,no
+U8PQZXXS,QGIS-visibility-analysis,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,no
+U8PQZXXS,QGIS-visibility-analysis,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,no
 XTG037OI,qrcode-storage,writes,QR code image,,mention,Scripts to create qr-code images for storage boxes.,
 H6C2HYHZ,QSaurus,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
 H6C2HYHZ,QSaurus,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
@@ -67,16 +67,16 @@ LLK1NXBR,QSKOS Plugin - Semantic Annotation for QGIS,unclear,Shapefile,http://ww
 7FGCEY65,Recogito,writes,Turtle,http://www.wikidata.org/entity/Q114409,legacy,old registry: outputFormat TTL,
 7FGCEY65,Recogito,writes,comma-separated values,http://www.wikidata.org/entity/Q935809,legacy,old registry: outputFormat CSV,
 7FGCEY65,Recogito,reads,plain text,http://www.wikidata.org/entity/Q1145976,legacy,old registry: inputFormat PLAIN-TEXT,
-ARV5RCI8,senscape,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
-ARV5RCI8,senscape,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
-ARV5RCI8,senscape,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
+ARV5RCI8,senscape,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,no
+ARV5RCI8,senscape,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,no
+ARV5RCI8,senscape,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,no
 IV2WF71Z,SPARQLing Unicorn QGIS Plugin,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,legacy,old registry: outputFormat GEOJSON,
 IV2WF71Z,SPARQLing Unicorn QGIS Plugin,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
 IV2WF71Z,SPARQLing Unicorn QGIS Plugin,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,legacy,old registry: outputFormat SHP,
 ZVX3UYLY,SPARQLWrapper,writes,RDF/XML,http://www.wikidata.org/entity/Q48940,legacy,old registry: outputFormat RDF-XML,
 6DBKNUZB,Sériation de matrice en présence/absence,unclear,Excel workbook,http://www.wikidata.org/entity/Q63082925,mention,Excel file containing macro commands making it possible to transform a 1/0 table (presence / absence) into a graphic mat,
-IU62U4BP,Tachy2GIS_arch,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,
-IU62U4BP,Tachy2GIS_arch,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,
+IU62U4BP,Tachy2GIS_arch,unclear,GeoJSON,http://www.wikidata.org/entity/Q5533904,platform,QGIS,no
+IU62U4BP,Tachy2GIS_arch,unclear,GeoPackage,http://www.wikidata.org/entity/Q22908624,platform,QGIS,no
 IU62U4BP,Tachy2GIS_arch,unclear,Shapefile,http://www.wikidata.org/entity/Q278934,platform,QGIS,
 F2ADFAVY,Trismegistos,writes,GeoJSON,http://www.wikidata.org/entity/Q5533904,legacy,old registry: outputFormat GEOJSON,
 F2ADFAVY,Trismegistos,writes,JSON-LD,http://www.wikidata.org/entity/Q6108942,legacy,old registry: outputFormat JSON-LD,

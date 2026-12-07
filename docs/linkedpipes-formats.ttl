@@ -26,6 +26,9 @@ wd:Q2078 a lp:FileFormat ;
 wd:Q2115 a lp:FileFormat ;
     rdfs:label "XML"@en .
 
+wd:Q2119595 a lp:FileFormat ;
+    rdfs:label "OBJ"@en .
+
 wd:Q215106 a lp:FileFormat ;
     rdfs:label "TIFF"@en .
 
@@ -34,9 +37,6 @@ wd:Q2195 a lp:FileFormat ;
 
 wd:Q22908624 a lp:FileFormat ;
     rdfs:label "GeoPackage"@en .
-
-wd:Q278934 a lp:FileFormat ;
-    rdfs:label "Shapefile"@en .
 
 wd:Q28135989 a lp:FileFormat ;
     rdfs:label "glTF"@en .
@@ -68,21 +68,37 @@ wd:Q79587 a lp:FileFormat ;
 wd:Q8811 a lp:FileFormat ;
     rdfs:label "HTML"@en .
 
+wd:Q900927 a lp:FileFormat ;
+    rdfs:label "DOT (Graphviz)"@en .
+
 wd:Q926165 a lp:FileFormat ;
     rdfs:label "GML"@en .
-
-wd:Q935809 a lp:FileFormat ;
-    rdfs:label "comma-separated values"@en .
 
 <https://n4o-rse.github.io/chublets-wikibase-demo/entity/Q940> a lp:FileFormat ;
     rdfs:label "Alligator file"@en .
 
+tool:6BIBIDE2 lp:canRead wd:Q278934 ;
+    lp:canWrite wd:Q935809 .
+
 tool:7FGCEY65 lp:canRead wd:Q1145976,
         wd:Q124622467 .
+
+tool:DHYF71QJ lp:canRead wd:Q27441566,
+        wd:Q278934 ;
+    lp:canWrite wd:Q935809 .
 
 wd:Q1145976 a lp:FileFormat ;
     rdfs:label "plain text"@en .
 
 wd:Q124622467 a lp:FileFormat ;
     rdfs:label "TEI/XML"@en .
+
+wd:Q27441566 a lp:FileFormat ;
+    rdfs:label "LAS point cloud"@en .
+
+wd:Q278934 a lp:FileFormat ;
+    rdfs:label "Shapefile"@en .
+
+wd:Q935809 a lp:FileFormat ;
+    rdfs:label "comma-separated values"@en .
 

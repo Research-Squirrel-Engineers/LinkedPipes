@@ -1461,8 +1461,12 @@ var LP_PLAYGROUND = {
 "desc":"A qgis 3 plugin for spatio-temporal interpolation of archaeological settlement evidence.",
 "name":"ede_interpolation",
 "qid":"",
-"reads":[],
-"writes":[]
+"reads":[
+"http://www.wikidata.org/entity/Q278934"
+],
+"writes":[
+"http://www.wikidata.org/entity/Q935809"
+]
 },
 "6CMQJ6WP":{
 "desc":"A python package to curate Pofatu data.",
@@ -2052,8 +2056,13 @@ var LP_PLAYGROUND = {
 "desc":"QGIS Python script/plugin for computing azimuth, horizon altitude, and celestial declination of a specific bearing indicated by a line se...",
 "name":"ArchaeoAstroInsight",
 "qid":"",
-"reads":[],
-"writes":[]
+"reads":[
+"http://www.wikidata.org/entity/Q27441566",
+"http://www.wikidata.org/entity/Q278934"
+],
+"writes":[
+"http://www.wikidata.org/entity/Q935809"
+]
 },
 "DP6MWW7T":{
 "desc":"R Shiny application that allows easy and quick exploration of the spatial distribution of archaeological objects.",
