@@ -26,6 +26,14 @@ Then `python py/build_pipes.py` builds the site, `python py/lp_formats.py` repor
 
 A pipe is a plan. When a step really ran, the run can be recorded in `docs/pipes_txt/<id>.runs.csv` with the columns `step` (id of the step), `started`, `ended` (xsd:dateTime, both optional) and `software` (IRI of the software, optional). Every row becomes an `lp:Run`, a `prov:Activity` and a `crmdig:D10 Software Execution` that followed the step (`crm:P33`), used what goes into the step (`prov:used`, `crmdig:L10`), made what comes out (`prov:generated`, `crmdig:L11`) and used the software (`crmdig:L23`). The published pipes have no such file: nothing is recorded that did not happen.
 
+`py/record_run.py` writes such a row for you and only when the step worked: it runs the command, takes the time (UTC) before and after, and appends the row if the exit code is 0 (a failed command records nothing). The step must be a step of the pipe, not a data store.
+
+```
+python py/record_run.py alligator alligatorca --software https://doi.org/10.5281/zenodo.24950476 --cwd C:\data\mydata -- alligator-ca counts.csv dates.csv -o mydata.agt
+```
+
+Name the software in the version that ran, best by its version DOI; for the Alligator pipe: `alligator-ca` 0.1.0 `10.5281/zenodo.24950476`, `alligator-engine` 0.16.0 `10.5281/zenodo.24950493`, `amt-engine` the commit that the engine pins (`https://github.com/alpaca-fair-framework/amt-engine/tree/dd076da362f0a64154a49ac963057144fd3c6c9d`).
+
 ## One URI and one page per pipe
 
 Every pipe in `docs/pipes_txt/` gets the URI `https://w3id.org/linkedpipes/pipe/<id>` (its steps and data stores are `<pipe URI>/<node id>`), RDF in Turtle and JSON-LD (`docs/rdf/`), two graphics (`docs/svg/`) and a page (`docs/pipe/<id>.html`) that shows which tools a step uses, what goes in (`dfd:fromEntity`) and what comes out (`dfd:toEntity`), and the Turtle itself. Rebuild everything with `pip install rdflib` and `python py/build_pipes.py`. Pipe pages: `docs/pipe/index.html`.
@@ -34,7 +42,7 @@ Every pipe in `docs/pipes_txt/` gets the URI `https://w3id.org/linkedpipes/pipe/
 
 ![Alligator as a Linked Pipe](docs/img/alligator-pipe.png)
 
-Counts and dates go through the correspondence analysis (`alligator-ca`, R), the Alligator file is turned into Allen relations (`alligator-py`, Python), and the Academic Meta Tool (`amt-engine`) reasons over the vague relations to give a chronology. Alligator lives on in the Alligator Research Framework (Alpaka). The pipe exists as flowchart text (`docs/pipes_txt/alligator.txt`), as RDF (`docs/rdf/alligator.ttl`) and on its own page (`docs/pipe/alligator.html`). The older Java-based pipe with the v1/v2 data and the Neo4j steps is kept as `alligator_legacy.txt`.
+Counts and dates go through the correspondence analysis (`alligator-ca`, R, Python or JavaScript), the Alligator file is turned into Allen relations (`alligator-engine`, Python, formerly `alligator-py`), and the Academic Meta Tool (`amt-engine`) reasons over the vague relations to give a chronology. Alligator lives on in the Alligator Research Framework (Alpaka). The pipe exists as flowchart text (`docs/pipes_txt/alligator.txt`), as RDF (`docs/rdf/alligator.ttl`) and on its own page (`docs/pipe/alligator.html`). The older Java-based pipe with the v1/v2 data and the Neo4j steps is kept as `alligator_legacy.txt`.
 
 ## Cite
 

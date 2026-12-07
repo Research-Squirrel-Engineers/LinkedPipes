@@ -37,8 +37,8 @@ Ontology files: <a href="ontology/dfd_lp_ext.ttl">dfd_lp_ext.ttl</a> (header), t
 <h2>Example: the Alligator pipe</h2>
 <p>Alligator, the first little minion of chublets.software, as a Linked Pipe (counts and dates to a chronology). Download: <a href="rdf/alligator.ttl">rdf/alligator.ttl</a>; graphic and page in <a href="pipe/alligator.html">the Alligator pipe page</a>.</p>
 <table><tr><th>#</th><th>Step</th><th>From</th><th>To</th><th>Wikidata</th></tr>
-<tr><td>0</td><td>alligator-ca (R)</td><td>Counts and dates (CSV)</td><td>Alligator file (.agt)</td><td>&ndash;</td></tr>
-<tr><td>1</td><td>Alligator, alligator-py (Q74004218)</td><td>Alligator file (.agt)</td><td>Allen relations (TTL, Cypher, CSV)</td><td><a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a></td></tr>
+<tr><td>0</td><td>alligator-ca (R, Python, JavaScript)</td><td>Counts and dates (CSV)</td><td>Alligator file (.agt)</td><td>&ndash;</td></tr>
+<tr><td>1</td><td>Alligator, alligator-engine (Q74004218)</td><td>Alligator file (.agt)</td><td>Allen relations (TTL, Cypher, CSV)</td><td><a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a></td></tr>
 <tr><td>2</td><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Chronology (TTL, Cypher, HTML)</td><td><a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a></td></tr></table>
 <pre class="card" style="overflow-x:auto">@prefix crm: &lt;http://www.cidoc-crm.org/cidoc-crm/&gt; .
 @prefix crmdig: &lt;http://www.ics.forth.gr/isl/CRMdig/&gt; .
@@ -73,7 +73,7 @@ wd:Q935809 a lp:FileFormat,
 &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; a lp:Script,
         crm:E29_Design_or_Procedure,
         prov:Agent ;
-    rdfs:label &quot;Alligator, alligator-py (Q74004218)&quot;@en ;
+    rdfs:label &quot;Alligator, alligator-engine (Q74004218)&quot;@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
     lp:usesTool tool:JDAH36PP,
@@ -85,11 +85,11 @@ wd:Q935809 a lp:FileFormat,
 &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorca&gt; a lp:Script,
         crm:E29_Design_or_Procedure,
         prov:Agent ;
-    rdfs:label &quot;alligator-ca (R)&quot;@en ;
+    rdfs:label &quot;alligator-ca (R, Python, JavaScript)&quot;@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
     lp:usesTool tool:K3M9QX7A ;
-    rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator-ca&gt; ;
+    rdfs:seeAlso &lt;https://github.com/alpaca-fair-framework/alligator-ca&gt; ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; .
 
@@ -153,7 +153,7 @@ pipe:alligator a lp:LinkedPipe,
     rdfs:label &quot;Counts and dates (CSV)&quot;@en ;
     dct:format wd:Q935809 ;
     dct:title &quot;Counts and dates (CSV)&quot;@en ;
-    rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator-ca&gt; .
+    rdfs:seeAlso &lt;https://github.com/alpaca-fair-framework/alligator-ca&gt; .
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; a crmdig:D1_Digital_Object,
         dcat:Dataset,
@@ -164,7 +164,7 @@ pipe:alligator a lp:LinkedPipe,
         wd:Q16834355,
         wd:Q935809 ;
     dct:title &quot;Allen relations (TTL, Cypher, CSV)&quot;@en ;
-    rdfs:seeAlso &lt;https://github.com/n4o-rse/alligator-py&gt; ;
+    rdfs:seeAlso &lt;https://github.com/alpaca-fair-framework/alligator-engine&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; .
 

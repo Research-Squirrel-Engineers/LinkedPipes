@@ -64,7 +64,7 @@ var LP_REGISTRY = [
  },
  {
   "id": "P8T2WD5C",
-  "name": "alligator-py",
+  "name": "alligator-engine",
   "qid": ""
  },
  {

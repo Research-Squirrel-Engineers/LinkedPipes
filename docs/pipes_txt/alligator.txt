@@ -1,10 +1,10 @@
-counts=>subroutine: Counts and dates (CSV)|data:>https://github.com/leiza-rse/alligator-ca[blank]
+counts=>subroutine: Counts and dates (CSV)|data:>https://github.com/alpaca-fair-framework/alligator-ca[blank]
 alligatorfile=>subroutine: Alligator file (.agt)|data:>https://github.com/leiza-rse/alligator[blank]
-relations=>subroutine: Allen relations (TTL, Cypher, CSV)|data:>https://github.com/n4o-rse/alligator-py[blank]
+relations=>subroutine: Allen relations (TTL, Cypher, CSV)|data:>https://github.com/alpaca-fair-framework/alligator-engine[blank]
 chronology=>subroutine: Chronology (TTL, Cypher, HTML)|data
 
-alligatorca=>inputoutput: alligator-ca (R)|tool:>https://github.com/leiza-rse/alligator-ca[blank]
-alligator=>inputoutput: Alligator, alligator-py (Q74004218)|toolwd:>https://www.wikidata.org/entity/Q74004218[blank]
+alligatorca=>inputoutput: alligator-ca (R, Python, JavaScript)|tool:>https://github.com/alpaca-fair-framework/alligator-ca[blank]
+alligator=>inputoutput: Alligator, alligator-engine (Q74004218)|toolwd:>https://www.wikidata.org/entity/Q74004218[blank]
 amt=>inputoutput: Academic Meta Tool, amt-engine (Q74003194)|toolwd:>https://www.wikidata.org/entity/Q74003194[blank]
 
 counts->alligatorca->alligatorfile(right)->alligator->relations(right)->amt->chronology

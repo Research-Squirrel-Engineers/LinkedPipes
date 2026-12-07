@@ -128,7 +128,7 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "Alligator, alligator-py (Q74004218)"
+        "@value": "Alligator, alligator-engine (Q74004218)"
       }
     ],
     "http://www.w3.org/2002/07/owl#sameAs": [
@@ -173,12 +173,12 @@
     "http://www.w3.org/2000/01/rdf-schema#label": [
       {
         "@language": "en",
-        "@value": "alligator-ca (R)"
+        "@value": "alligator-ca (R, Python, JavaScript)"
       }
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "https://github.com/leiza-rse/alligator-ca"
+        "@id": "https://github.com/alpaca-fair-framework/alligator-ca"
       }
     ],
     "https://w3id.org/dfd/1.0.0/fromEntity": [
@@ -351,7 +351,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "https://github.com/leiza-rse/alligator-ca"
+        "@id": "https://github.com/alpaca-fair-framework/alligator-ca"
       }
     ]
   },
@@ -388,7 +388,7 @@
     ],
     "http://www.w3.org/2000/01/rdf-schema#seeAlso": [
       {
-        "@id": "https://github.com/n4o-rse/alligator-py"
+        "@id": "https://github.com/alpaca-fair-framework/alligator-engine"
       }
     ],
     "http://www.w3.org/ns/prov#wasAttributedTo": [

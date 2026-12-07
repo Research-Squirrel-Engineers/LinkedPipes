@@ -18,10 +18,10 @@ tool:JDAH36PP owl:sameAs wd:Q74004218.
 tool:JDAH36PP rset:name 'Alligator'.
 tool:JDAH36PP rdfs:label 'Alligator'.
 tool:JDAH36PP rset:wikidataid 'Q74004218'.
-tool:JDAH36PP rset:description 'Transforms a correspondence analysis with fixed and floating time intervals into a relative chronology and an RDF representation using Allens interval algebra. Originally a Java web app (RGZM, 2018), now ported to Python (alligator-py) in the Alligator Research Framework (Alpaka).'.
+tool:JDAH36PP rset:description 'Transforms a correspondence analysis with fixed and floating time intervals into a relative chronology and an RDF representation using Allens interval algebra. Originally a Java web app (RGZM, 2018), now ported to Python (alligator-engine, formerly alligator-py) in the Alligator Research Framework (Alpaka).'.
 tool:JDAH36PP rset:dateOfEntry '2019-11-13 8:50:6'.
 tool:JDAH36PP rset:link <https://github.com/leiza-rse/alligator>.
-tool:JDAH36PP rset:link <https://github.com/n4o-rse/alligator-py>.
+tool:JDAH36PP rset:link <https://github.com/alpaca-fair-framework/alligator-engine>.
 tool:JDAH36PP rset:link <https://n4o-rse.github.io/chublets-wikibase-demo/Q359.html>.
 tool:JDAH36PP rset:link <https://open-archaeo.info/post/alligator/>.
 tool:JDAH36PP rdfs:seeAlso <https://doi.org/10.5281/zenodo.2540709>.
@@ -289,9 +289,10 @@ tool:Z7KB55H9 rset:outputFormat rset:CSV.
 tool:K3M9QX7A a rset:Tool .
 tool:K3M9QX7A rset:name 'alligator-ca'.
 tool:K3M9QX7A rdfs:label 'alligator-ca'.
-tool:K3M9QX7A rset:description 'R workflow for the correspondence analysis that feeds Alligator (counts and dates to an Alligator file).'.
+tool:K3M9QX7A rset:description 'Correspondence analysis that feeds Alligator (counts and dates to an Alligator file); the same algorithm in R, Python and JavaScript, tested against common reference files (release 0.1.0).'.
 tool:K3M9QX7A rset:dateOfEntry '2026-12-04 12:00:00'.
-tool:K3M9QX7A rset:link <https://github.com/leiza-rse/alligator-ca>.
+tool:K3M9QX7A rset:link <https://github.com/alpaca-fair-framework/alligator-ca>.
+tool:K3M9QX7A rset:link <https://doi.org/10.5281/zenodo.24950475>.
 tool:K3M9QX7A rset:entryLevel rset:advanced.
 tool:K3M9QX7A rset:consumesLOD 'false'.
 tool:K3M9QX7A rset:producesLOD 'false'.
@@ -299,13 +300,14 @@ tool:K3M9QX7A rset:inputFormat rset:CSV.
 tool:K3M9QX7A rset:outputFormat rset:CSV.
 tool:K3M9QX7A rdfs:seeAlso tool:JDAH36PP.
 
-# alligator-py (implementation of Alligator in Python)
+# alligator-engine, formerly alligator-py (implementation of Alligator in Python)
 tool:P8T2WD5C a rset:Tool .
-tool:P8T2WD5C rset:name 'alligator-py'.
-tool:P8T2WD5C rdfs:label 'alligator-py'.
-tool:P8T2WD5C rset:description 'Python port of Alligator (Allen interval algebra on a relative chronology) in the Alligator Research Framework (Alpaka); command-line pipeline that writes Turtle, Cypher, timeline and graph outputs.'.
+tool:P8T2WD5C rset:name 'alligator-engine'.
+tool:P8T2WD5C rdfs:label 'alligator-engine'.
+tool:P8T2WD5C rset:description 'Python port of Alligator (Allen interval algebra on a relative chronology) in the Alligator Research Framework (Alpaka), formerly alligator-py; command-line pipeline (phases ca, alligator, amt) that writes Turtle, Cypher, timeline, graph, matrices and figures (release 0.16.0).'.
 tool:P8T2WD5C rset:dateOfEntry '2026-12-04 12:00:00'.
-tool:P8T2WD5C rset:link <https://github.com/n4o-rse/alligator-py>.
+tool:P8T2WD5C rset:link <https://github.com/alpaca-fair-framework/alligator-engine>.
+tool:P8T2WD5C rset:link <https://doi.org/10.5281/zenodo.24950492>.
 tool:P8T2WD5C rset:entryLevel rset:advanced.
 tool:P8T2WD5C rset:consumesLOD 'false'.
 tool:P8T2WD5C rset:producesLOD 'true'.
@@ -322,6 +324,7 @@ tool:E6N4HV2B rdfs:label 'amt-engine'.
 tool:E6N4HV2B rset:description 'Reasoning engine of the Academic Meta Tool for vague relations in graphs, usable in a pipeline without the web app.'.
 tool:E6N4HV2B rset:dateOfEntry '2026-12-04 12:00:00'.
 tool:E6N4HV2B rset:link <http://academic-meta-tool.xyz>.
+tool:E6N4HV2B rset:link <https://github.com/alpaca-fair-framework/amt-engine>.
 tool:E6N4HV2B rset:entryLevel rset:advanced.
 tool:E6N4HV2B rset:consumesLOD 'true'.
 tool:E6N4HV2B rset:producesLOD 'true'.

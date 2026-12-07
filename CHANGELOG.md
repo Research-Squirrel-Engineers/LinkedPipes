@@ -4,6 +4,17 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 (tags `v0.1.0` to `v0.3.0` point to the last commit of each phase); the format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+- `py/record_run.py`: runs one step of a pipe and appends a row to `docs/pipes_txt/<id>.runs.csv` only if the command succeeded (time in UTC, software IRI); `tests/test_record_run.py` (8 tests).
+- `py/decide_formats.py` (idempotent): the decisions on the format suggestions of seven QGIS plugins, taken from their READMEs, and the formats they add to `data/tool_formats.csv` (all 21 suggestion lines decided; 9 format statements).
+
+### Changed
+- Wikidata IRIs for the formats DOT (Q900927), LAS point cloud (Q27441566) and OBJ (Q2119595); `QR code image` stays without an IRI (Wikidata has only the barcode type).
+- The Alligator pipe and the registry point to the repositories of the Alpaka framework: `alligator-ca` 0.1.0 (R, Python, JavaScript), `alligator-engine` 0.16.0 (formerly `alligator-py`), `amt-engine`. The registry entry `alligator-py` is now `alligator-engine`.
+- `CITATION.cff` carries the Zenodo DOI of 0.6.0.
+
 ## [0.6.0] - 2026-12-06
 
 ### Added

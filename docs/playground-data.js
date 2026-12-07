@@ -118,7 +118,7 @@ var LP_PLAYGROUND = {
 "steps":[
 {
 "id":"alligatorca",
-"label":"alligator-ca (R)",
+"label":"alligator-ca (R, Python, JavaScript)",
 "reads":[
 "counts"
 ],
@@ -131,7 +131,7 @@ var LP_PLAYGROUND = {
 },
 {
 "id":"alligator",
-"label":"Alligator, alligator-py (Q74004218)",
+"label":"Alligator, alligator-engine (Q74004218)",
 "reads":[
 "alligatorfile"
 ],
@@ -2717,7 +2717,7 @@ var LP_PLAYGROUND = {
 "writes":[]
 },
 "K3M9QX7A":{
-"desc":"R workflow for the correspondence analysis that feeds Alligator (counts and dates to an Alligator file).",
+"desc":"Correspondence analysis that feeds Alligator (counts and dates to an Alligator file); the same algorithm in R, Python and JavaScript, tes...",
 "name":"alligator-ca",
 "qid":"",
 "reads":[
@@ -3190,8 +3190,8 @@ var LP_PLAYGROUND = {
 "writes":[]
 },
 "P8T2WD5C":{
-"desc":"Python port of Alligator (Allen interval algebra on a relative chronology) in the Alligator Research Framework (Alpaka); command-line pip...",
-"name":"alligator-py",
+"desc":"Python port of Alligator (Allen interval algebra on a relative chronology) in the Alligator Research Framework (Alpaka), formerly alligat...",
+"name":"alligator-engine",
 "qid":"",
 "reads":[],
 "writes":[]

@@ -235,7 +235,13 @@ Erst nach S6 entscheiden, ob das für die Papers gebraucht wird.
 ### Erledigt 2026-12-06
 
 - Ontologie 0.7.0: `lp:Run` (Unterklasse von `prov:Activity` und `crmdig:D10`). `py/lp_pipes.py`: `load_runs()` liest `docs/pipes_txt/<id>.runs.csv` (`step`, `started`, `ended`, `software`), `add_runs()` schreibt `crm:P33`, `prov:used`/`prov:generated`, `crmdig:L10`/`L11`/`L23`, die Zeiten. SHACL: `RunShape`. Drei Tests.
-- Beschluss: Es gibt **keine** Laufdatei für die veröffentlichten Pipes, solange kein Lauf mit Zeit und Software wirklich aufgezeichnet wurde; das gestrichelte D10-Kästchen im Paperbild bleibt damit wahr. Sobald ein echter Lauf von alligator-py vorliegt (Zeit, Version), eine Zeile in `docs/pipes_txt/alligator.runs.csv`.
+- Beschluss: Es gibt **keine** Laufdatei für die veröffentlichten Pipes, solange kein Lauf mit Zeit und Software wirklich aufgezeichnet wurde; das gestrichelte D10-Kästchen im Paperbild bleibt damit wahr. Sobald ein echter Lauf von alligator-engine vorliegt (Zeit, Version), eine Zeile in `docs/pipes_txt/alligator.runs.csv`.
+
+### Erledigt 2026-12-07
+
+- `py/record_run.py PIPE STEP [--software IRI] [--cwd DIR] -- BEFEHL`: führt den Befehl aus, misst die Zeit (UTC) und schreibt die Zeile nur bei Exit-Code 0; Datenspeicher, unbekannte Schritte und Software ohne IRI werden abgelehnt. Acht Tests (`tests/test_record_run.py`), 28 insgesamt.
+- Die Kette ist laut Briefing von Flo (2026-12-07): alligator-ca 0.1.0 (Version-DOI 10.5281/zenodo.24950476) → `*.agt` → alligator-engine 0.16.0 (10.5281/zenodo.24950493, Phase `alligator`) → `<ds>_amt.ttl` → amt-engine (Phase `amt`, Commit dd076da362f0a64154a49ac963057144fd3c6c9d). Stolperstelle: die Phase `ca` schreibt `output/<ds>/<ds>_ca.agt`, `alligator` liest aber `data/<ds>/<ds>.agt`; die Datei muss von Hand kopiert werden.
+- Registry und Pipe-Text zeigen auf die neuen Repositories (`alpaca-fair-framework/*`); der Eintrag `alligator-py` heißt jetzt `alligator-engine` (auch in `data/format_suggestions.csv`).
 
 ## S9 — Formate beschaffen
 
@@ -298,6 +304,12 @@ Vorgehen: `python py/suggest_formats.py`, die Datei `data/format_suggestions.csv
 - `py/annotate_pipes.py` liest die Formate aus den Speicher-Beschriftungen (zum Beispiel „Allen relations (TTL, Cypher, CSV)“) und schreibt `docs/pipes_txt/<id>.formats.csv`; neu: AAA, alligator_legacy, ogham_recogito_qgis, oghamciic, oghamcisp, samianresearch. Nur im Fluss genannte Knoten ohne eigene Beschriftung werden übersprungen.
 - Es fehlen IRIs für GeoJSON, PDF, PNG, SQL und Klartext. Nächster Schritt von Hand: `python py/lookup_format_iris.py`, IRIs in `data/formats.csv` eintragen, `annotate_pipes.py` und `suggest_formats.py` neu laufen lassen, Vorschläge in `data/format_suggestions.csv` bestätigen.
 
+### Erledigt 2026-12-07
+
+- IRIs für DOT (Q900927), LAS point cloud (Q27441566), OBJ (Q2119595) in `data/formats.csv`; QR code image bleibt ohne IRI (nur der Typ Barcode Q12203 existiert).
+- `py/decide_formats.py` (idempotent) trägt die Entscheidungen aus den READMEs von sieben QGIS-Plugins ein: ja für Shapefile (ArchaeoAstroInsight, ede_interpolation liest) und LAS (OpenLidarToolbox liest), nein für GeoJSON/GeoPackage/Shapefile bei den übrigen; ergänzt in `data/tool_formats.csv`: ArchaeoAstroInsight liest LAS und schreibt CSV, ede_interpolation schreibt CSV und GeoTIFF. Ergebnis: alle 21 Zeilen entschieden, neun Format-Aussagen.
+- Offen: SPARQLing Unicorn (Lese-/Schreibrichtung für GeoJSON/Shapefile unklar), sechs ungelesene Tools (QGIS-topographic-networks, ArkGrid, ArkSpatial, QSaurus, QSKOS, QGIS-scripts), Shapefile-Richtung bei Tachy2GIS_arch, Recogito/CSV (Handtest).
+
 ## S14 — Top-Anker: DCAT / DCAT-AP, PROV-O, CIDOC CRM / CRMdig
 
 **Ziel:** Die Ontologie hängt an drei bekannten Modellen, damit Pipes in Datenportalen (DCAT-AP), in Provenienzwerkzeugen (PROV-O) und im CIDOC-CRM-Umfeld (NFDI4Objects) gefunden werden.
@@ -311,12 +323,12 @@ Festlegung: keine Imports (zu groß), sondern Unterklassen-Axiome und `skos:rela
 ## Teil D — Offene Punkte
 
 - (erledigt 2026-12-06, S10) Prüfung im Browser: JavaScript statt Pyodide.
-- Alligator wird als Software (Q74004218) und als Repository-Eintrag (alligator-py) geführt, ebenso AMT (amt-engine); die Formate hängen am Chublet und gelten nur für den Software-Eintrag. Die Prüfung zählt beide Einträge eines Schritts zusammen.
+- Alligator wird als Software (Q74004218) und als Repository-Eintrag (alligator-engine, früher alligator-py) geführt, ebenso AMT (amt-engine); die Formate hängen am Chublet und gelten nur für den Software-Eintrag. Die Prüfung zählt beide Einträge eines Schritts zusammen.
 - Die übrigen Pipes (AAA, Ogham, Samian Research …) haben keine Formate; S1 (Inventar) würde zeigen, welche Tools und Speicher dafür fehlen.
 - Wikidata-Items für weitere Formate (GeoPackage, GeoJSON, Shapefile …): mit `py/lookup_format_iris.py` suchen und von Hand auswählen; bisher gibt es CSV, Turtle, HTML, JSON-LD, TEI/XML.
 - Vorschläge aus `py/suggest_formats.py` sind schwach (53 für 24 von 417 Tools, vor allem QGIS-Hinweise). Reicht das als Anschub, oder braucht es eine bessere Quelle (README der Repositories, GitHub-Themen)?
 - (erledigt 2026-12-06) Neue Pipes aus dem Playground: jede Datei in `docs/pipes_txt/` wird gebaut; Titel und Beschreibung stehen in den Kommentarzeilen `# title:` und `# description:` (sonst gilt der Dateiname).
-- CRMdig: Das Modell für Läufe steht (S8), aber es gibt noch keine echte Laufaufzeichnung; eine Zeile in `alligator.runs.csv` sobald ein Lauf von alligator-py mit Zeit und Version vorliegt.
+- CRMdig: Das Modell für Läufe steht (S8), aber es gibt noch keine echte Laufaufzeichnung; die Zeilen in `alligator.runs.csv` (je Schritt eine) kommen aus `py/record_run.py`, sobald Flo die drei Schritte mit den Versionen alligator-ca 0.1.0, alligator-engine 0.16.0 und amt-engine (Commit dd076da) wirklich ausgeführt hat.
 - PNG-Download und Playground sind nur im Browser getestet (jsdom, nicht echter Chrome); die Schrift Fira Sans fehlt im PNG, weil ein SVG als Bild keine Webschriften lädt.
 - Tools ohne chublet (CRAN-Pakete, Web-Dienste): Reicht ein Registry-Eintrag mit Formaten ohne chublet, oder muss zuerst ein chublet angelegt werden?
 - Versionen: Formate können sich je Version eines Tools ändern. Wie bilden wir das ab, ohne das Modell zu überladen?

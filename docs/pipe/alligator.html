@@ -19,13 +19,13 @@
 <p class="sub">Download: <a class="btn" href="../svg/alligator.svg" download="alligator.svg">SVG</a> <button class="png" data-svg="../svg/alligator.svg" data-name="alligator.png" title="PNG of alligator">PNG</button> <button class="fs" data-target="#box-alligator">Fullscreen</button></p>
 <h2>Steps and tools: what goes in, what comes out</h2>
 <table><tr><th>#</th><th>Step</th><th>Tool (registry, Wikidata)</th><th>Goes in (dfd:fromEntity)</th><th>Comes out (dfd:toEntity)</th></tr>
-<tr><td>0</td><td>alligator-ca (R)<br><code>pipe:alligator/alligatorca</code></td><td><a href="../tools/index.html#K3M9QX7A">alligator-ca</a></td><td>Counts and dates (CSV)</td><td>Alligator file (.agt)</td></tr><tr><td>1</td><td>Alligator, alligator-py (Q74004218)<br><code>pipe:alligator/alligator</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)<br><a href="../tools/index.html#P8T2WD5C">alligator-py</a></td><td>Alligator file (.agt)</td><td>Allen relations (TTL, Cypher, CSV)</td></tr><tr><td>2</td><td>Academic Meta Tool, amt-engine (Q74003194)<br><code>pipe:alligator/amt</code></td><td><a href="../tools/index.html#E6N4HV2B">amt-engine</a><br><a href="../tools/index.html#H9ASQQT5">Academic Meta Tool</a> (<a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a>)</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Chronology (TTL, Cypher, HTML)</td></tr></table>
+<tr><td>0</td><td>alligator-ca (R, Python, JavaScript)<br><code>pipe:alligator/alligatorca</code></td><td><a href="../tools/index.html#K3M9QX7A">alligator-ca</a></td><td>Counts and dates (CSV)</td><td>Alligator file (.agt)</td></tr><tr><td>1</td><td>Alligator, alligator-engine (Q74004218)<br><code>pipe:alligator/alligator</code></td><td><a href="../tools/index.html#JDAH36PP">Alligator</a> (<a href="http://www.wikidata.org/entity/Q74004218">wd:Q74004218</a>)<br><a href="../tools/index.html#P8T2WD5C">alligator-engine</a></td><td>Alligator file (.agt)</td><td>Allen relations (TTL, Cypher, CSV)</td></tr><tr><td>2</td><td>Academic Meta Tool, amt-engine (Q74003194)<br><code>pipe:alligator/amt</code></td><td><a href="../tools/index.html#E6N4HV2B">amt-engine</a><br><a href="../tools/index.html#H9ASQQT5">Academic Meta Tool</a> (<a href="http://www.wikidata.org/entity/Q74003194">wd:Q74003194</a>)</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Chronology (TTL, Cypher, HTML)</td></tr></table>
 <h2>Data stores</h2>
 <table><tr><th>Data store</th><th>Role in the pipe</th><th>File formats (dct:format)</th><th>Written by</th><th>Read by</th></tr>
-<tr class="input"><td>Counts and dates (CSV)<br><code>pipe:alligator/counts</code> <a href="https://github.com/leiza-rse/alligator-ca">https://github.com/leiza-rse/alligator-ca</a></td><td>input</td><td>comma-separated values</td><td>&ndash;</td><td>alligator-ca (R)</td></tr><tr class="intermediate"><td>Alligator file (.agt)<br><code>pipe:alligator/alligatorfile</code> <a href="https://github.com/leiza-rse/alligator">https://github.com/leiza-rse/alligator</a></td><td>intermediate</td><td>Alligator file</td><td>alligator-ca (R)</td><td>Alligator, alligator-py (Q74004218)</td></tr><tr class="intermediate"><td>Allen relations (TTL, Cypher, CSV)<br><code>pipe:alligator/relations</code> <a href="https://github.com/n4o-rse/alligator-py">https://github.com/n4o-rse/alligator-py</a></td><td>intermediate</td><td>Cypher Query Language, Turtle, comma-separated values</td><td>Alligator, alligator-py (Q74004218)</td><td>Academic Meta Tool, amt-engine (Q74003194)</td></tr><tr class="output"><td>Chronology (TTL, Cypher, HTML)<br><code>pipe:alligator/chronology</code></td><td>output</td><td>Cypher Query Language, HTML, Turtle</td><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>&ndash;</td></tr></table>
+<tr class="input"><td>Counts and dates (CSV)<br><code>pipe:alligator/counts</code> <a href="https://github.com/alpaca-fair-framework/alligator-ca">https://github.com/alpaca-fair-framework/alligator-ca</a></td><td>input</td><td>comma-separated values</td><td>&ndash;</td><td>alligator-ca (R, Python, JavaScript)</td></tr><tr class="intermediate"><td>Alligator file (.agt)<br><code>pipe:alligator/alligatorfile</code> <a href="https://github.com/leiza-rse/alligator">https://github.com/leiza-rse/alligator</a></td><td>intermediate</td><td>Alligator file</td><td>alligator-ca (R, Python, JavaScript)</td><td>Alligator, alligator-engine (Q74004218)</td></tr><tr class="intermediate"><td>Allen relations (TTL, Cypher, CSV)<br><code>pipe:alligator/relations</code> <a href="https://github.com/alpaca-fair-framework/alligator-engine">https://github.com/alpaca-fair-framework/alligator-engine</a></td><td>intermediate</td><td>Cypher Query Language, Turtle, comma-separated values</td><td>Alligator, alligator-engine (Q74004218)</td><td>Academic Meta Tool, amt-engine (Q74003194)</td></tr><tr class="output"><td>Chronology (TTL, Cypher, HTML)<br><code>pipe:alligator/chronology</code></td><td>output</td><td>Cypher Query Language, HTML, Turtle</td><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>&ndash;</td></tr></table>
 <h2>Do the file formats fit?</h2>
 <p>A step fits a data store when its tools can read (<code>lp:canRead</code>) respectively write (<code>lp:canWrite</code>) at least one of the formats of the store (<code>dct:format</code>). &ldquo;unknown&rdquo; means that the store or the tools have no file format yet; steps without a registry tool are not checked. The formats of the tools come from the chublets (<code>py/import_chublets.py</code>). The result below was computed when the page was built with the query underneath; it can be run on <a href="../rdf/all.ttl">all.ttl</a>, <a href="../linkedpipes.ttl">linkedpipes.ttl</a> and <a href="../linkedpipes-chublets.ttl">linkedpipes-chublets.ttl</a> in any SPARQL engine.</p>
-<table><tr><th>Step</th><th>Direction</th><th>Data store</th><th>Tools</th><th>Verdict</th><th>Shared formats</th></tr><tr class="fmt-fits"><td>Alligator, alligator-py (Q74004218)</td><td>reads</td><td>Alligator file (.agt)</td><td>Alligator, alligator-py</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-fits"><td>Alligator, alligator-py (Q74004218)</td><td>writes</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Alligator, alligator-py</td><td><strong>fits</strong></td><td>Cypher Query Language, Turtle, comma-separated values</td></tr><tr class="fmt-fits"><td>alligator-ca (R)</td><td>reads</td><td>Counts and dates (CSV)</td><td>alligator-ca</td><td><strong>fits</strong></td><td>comma-separated values</td></tr><tr class="fmt-fits"><td>alligator-ca (R)</td><td>writes</td><td>Alligator file (.agt)</td><td>alligator-ca</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-fits"><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>reads</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Academic Meta Tool, amt-engine</td><td><strong>fits</strong></td><td>Turtle</td></tr><tr class="fmt-fits"><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>writes</td><td>Chronology (TTL, Cypher, HTML)</td><td>Academic Meta Tool, amt-engine</td><td><strong>fits</strong></td><td>Cypher Query Language, HTML, Turtle</td></tr></table>
+<table><tr><th>Step</th><th>Direction</th><th>Data store</th><th>Tools</th><th>Verdict</th><th>Shared formats</th></tr><tr class="fmt-fits"><td>Alligator, alligator-engine (Q74004218)</td><td>reads</td><td>Alligator file (.agt)</td><td>Alligator, alligator-engine</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-fits"><td>Alligator, alligator-engine (Q74004218)</td><td>writes</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Alligator, alligator-engine</td><td><strong>fits</strong></td><td>Cypher Query Language, Turtle, comma-separated values</td></tr><tr class="fmt-fits"><td>alligator-ca (R, Python, JavaScript)</td><td>reads</td><td>Counts and dates (CSV)</td><td>alligator-ca</td><td><strong>fits</strong></td><td>comma-separated values</td></tr><tr class="fmt-fits"><td>alligator-ca (R, Python, JavaScript)</td><td>writes</td><td>Alligator file (.agt)</td><td>alligator-ca</td><td><strong>fits</strong></td><td>Alligator file</td></tr><tr class="fmt-fits"><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>reads</td><td>Allen relations (TTL, Cypher, CSV)</td><td>Academic Meta Tool, amt-engine</td><td><strong>fits</strong></td><td>Turtle</td></tr><tr class="fmt-fits"><td>Academic Meta Tool, amt-engine (Q74003194)</td><td>writes</td><td>Chronology (TTL, Cypher, HTML)</td><td>Academic Meta Tool, amt-engine</td><td><strong>fits</strong></td><td>Cypher Query Language, HTML, Turtle</td></tr></table>
 <details><summary>SPARQL query</summary><pre class="card scroll">PREFIX lp: &lt;http://linkedpipes.xyz/ontology/&gt;
 PREFIX dfd: &lt;https://w3id.org/dfd/1.0.0/&gt;
 PREFIX dct: &lt;http://purl.org/dc/terms/&gt;
@@ -111,7 +111,7 @@ wd:Q935809 a lp:FileFormat,
 &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; a lp:Script,
         crm:E29_Design_or_Procedure,
         prov:Agent ;
-    rdfs:label &quot;Alligator, alligator-py (Q74004218)&quot;@en ;
+    rdfs:label &quot;Alligator, alligator-engine (Q74004218)&quot;@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex &quot;1&quot;^^xsd:int ;
     lp:usesTool tool:JDAH36PP,
@@ -123,11 +123,11 @@ wd:Q935809 a lp:FileFormat,
 &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorca&gt; a lp:Script,
         crm:E29_Design_or_Procedure,
         prov:Agent ;
-    rdfs:label &quot;alligator-ca (R)&quot;@en ;
+    rdfs:label &quot;alligator-ca (R, Python, JavaScript)&quot;@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex &quot;0&quot;^^xsd:int ;
     lp:usesTool tool:K3M9QX7A ;
-    rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator-ca&gt; ;
+    rdfs:seeAlso &lt;https://github.com/alpaca-fair-framework/alligator-ca&gt; ;
     dfd:fromEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/counts&gt; ;
     dfd:toEntity &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; .
 
@@ -191,7 +191,7 @@ pipe:alligator a lp:LinkedPipe,
     rdfs:label &quot;Counts and dates (CSV)&quot;@en ;
     dct:format wd:Q935809 ;
     dct:title &quot;Counts and dates (CSV)&quot;@en ;
-    rdfs:seeAlso &lt;https://github.com/leiza-rse/alligator-ca&gt; .
+    rdfs:seeAlso &lt;https://github.com/alpaca-fair-framework/alligator-ca&gt; .
 
 &lt;https://w3id.org/linkedpipes/pipe/alligator/relations&gt; a crmdig:D1_Digital_Object,
         dcat:Dataset,
@@ -202,7 +202,7 @@ pipe:alligator a lp:LinkedPipe,
         wd:Q16834355,
         wd:Q935809 ;
     dct:title &quot;Allen relations (TTL, Cypher, CSV)&quot;@en ;
-    rdfs:seeAlso &lt;https://github.com/n4o-rse/alligator-py&gt; ;
+    rdfs:seeAlso &lt;https://github.com/alpaca-fair-framework/alligator-engine&gt; ;
     prov:wasAttributedTo &lt;https://w3id.org/linkedpipes/pipe/alligator/alligator&gt; ;
     prov:wasDerivedFrom &lt;https://w3id.org/linkedpipes/pipe/alligator/alligatorfile&gt; .
 

@@ -133,7 +133,7 @@ wd:Q42332 a lp:FileFormat,
 <https://w3id.org/linkedpipes/pipe/alligator/alligator> a lp:Script,
         crm:E29_Design_or_Procedure,
         prov:Agent ;
-    rdfs:label "Alligator, alligator-py (Q74004218)"@en ;
+    rdfs:label "Alligator, alligator-engine (Q74004218)"@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex "1"^^xsd:int ;
     lp:usesTool tool:JDAH36PP,
@@ -145,11 +145,11 @@ wd:Q42332 a lp:FileFormat,
 <https://w3id.org/linkedpipes/pipe/alligator/alligatorca> a lp:Script,
         crm:E29_Design_or_Procedure,
         prov:Agent ;
-    rdfs:label "alligator-ca (R)"@en ;
+    rdfs:label "alligator-ca (R, Python, JavaScript)"@en ;
     lp:partOf pipe:alligator ;
     lp:pipeindex "0"^^xsd:int ;
     lp:usesTool tool:K3M9QX7A ;
-    rdfs:seeAlso <https://github.com/leiza-rse/alligator-ca> ;
+    rdfs:seeAlso <https://github.com/alpaca-fair-framework/alligator-ca> ;
     dfd:fromEntity <https://w3id.org/linkedpipes/pipe/alligator/counts> ;
     dfd:toEntity <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> .
 
@@ -704,7 +704,7 @@ wd:Q16834355 a lp:FileFormat,
     rdfs:label "Counts and dates (CSV)"@en ;
     dct:format wd:Q935809 ;
     dct:title "Counts and dates (CSV)"@en ;
-    rdfs:seeAlso <https://github.com/leiza-rse/alligator-ca> .
+    rdfs:seeAlso <https://github.com/alpaca-fair-framework/alligator-ca> .
 
 <https://w3id.org/linkedpipes/pipe/alligator/relations> a crmdig:D1_Digital_Object,
         dcat:Dataset,
@@ -715,7 +715,7 @@ wd:Q16834355 a lp:FileFormat,
         wd:Q16834355,
         wd:Q935809 ;
     dct:title "Allen relations (TTL, Cypher, CSV)"@en ;
-    rdfs:seeAlso <https://github.com/n4o-rse/alligator-py> ;
+    rdfs:seeAlso <https://github.com/alpaca-fair-framework/alligator-engine> ;
     prov:wasAttributedTo <https://w3id.org/linkedpipes/pipe/alligator/alligator> ;
     prov:wasDerivedFrom <https://w3id.org/linkedpipes/pipe/alligator/alligatorfile> .
 
