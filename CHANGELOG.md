@@ -4,7 +4,7 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 (tags `v0.1.0` to `v0.3.0` point to the last commit of each phase); the format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [Unreleased]
+## [0.6.1] - 2026-12-07
 
 ### Added
 - First recorded runs: `docs/pipes_txt/alligator.runs.csv` (7 December 2026, UTC): `alligator-ca` 0.1.0 (version DOI 10.5281/zenodo.24950476), `alligator-engine` 0.16.0 (10.5281/zenodo.24950493) and `amt-engine` at the commit the engine pins (dd076da); the Alligator pipe has 142 triples instead of 100.
@@ -12,9 +12,11 @@ All notable changes to Linked Pipes. The versions are set retroactively from the
 - `py/decide_formats.py` (idempotent): the decisions on the format suggestions of seven QGIS plugins, taken from their READMEs, and the formats they add to `data/tool_formats.csv` (all 21 suggestion lines decided; 9 format statements).
 
 ### Changed
+- The figure of the Alligator pipe (`docs/img/alligator-pipe.svg` and `.png`) names `alligator-engine`, no longer says "in R" and marks the three tools whose run is recorded with a check mark.
 - Wikidata IRIs for the formats DOT (Q900927), LAS point cloud (Q27441566) and OBJ (Q2119595); `QR code image` stays without an IRI (Wikidata has only the barcode type).
 - The Alligator pipe and the registry point to the repositories of the Alpaka framework: `alligator-ca` 0.1.0 (R, Python, JavaScript), `alligator-engine` 0.16.0 (formerly `alligator-py`), `amt-engine`. The registry entry `alligator-py` is now `alligator-engine`.
 - `CITATION.cff` carries the Zenodo DOI of 0.6.0.
+- `CITATION.cff` names 0.6.1 and, until Zenodo has issued the version DOI, the concept DOI 10.5281/zenodo.24908564.
 
 ## [0.6.0] - 2026-12-06
 

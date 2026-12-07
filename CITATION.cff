@@ -2,9 +2,9 @@ cff-version: 1.2.0
 message: "If you use Linked Pipes, please cite it as below."
 title: "Linked Pipes: ontology, registry and viewers for semantically modelled workflows"
 type: software
-version: "0.6.0"
-doi: 10.5281/zenodo.24908565
-date-released: 2026-12-06
+version: "0.6.1"
+doi: 10.5281/zenodo.24908564
+date-released: 2026-12-07
 authors:
   - family-names: Thiery
     given-names: Florian

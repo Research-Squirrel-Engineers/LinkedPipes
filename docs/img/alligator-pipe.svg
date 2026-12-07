@@ -5,14 +5,14 @@
 <path d="M218,40 L346,40 L324,158 L196,158 z" fill="#ffffff" stroke="#B8862E" stroke-width="2.6" stroke-linejoin="round"/>
 <text x="271" y="80" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#B8862E" text-anchor="middle">alligator-ca</text>
 <text x="271" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">correspondence</text>
-<text x="271" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">analysis in R</text>
+<text x="271" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">analysis</text>
 <rect x="372" y="40" width="150" height="118" rx="12" fill="#ffffff" stroke="#3B1F4A" stroke-width="2.6"/>
 <text x="447" y="80" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#3B1F4A" text-anchor="middle">Alligator f‌ile</text>
 <text x="447" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">*.agt: three CA</text>
 <text x="447" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">coordinates, dates</text>
 <path d="M570,40 L698,40 L676,158 L548,158 z" fill="#ffffff" stroke="#B8862E" stroke-width="2.6" stroke-linejoin="round"/>
 <text x="623" y="80" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#B8862E" text-anchor="middle">Alligator</text>
-<text x="623" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">alligator-py,</text>
+<text x="623" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">alligator-engine,</text>
 <text x="623" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">Allen algebra</text>
 <rect x="724" y="40" width="150" height="118" rx="12" fill="#ffffff" stroke="#3B1F4A" stroke-width="2.6"/>
 <text x="799" y="80" font-family="Fira Sans, sans-serif" font-size="15" font-weight="700" fill="#3B1F4A" text-anchor="middle">Allen relations</text>
@@ -26,6 +26,7 @@
 <text x="1151" y="80" font-family="Fira Sans, sans-serif" font-size="16" font-weight="700" fill="#3B1F4A" text-anchor="middle">Chronology</text>
 <text x="1151" y="108" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">Turtle, Cypher,</text>
 <text x="1151" y="129" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="middle">CSV, HTML</text>
+<circle cx="328" cy="58" r="8" fill="#B8862E"/><path d="M324.4,58 L327,61 L331.8,54.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="680" cy="58" r="8" fill="#B8862E"/><path d="M676.4,58 L679,61 L683.8,54.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="1032" cy="58" r="8" fill="#B8862E"/><path d="M1028.4,58 L1031,61 L1035.8,54.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
 <path d="M172,99 L184,99" fill="none" stroke="#5B5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M194,99 L181,104.85 L181,93.15 z" fill="#5B5568"/>
 <path d="M348,99 L360,99" fill="none" stroke="#5B5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M370,99 L357,104.85 L357,93.15 z" fill="#5B5568"/>
 <path d="M524,99 L536,99" fill="none" stroke="#5B5568" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><path d="M546,99 L533,104.85 L533,93.15 z" fill="#5B5568"/>
@@ -49,4 +50,4 @@
 <path d="M147,304 L174,304 L167,326 L140,326 z" fill="#ffffff" stroke="#B8862E" stroke-width="2.2" stroke-linejoin="round"/>
 <text x="184" y="321" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">tool</text>
 <path d="M260,315 L294,315" fill="none" stroke="#0E7A6E" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="2 5"/>
-<text x="304" y="321" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">tool described in Wikidata</text></g></svg>
+<text x="304" y="321" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">tool described in Wikidata</text><circle cx="530" cy="315" r="8" fill="#B8862E"/><path d="M526.4,315 L529,318 L533.8,311.8" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><text x="546" y="321" font-family="Fira Sans, sans-serif" font-size="13.5" fill="#1E1425" text-anchor="start">run recorded</text></g></svg>
