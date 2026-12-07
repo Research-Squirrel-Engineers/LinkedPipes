@@ -154,11 +154,11 @@ class Vocabulary(unittest.TestCase):
 
     def test_store_labels_name_formats(self):
         vocab = S.vocabulary()
-        p = L.parse("t", "a=>subroutine: Allen relations (TTL, Cypher, CSV)|data\nb=>subroutine: Alligator file (.agt)|data\nc=>subroutine: Scan (OBJ)|data\n")
+        p = L.parse("t", "a=>subroutine: Allen relations (TTL, Cypher, CSV)|data\nb=>subroutine: Alligator file (.agt)|data\nc=>subroutine: Scan (QR code)|data\n")
         found, missing = AP.store_formats(p, vocab)
         self.assertEqual(sorted(f for s, f in found if s == "a"), sorted([str(L.WD["Q114409"]), str(L.WD["Q16834355"]), str(L.WD["Q935809"])]))
         self.assertEqual([s for s, _ in found if s == "b"], ["b"])
-        self.assertIn("OBJ", missing)                                  # named, but the vocabulary has no IRI yet
+        self.assertIn("QR code image", missing)                                  # named, but the vocabulary has no IRI yet
 
     def test_a_pipe_file_with_a_title_joins_the_site(self):
         f = ROOT / "docs" / "pipes_txt" / "_testpipe.txt"

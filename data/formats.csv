@@ -23,9 +23,9 @@ TIFF,\bTIFF?\b,http://www.wikidata.org/entity/Q215106,looked up 2026-12-06
 GeoTIFF,(?i:geotiff),http://www.wikidata.org/entity/Q1502796,looked up 2026-12-06
 plain text,(?i:plain[- ]text)|\.txt\b,http://www.wikidata.org/entity/Q1145976,looked up 2026-12-06
 SQL,(?i:\bSQL file\b|\.sql\b),http://www.wikidata.org/entity/Q47607,looked up 2026-12-06; the language item (media type application/sql)
-DOT (Graphviz),(?i:graphviz)|\.dot\b,,
+DOT (Graphviz),(?i:graphviz)|\.dot\b,http://www.wikidata.org/entity/Q900927,looked up 2026-12-07; DOT language (text/vnd.graphviz)
 Excel workbook,(?i:\bexcel\b)|\.xlsx?\b,http://www.wikidata.org/entity/Q63082925,looked up 2026-12-06; Office Open XML spreadsheet
-LAS point cloud,\bLAZ?\b|(?i:point cloud),,
-OBJ,\bOBJ\b,,
+LAS point cloud,\bLAZ?\b|(?i:point cloud),http://www.wikidata.org/entity/Q27441566,looked up 2026-12-07; LAS file format (application/vnd.las), not a single version
+OBJ,\bOBJ\b,http://www.wikidata.org/entity/Q2119595,looked up 2026-12-07; Wavefront .obj file (model/obj)
 glTF,\bglTF\b|\bGLB\b,http://www.wikidata.org/entity/Q28135989,looked up 2026-12-06
-QR code image,(?i:qr[- ]code),,
+QR code image,(?i:qr[- ]code),,looked up 2026-12-07; only Q12203 (QR code, a barcode type) exists, no file format: left without IRI

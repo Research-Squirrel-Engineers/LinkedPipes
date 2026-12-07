@@ -14,6 +14,15 @@ DATA = Path(__file__).resolve().parent.parent / "data"
 UA = {"User-Agent": "linkedpipes-lookup/0.1 (https://github.com/Research-Squirrel-Engineers/LinkedPipes)"}
 
 
+# extra search terms for labels that the plain label does not find (labels with brackets, or names that clash with common words)
+HINTS = {
+    "DOT (Graphviz)": ["DOT", "Graphviz", "DOT graph description language"],
+    "LAS point cloud": ["LAS", "LAS file format", "ASPRS LAS", "LASer file format"],
+    "OBJ": ["Wavefront OBJ", "Wavefront .obj file", "OBJ file format", ".obj"],
+    "QR code image": ["QR code", "QR code image", "Quick Response code"],
+}
+
+
 def get(url):
     with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
         return json.load(r)
@@ -26,13 +35,13 @@ def main():
     for label in labels:
         hits, seen = [], set()
         # the plain label first: the search matches labels and aliases, so a suffix such as "file format" hides items like "GeoJSON"
-        for q in (label, label + " format", label + " file"):
+        for q in (*HINTS.get(label, ()), label, label + " format", label + " file"):
             s = get("https://www.wikidata.org/w/api.php?action=wbsearchentities&format=json&language=en&type=item&limit=7&search=" + urllib.parse.quote(q))
             for h in s.get("search", []):
                 if h["id"] not in seen:
                     seen.add(h["id"]); hits.append(h)
-        hits = hits[:12]
-        ents = get("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=" + "|".join(h["id"] for h in hits))["entities"] if hits else {}   # at most 12 ids per call
+        hits = hits[:18]
+        ents = get("https://www.wikidata.org/w/api.php?action=wbgetentities&format=json&props=claims&ids=" + "|".join(h["id"] for h in hits))["entities"] if hits else {}   # at most 50 ids per call
         print("==", label)
         for h in hits:
             claims = ents.get(h["id"], {}).get("claims", {})
